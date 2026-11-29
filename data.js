@@ -18,8 +18,8 @@ window.DATA = {
       "I'm a Computer Science undergraduate at SATI, Vidisha, and most of what I build starts as an awkward constraint. KrayaSetu bundles railway maintenance blocks so two possessions never collide on the same corridor. CORE runs a campus on role-based access instead of group chats. CodeFluent keeps 270+ solved problems from quietly evaporating. I write the backend in Python and C++, the interfaces in React, Next.js and Tailwind, and I design the thing in Figma before it exists — which is also what I did commercially for Xenon Media. I'd rather ship a quiet, correct tool than a loud demo.",
     spec: [
       { k: "Name", v: "Jatin Choudhary" },
-      { k: "Program", v: "B.Tech, Computer Science & Engineering" },
       { k: "Institution", v: "SATI, Vidisha" },
+      { k: "Program", v: "B.Tech, Computer Science & Engineering" },
       { k: "Batch", v: "2025 – 2029 · GPA 8.00" },
       { k: "Base", v: "Indore & Vidisha, MP, India" },
       { k: "Focus", v: "Algorithms, backend systems, UI/UX" },

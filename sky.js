@@ -623,9 +623,10 @@ function start() {
       mottleCount: 20,
       craters: 0,
       rim: 'rgba(224,242,255,0.75)',
-      bands: { count: 15, colors: ['rgba(232,246,255,0.32)', 'rgba(18,38,66,0.42)'] },
+      bands: { count: 18, colors: ['rgba(232,246,255,0.32)', 'rgba(18,38,66,0.42)'] },
       caps: 'rgba(240,250,255,0.85)',
-      tilt: 0.18
+      tilt: 0.18,
+      ring: '#9fe8ff'
     },
     core: {
       glow: '#ffb267',
@@ -634,8 +635,10 @@ function start() {
       mottleCount: 24,
       craters: 10,
       rim: 'rgba(255,240,214,0.75)',
-      bands: { count: 12, colors: ['rgba(255,226,170,0.34)', 'rgba(140,70,20,0.4)'] },
-      tilt: -0.14
+      bands: { count: 14, colors: ['rgba(255,226,170,0.34)', 'rgba(140,70,20,0.4)'] },
+      storm: { x: 0.34, y: 0.46, r: 190, hot: 'rgba(255,244,214,0.9)', cool: 'rgba(196,116,40,0.72)' },
+      tilt: -0.14,
+      moon: { color: '#ffd9a0', size: 0.16, dist: 1.72 }
     },
     codefluent: {
       glow: '#63e6ff',
@@ -646,7 +649,8 @@ function start() {
       rim: 'rgba(235,255,255,0.8)',
       bands: { count: 10, colors: ['rgba(230,255,255,0.3)', 'rgba(10,70,95,0.35)'] },
       caps: 'rgba(246,255,255,0.9)',
-      tilt: 0.24
+      tilt: 0.24,
+      ring: '#7ff0ff'
     },
     sync75: {
       glow: '#b58cff',
@@ -656,7 +660,9 @@ function start() {
       craters: 6,
       rim: 'rgba(240,230,255,0.75)',
       bands: { count: 14, colors: ['rgba(226,206,255,0.32)', 'rgba(52,32,110,0.4)'] },
-      tilt: -0.22
+      storm: { x: 0.38, y: 0.42, r: 180, hot: 'rgba(255,225,255,0.92)', cool: 'rgba(140,96,240,0.7)' },
+      tilt: -0.22,
+      moon: { color: '#e7d8ff', size: 0.17, dist: 1.7 }
     },
     galactic: {
       glow: '#8b78ff',
@@ -666,7 +672,8 @@ function start() {
       craters: 0,
       rim: 'rgba(210,200,255,0.7)',
       bands: { count: 28, colors: ['rgba(180,160,255,0.34)', 'rgba(16,8,44,0.45)'] },
-      tilt: 0.1
+      tilt: 0.1,
+      ring: '#b9a8ff'
     },
     library: {
       glow: '#d3b98a',
@@ -675,13 +682,34 @@ function start() {
       mottleCount: 26,
       craters: 30,
       rim: 'rgba(255,246,226,0.65)',
-      tilt: -0.28
+      tilt: -0.28,
+      ring: '#e3d0ab',
+      moon: { color: '#f2e6cd', size: 0.18, dist: 1.74 }
     }
   };
 
-  function worldTexture(spec) {
+  function ringTexture(color) {
     const W = 512;
-    const H = 256;
+    const c = document.createElement('canvas');
+    c.width = W;
+    c.height = 8;
+    const x = c.getContext('2d');
+    for (let i = 0; i < W; i += 1) {
+      const t = i / W;
+      // a few darker gaps, like real ring divisions
+      const gap = Math.abs(Math.sin(t * 9.1)) < 0.16 || Math.abs(t - 0.63) < 0.02;
+      x.globalAlpha = gap ? 0.05 : 0.3 + 0.45 * Math.abs(Math.sin(t * 23.0));
+      x.fillStyle = color;
+      x.fillRect(i, 0, 1, 8);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  function worldTexture(spec) {
+    const W = 1024;
+    const H = 512;
     const c = document.createElement('canvas');
     c.width = W;
     c.height = H;
@@ -701,8 +729,8 @@ function start() {
     for (let i = 0; i < spec.mottleCount; i += 1) {
       const mx = Math.random() * W;
       const my = Math.random() * H;
-      const rx = 24 + Math.random() * 96;
-      const ry = 10 + Math.random() * 40;
+      const rx = 40 + Math.random() * 190;
+      const ry = 16 + Math.random() * 70;
       const color = spec.mottle[(Math.random() * spec.mottle.length) | 0];
       wrapped((off) => {
         const rg = x.createRadialGradient(mx + off, my, 0, mx + off, my, rx);
@@ -735,7 +763,7 @@ function start() {
     for (let i = 0; i < spec.craters; i += 1) {
       const cx = Math.random() * W;
       const cy = H * (0.18 + Math.random() * 0.64);
-      const r = 4 + Math.random() * 15;
+      const r = 6 + Math.random() * 26;
       wrapped((off) => {
         x.save();
         x.globalAlpha = 0.55;
@@ -749,6 +777,25 @@ function start() {
         x.beginPath();
         x.ellipse(cx + off, cy - r * 0.08, r, r * 0.72, 0, Math.PI * 1.05, Math.PI * 2);
         x.stroke();
+        x.restore();
+      });
+    }
+
+    // a named storm, if this world has one
+    if (spec.storm) {
+      const sx = W * spec.storm.x;
+      const sy = H * spec.storm.y;
+      wrapped((off) => {
+        const rg = x.createRadialGradient(sx + off, sy, 0, sx + off, sy, spec.storm.r);
+        rg.addColorStop(0, spec.storm.hot);
+        rg.addColorStop(0.55, spec.storm.cool);
+        rg.addColorStop(1, 'rgba(0,0,0,0)');
+        x.save();
+        x.translate(sx + off, sy);
+        x.scale(1, 0.45);
+        x.translate(-(sx + off), -sy);
+        x.fillStyle = rg;
+        x.fillRect(sx + off - spec.storm.r, sy - spec.storm.r, spec.storm.r * 2, spec.storm.r * 2);
         x.restore();
       });
     }
@@ -771,6 +818,10 @@ function start() {
   }
 
   const worlds = [];
+  // Ring radii are relative to the sphere: wide enough to read as a ring
+  // system, tight enough to stay inside the card's column.
+  const RING_INNER = 1.22;
+  const RING_OUTER = 1.72;
 
   document.querySelectorAll('.card__world').forEach((slot) => {
     const spec = WORLDS[slot.dataset.world];
@@ -779,10 +830,58 @@ function start() {
     const group = new THREE.Group();
     group.rotation.z = spec.tilt || 0;
     const sphere = new THREE.Mesh(
-      new THREE.SphereGeometry(1, 56, 40),
-      new THREE.MeshStandardMaterial({ map: worldTexture(spec), roughness: 0.88, metalness: 0.05 })
+      new THREE.SphereGeometry(1, 72, 48),
+      new THREE.MeshStandardMaterial({ map: worldTexture(spec), roughness: 0.88, metalness: 0.04 })
     );
     group.add(sphere);
+
+    // a ring system: the strip of divisions is mapped across the radius
+    if (spec.ring) {
+      const ring = new THREE.Mesh(
+        new THREE.RingGeometry(RING_INNER, RING_OUTER, 128, 1),
+        new THREE.MeshBasicMaterial({
+          map: ringTexture(spec.ring),
+          color: 0xffffff,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.8,
+          depthWrite: false
+        })
+      );
+      const uv = ring.geometry.attributes.uv;
+      const pos = ring.geometry.attributes.position;
+      for (let i = 0; i < uv.count; i += 1) {
+        const r = Math.hypot(pos.getX(i), pos.getY(i));
+        uv.setXY(i, (r - RING_INNER) / (RING_OUTER - RING_INNER), 0.5);
+      }
+      uv.needsUpdate = true;
+      ring.rotation.x = Math.PI / 2 - 0.34;
+      group.add(ring);
+    }
+
+    // a moon on its own tilted orbit, so the sphere reads as a world
+    let orbit = null;
+    if (spec.moon) {
+      orbit = new THREE.Group();
+      orbit.rotation.set(0.3, Math.random() * Math.PI * 2, -0.25);
+      const moon = new THREE.Mesh(
+        new THREE.SphereGeometry(spec.moon.size, 32, 24),
+        new THREE.MeshStandardMaterial({
+          map: worldTexture({
+            base: [spec.moon.color, spec.moon.color],
+            mottle: ['rgba(0,0,0,0.35)', 'rgba(255,255,255,0.35)'],
+            mottleCount: 12,
+            craters: 16,
+            rim: 'rgba(255,255,255,0.6)'
+          }),
+          roughness: 0.95,
+          metalness: 0
+        })
+      );
+      moon.position.x = spec.moon.dist;
+      orbit.add(moon);
+      group.add(orbit);
+    }
 
     // a soft additive halo, so the sphere melts into the card's window
     const halo = new THREE.Sprite(
@@ -790,7 +889,7 @@ function start() {
         map: disc,
         color: new THREE.Color(spec.glow),
         transparent: true,
-        opacity: 0.32,
+        opacity: 0.24,
         depthWrite: false,
         blending: THREE.AdditiveBlending
       })
@@ -801,7 +900,7 @@ function start() {
 
     projScene.add(group);
 
-    const world = { slot, group, sphere, spin: 0.0016 + Math.random() * 0.0014, hover: 0, hoverT: 0 };
+    const world = { slot, group, sphere, orbit, spin: 0.0016 + Math.random() * 0.0014, hover: 0, hoverT: 0 };
     worlds.push(world);
 
     const card = slot.closest('.card');
@@ -837,6 +936,7 @@ function start() {
       world.group.position.set(rect.left + rect.width / 2 - vw / 2, vh / 2 - (rect.top + rect.height / 2), 0);
       world.group.scale.setScalar(radius);
       world.sphere.rotation.y += world.spin;
+      if (world.orbit) world.orbit.rotation.y += 0.006;
     }
   }
 

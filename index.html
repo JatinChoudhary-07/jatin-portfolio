@@ -97,18 +97,30 @@
 
     <section class="section" id="about">
       <div class="wrap">
-        <header class="sec-head reveal">
-          <p class="eyebrow">01 — About</p>
-          <h2>Spec sheet</h2>
-          <p class="sec-sub">Who is flying this thing, and what he is currently pointed at.</p>
-        </header>
         <div class="about">
-          <div class="about__copy reveal">
-            <p id="about-copy"></p>
-            <p class="about__aside mono">Currently: semester coursework, KrayaSetu solver tuning, and freelance interface work.</p>
-            <ul class="telemetry mono" id="hero-telemetry"></ul>
+          <div class="about__portrait reveal">
+            <div class="porthole-wrap">
+              <svg class="porthole-arc" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="48"></circle>
+              </svg>
+              <div class="porthole">
+                <div class="porthole-glass">
+                  <img class="porthole-img" src="assets/space-telemetry.jpg" alt="The nebula, seen through the viewport" />
+                </div>
+                <span class="porthole-sweep" aria-hidden="true"></span>
+              </div>
+            </div>
+            <p class="about__coords mono">22.72°N 75.86°E · Indore, IN</p>
           </div>
-          <dl class="spec reveal" id="about-spec"></dl>
+
+          <div class="about__body reveal">
+            <p class="eyebrow">01 — About</p>
+            <h2 class="about__title">About me</h2>
+            <p class="about__lede" id="about-copy"></p>
+            <dl class="record" id="about-spec"></dl>
+            <ul class="telemetry mono" id="hero-telemetry"></ul>
+            <div class="social-card" id="about-social" aria-label="Contact links"></div>
+          </div>
         </div>
       </div>
     </section>

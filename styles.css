@@ -633,42 +633,209 @@ body.is-loading { overflow: hidden; }
 .sub-head h3 { font-size: clamp(1.9rem, 3.8vw, 2.7rem); line-height: 1.1; margin-bottom: 0; }
 .sub-head .eyebrow { margin-bottom: 16px; }
 
-/* ---------- about ---------- */
+/* ---------- about: a viewport and a crew record ---------- */
 
 .about {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 56px;
-  align-items: start;
-}
-.about__copy p { font-size: 1.08rem; color: rgba(238, 241, 246, 0.94); }
-.about__aside {
-  margin-top: 24px !important;
-  padding-left: 14px;
-  border-left: 1px solid var(--line-2);
-  font-size: 0.72rem !important;
-  line-height: 1.9;
-  letter-spacing: 0.04em;
-  color: var(--dim) !important;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: center;
 }
 
-.spec { border-top: 1px solid var(--line); }
-.spec__row {
-  display: grid;
-  grid-template-columns: 116px minmax(0, 1fr);
-  gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-  align-items: baseline;
+.about__portrait {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
 }
-.spec dt {
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
+
+/* One hairline ring, a thin inner bevel and a slow outer arc — an optical
+   viewport rather than a machined hatch. */
+.porthole-wrap {
+  position: relative;
+  width: min(350px, 76vw);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+.porthole {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.06) 38%,
+    rgba(255, 255, 255, 0.02) 62%,
+    rgba(63, 232, 255, 0.35)
+  );
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 40px 90px rgba(2, 6, 18, 0.75),
+    0 0 70px rgba(124, 92, 255, 0.16);
+}
+.porthole-glass {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #060b18;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    inset 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+.porthole-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 72% 52%;
+  transform: scale(1.08);
+  filter: contrast(1.06) saturate(1.12) brightness(1.18);
+}
+/* a single specular sweep, plus a vignette to seat the view */
+.porthole-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(142deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 22%, transparent 40%),
+    radial-gradient(circle at 50% 46%, transparent 52%, rgba(4, 8, 18, 0.62) 100%);
+}
+/* the spin lives on the <circle>, so rotating it never grows a layout box */
+.porthole-arc {
+  position: absolute;
+  inset: -7.5%;
+  width: 115%;
+  height: 115%;
+  overflow: visible;
+  pointer-events: none;
+}
+.porthole-arc circle {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.32);
+  stroke-width: 0.45;
+  stroke-dasharray: 62 240;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: arcSpin 26s linear infinite;
+}
+@keyframes arcSpin {
+  to { transform: rotate(360deg); }
+}
+.porthole-sweep {
+  position: absolute;
+  inset: -10%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  pointer-events: none;
+}
+.about__coords {
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(198, 203, 220, 0.92);
+  color: var(--dim);
 }
-.spec dd { font-size: 1.04rem; color: var(--text); }
+
+.about__title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.7rem, 6.6vw, 4.9rem);
+  line-height: 1.04;
+  letter-spacing: -0.014em;
+  margin: 14px 0 20px;
+}
+.about__lede {
+  max-width: 58ch;
+  margin-bottom: 30px;
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--muted);
+}
+
+/* --- the crew record --- */
+.record { border-top: 1px solid var(--line); }
+.record__row {
+  display: grid;
+  grid-template-columns: minmax(96px, 0.42fr) auto minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: baseline;
+  padding: 0.78rem 0;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.35s ease, padding-left 0.35s ease;
+}
+.record__row:hover {
+  background: rgba(124, 92, 255, 0.07);
+  padding-left: 0.5rem;
+}
+.record dt {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dim);
+  padding-top: 0.3em;
+}
+.record__sep {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--accent-2);
+  opacity: 0.9;
+}
+.record dd {
+  font-size: 1rem;
+  color: var(--text);
+  letter-spacing: -0.005em;
+  word-break: break-word;
+}
+
+/* --- comms: clipped-corner instrument tiles --- */
+.social-card {
+  display: flex;
+  gap: 0.7rem;
+  margin-top: 26px;
+}
+.social-card a {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  clip-path: polygon(22% 0, 100% 0, 100% 78%, 78% 100%, 0 100%, 0 22%);
+  background: linear-gradient(150deg, rgba(124, 92, 255, 0.18), rgba(63, 232, 255, 0.05));
+  box-shadow: inset 0 0 0 1px rgba(63, 232, 255, 0.28);
+  overflow: hidden;
+  transition: transform 0.4s ease, background 0.35s ease, box-shadow 0.35s ease;
+}
+.social-card a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
+  transform: translateX(-130%);
+  transition: transform 0.7s ease;
+}
+.social-card a:hover::before { transform: translateX(130%); }
+.social-card a svg {
+  position: relative;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  transition: transform 0.4s ease;
+}
+.social-card a svg.stroked { fill: none; stroke: currentColor; }
+.social-card a:hover {
+  transform: translateY(-4px);
+  background: linear-gradient(150deg, rgba(124, 92, 255, 0.55), rgba(63, 232, 255, 0.2));
+  box-shadow: inset 0 0 0 1px rgba(63, 232, 255, 0.85), 0 0 26px rgba(124, 92, 255, 0.45);
+}
+.social-card a:hover svg { transform: scale(1.12); }
 
 /* ---------- timeline ---------- */
 
@@ -810,7 +977,7 @@ body.is-loading { overflow: hidden; }
   flex: none;
   width: 168px;
   height: 168px;
-  margin: 0 auto 1.5rem;
+  margin: 0 auto 2.1rem;
   border-radius: 50%;
   pointer-events: none;
 }
@@ -1489,7 +1656,7 @@ textarea { min-height: 118px; resize: vertical; }
 
   .card__world { width: 128px; height: 128px; margin-bottom: 1.1rem; }
 
-  .spec__row { grid-template-columns: 92px minmax(0, 1fr); gap: 10px; }
+  .record__row { grid-template-columns: 86px auto minmax(0, 1fr); gap: 10px; }
   .tl-card, .card, .form, .cert, .transmission { padding: 18px; }
   .skill-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
   .profile { grid-template-columns: 40px minmax(0, 1fr); }
