@@ -79,16 +79,36 @@
       .join('');
   }
 
+  /* ---------- education ---------- */
+  const edu = $('#edu-list');
+  if (edu && Array.isArray(D.education)) {
+    edu.innerHTML = D.education
+      .map(
+        (e) => `
+        <article class="edu__card reveal">
+          <div>
+            <h4 class="edu__school">${esc(e.institution)}</h4>
+            <p class="edu__degree mono">${esc(e.degree)}</p>
+          </div>
+          <p class="edu__when mono">${esc(e.when)}<span>${esc(e.gpa)}</span></p>
+          <p class="edu__note">${esc(e.note)}</p>
+          <ul class="chips">${e.focus.map((f) => `<li class="chip">${esc(f)}</li>`).join('')}</ul>
+        </article>`
+      )
+      .join('');
+  }
+
   /* ---------- projects ---------- */
   const projects = $('#projects-grid');
   if (projects) {
     projects.innerHTML = D.projects
       .map(
-        (p) => `
-        <article class="card card--world reveal">
+        (p, i) => `
+        <article class="card card--world reveal" style="--glow:${esc(p.glow || '#3fe8ff')}">
+          <span class="card__index mono" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
           <div class="card__world" data-world="${esc(p.world || '')}" aria-hidden="true"></div>
           <div class="card__top">
-            <span class="card__cat">${esc(p.category)}</span>
+            <span class="card__cat"><i class="card__dot" aria-hidden="true"></i>${esc(p.category)}</span>
             <span class="status-tag">${esc(p.status)}</span>
           </div>
           <h3 class="card__title">${esc(p.title)}</h3>

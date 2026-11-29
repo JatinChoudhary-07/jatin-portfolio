@@ -708,8 +708,10 @@ function start() {
   }
 
   function worldTexture(spec) {
-    const W = 1024;
-    const H = 512;
+    // Phones get half-resolution surfaces: at this size the difference is
+    // invisible and the canvas work per world drops fourfold.
+    const W = mobile ? 512 : 1024;
+    const H = mobile ? 256 : 512;
     const c = document.createElement('canvas');
     c.width = W;
     c.height = H;
@@ -763,10 +765,10 @@ function start() {
     for (let i = 0; i < spec.craters; i += 1) {
       const cx = Math.random() * W;
       const cy = H * (0.18 + Math.random() * 0.64);
-      const r = 6 + Math.random() * 26;
+      const r = 5 + Math.random() * 20;
       wrapped((off) => {
         x.save();
-        x.globalAlpha = 0.55;
+        x.globalAlpha = 0.42;
         x.fillStyle = 'rgba(0,0,0,0.8)';
         x.beginPath();
         x.ellipse(cx + off, cy, r, r * 0.72, 0, 0, Math.PI * 2);
@@ -830,12 +832,13 @@ function start() {
     const group = new THREE.Group();
     group.rotation.z = spec.tilt || 0;
     const sphere = new THREE.Mesh(
-      new THREE.SphereGeometry(1, 72, 48),
+      new THREE.SphereGeometry(1, mobile ? 48 : 72, mobile ? 32 : 48),
       new THREE.MeshStandardMaterial({ map: worldTexture(spec), roughness: 0.88, metalness: 0.04 })
     );
     group.add(sphere);
 
     // a ring system: the strip of divisions is mapped across the radius
+    let ringMat = null;
     if (spec.ring) {
       const ring = new THREE.Mesh(
         new THREE.RingGeometry(RING_INNER, RING_OUTER, 128, 1),
@@ -857,6 +860,7 @@ function start() {
       uv.needsUpdate = true;
       ring.rotation.x = Math.PI / 2 - 0.34;
       group.add(ring);
+      ringMat = ring.material;
     }
 
     // a moon on its own tilted orbit, so the sphere reads as a world
@@ -895,12 +899,23 @@ function start() {
       })
     );
     halo.scale.setScalar(2.1);
+    const haloMat = halo.material;
     halo.position.z = -0.2;
     group.add(halo);
 
     projScene.add(group);
 
-    const world = { slot, group, sphere, orbit, spin: 0.0016 + Math.random() * 0.0014, hover: 0, hoverT: 0 };
+    const world = {
+      slot,
+      group,
+      sphere,
+      orbit,
+      ringMat,
+      haloMat,
+      spin: 0.0016 + Math.random() * 0.0014,
+      hover: 0,
+      hoverT: 0
+    };
     worlds.push(world);
 
     const card = slot.closest('.card');
@@ -932,11 +947,14 @@ function start() {
       worldsVisible = true;
 
       world.hover += (world.hoverT - world.hover) * 0.12;
-      const radius = (rect.width / 2) * (1 + world.hover * 0.07);
+      const radius = (rect.width / 2) * (1 + world.hover * 0.09);
       world.group.position.set(rect.left + rect.width / 2 - vw / 2, vh / 2 - (rect.top + rect.height / 2), 0);
       world.group.scale.setScalar(radius);
-      world.sphere.rotation.y += world.spin;
-      if (world.orbit) world.orbit.rotation.y += 0.006;
+      // pointing at a card wakes its world up: faster spin, brighter ring
+      world.sphere.rotation.y += world.spin * (1 + world.hover * 2.2);
+      if (world.haloMat) world.haloMat.opacity = 0.24 + world.hover * 0.14;
+      if (world.ringMat) world.ringMat.opacity = 0.8 + world.hover * 0.18;
+      if (world.orbit) world.orbit.rotation.y += 0.006 * (1 + world.hover * 2.5);
     }
   }
 

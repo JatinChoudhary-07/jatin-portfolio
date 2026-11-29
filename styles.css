@@ -837,6 +837,57 @@ body.is-loading { overflow: hidden; }
 }
 .social-card a:hover svg { transform: scale(1.12); }
 
+/* ---------- education (under the flight log) ---------- */
+
+.edu { display: grid; gap: 18px; }
+.edu__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 28px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+}
+.edu__school {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.6vw, 1.95rem);
+  line-height: 1.15;
+}
+.edu__degree {
+  margin-top: 8px;
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.edu__when {
+  text-align: right;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+.edu__when span {
+  display: block;
+  margin-top: 6px;
+  color: var(--dim);
+  letter-spacing: 0.08em;
+}
+.edu__note {
+  grid-column: 1 / -1;
+  max-width: 74ch;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.edu__card .chips { grid-column: 1 / -1; }
+
+@media (max-width: 640px) {
+  .edu__card { grid-template-columns: minmax(0, 1fr); }
+  .edu__when { text-align: left; }
+}
+
 /* ---------- timeline ---------- */
 
 .timeline { position: relative; }
@@ -1012,8 +1063,52 @@ body.is-loading { overflow: hidden; }
 .card--world:hover .card__title,
 .card--world:focus-within .card__title {
   color: #fff;
-  text-shadow: 0 0 22px rgba(63, 232, 255, 0.6);
+  text-shadow: 0 0 22px var(--glow, rgba(63, 232, 255, 0.6));
 }
+
+/* an instrument number, and a planet-coloured marker on the category */
+.card__index {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.28);
+}
+.card__dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--glow, var(--accent-2));
+  box-shadow: 0 0 10px var(--glow, var(--accent-2));
+  vertical-align: middle;
+}
+
+/* On a wide screen the orbits sit at different heights, so the row reads as a
+   system instead of a grid — the text below stays on one baseline. */
+@media (min-width: 901px) {
+  .card--world:nth-child(3n + 2) .card__world { margin-top: 34px; }
+  .card--world:nth-child(3n) .card__world { margin-top: 14px; }
+}
+
+/* the hairline that drops out of the planet on hover, like a readout stem */
+.card__world::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 0;
+  background: var(--glow, #9fe8ff);
+  box-shadow: 0 0 8px var(--glow, #9fe8ff);
+  transform: translateX(-50%);
+  opacity: 0.85;
+  transition: height 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card--world:hover .card__world::after,
+.card--world:focus-within .card__world::after { height: 18px; }
 
 .card--world .card__desc { max-width: 36ch; font-size: 0.9rem; }
 .card--world .chips { justify-content: center; }
@@ -1079,7 +1174,17 @@ body.is-loading { overflow: hidden; }
   background: rgba(255, 255, 255, 0.03);
   color: #c6cdda;
   white-space: nowrap;
+  transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
+.chip:hover {
+  transform: translateY(-1px);
+  border-color: rgba(63, 232, 255, 0.32);
+  color: #fff;
+}
+
+/* the card number wakes up with its planet */
+.card--world:hover .card__index,
+.card--world:focus-within .card__index { color: var(--glow, rgba(255, 255, 255, 0.6)); }
 
 .card__links {
   display: flex;
@@ -1093,6 +1198,7 @@ body.is-loading { overflow: hidden; }
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  transition: gap 0.25s ease, color 0.25s ease;
   font-family: var(--mono);
   font-size: 0.68rem;
   letter-spacing: 0.1em;

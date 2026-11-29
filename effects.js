@@ -197,6 +197,10 @@
 
   const finishBoot = () => {
     document.body.classList.remove('is-loading');
+    // Also retire the overlay: if the tab loaded in the background, rAF is
+    // paused and the launch would otherwise leave a full-screen panel on top
+    // of a page that is already scrollable.
+    if (preloader) preloader.classList.add('done');
     if (heroName) heroName.classList.add('is-lit');
     const heroInner = document.querySelector('.hero__inner');
     if (heroInner) heroInner.classList.add('is-lit');
@@ -296,10 +300,21 @@
   const sweepReveals = () => {
     if (!pending.length) return;
     const line = window.innerHeight * 0.88;
+    const entered = [];
     pending = pending.filter((el) => {
       if (el.getBoundingClientRect().top > line) return true;
-      el.classList.add('is-in');
+      entered.push(el);
       return false;
+    });
+    // A group that arrives together still arrives in order. The delay is
+    // cleared afterwards so it never slows a later hover transition.
+    entered.forEach((el, i) => {
+      const delay = el.dataset.delay ? 0 : Math.min(i, 5) * 70;
+      if (delay) {
+        el.style.transitionDelay = `${delay}ms`;
+        window.setTimeout(() => { el.style.transitionDelay = ''; }, delay + 1300);
+      }
+      el.classList.add('is-in');
     });
   };
 
@@ -596,7 +611,8 @@
 
     sweepReveals();
     renderCloud();
-    if (window.SKY) window.SKY.update(state);
+    // Reduced motion keeps the first rendered frame and leaves it still.
+    if (window.SKY && !reduceMotion) window.SKY.update(state);
 
     requestAnimationFrame(tick);
   }
