@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jatin Choudhary — Résumé</title>
+  <style>
+    :root {
+      --ink: #14121f;
+      --soft: #4a4760;
+      --faint: #767290;
+      --rule: #dedbe8;
+      --accent: #5a3ce0;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 32px 16px 56px;
+      background: #0b0722;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 10.6pt;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .sheet {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 44px 48px;
+      background: #fff;
+      box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
+      border-radius: 4px;
+    }
+
+    .head { border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 20px; }
+
+    h1 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 25pt;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .role {
+      margin: 6px 0 0;
+      font-family: var(--mono);
+      font-size: 8.4pt;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .meta { margin: 8px 0 0; font-size: 9pt; color: var(--soft); }
+    .meta + .meta { margin-top: 3px; }
+    .meta a { border-bottom: 1px solid var(--rule); }
+
+    section { margin-top: 18px; }
+
+    h2 {
+      margin: 0 0 8px;
+      font-family: var(--mono);
+      font-size: 8pt;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--faint);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 5px;
+    }
+
+    p { margin: 0; }
+
+    .entry { margin-bottom: 11px; }
+    .entry:last-child { margin-bottom: 0; }
+
+    .entry__top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: baseline;
+    }
+
+    .entry__title { font-family: var(--display); font-size: 10.8pt; font-weight: 600; }
+    .entry__date { font-family: var(--mono); font-size: 8pt; color: var(--faint); white-space: nowrap; }
+    .entry__sub { font-size: 9.2pt; color: var(--soft); margin-bottom: 4px; }
+
+    ul { margin: 4px 0 0; padding-left: 14px; }
+    li { margin-bottom: 3px; }
+    li::marker { color: var(--accent); }
+
+    .stack { font-family: var(--mono); font-size: 8.2pt; color: var(--faint); }
+
+    .skill-line { display: flex; gap: 10px; margin-bottom: 4px; font-size: 9.6pt; }
+    .skill-line b {
+      flex: none;
+      width: 112px;
+      font-family: var(--mono);
+      font-size: 8pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--faint);
+      font-weight: 400;
+      padding-top: 1px;
+    }
+
+    .footnote {
+      margin-top: 22px;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+      font-size: 8pt;
+      color: var(--faint);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 12px 8px 32px; }
+      .sheet { padding: 26px 20px; }
+      .entry__top { flex-direction: column; gap: 2px; }
+      .skill-line { flex-direction: column; gap: 0; }
+      .skill-line b { width: auto; }
+    }
+
+    @page { size: A4; margin: 13mm; }
+
+    @media print {
+      body { background: #fff; padding: 0; font-size: 10pt; }
+      .sheet { box-shadow: none; border-radius: 0; max-width: none; padding: 0; }
+      a { text-decoration: none; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="head">
+      <h1>Jatin Choudhary</h1>
+      <p class="role">Software Developer · UI/UX Designer</p>
+      <p class="meta">Indore &amp; Vidisha, Madhya Pradesh, India · <a href="mailto:choudharyjatin.3110@gmail.com">choudharyjatin.3110@gmail.com</a></p>
+      <p class="meta">
+        <a href="https://github.com/JatinChoudhary-07">github.com/JatinChoudhary-07</a> ·
+        <a href="https://www.linkedin.com/in/jatin-choudhary-390336378">linkedin.com/in/jatin-choudhary-390336378</a> ·
+        <a href="https://leetcode.com/u/JatinChoudhary-07/">leetcode.com/u/JatinChoudhary-07</a>
+      </p>
+    </header>
+
+    <section>
+      <h2>Profile</h2>
+      <p>
+        Computer Science undergraduate at SATI, Vidisha (2025–2029, GPA 8.00) building constraint-aware backend systems,
+        full-stack utilities and interface design. 270+ problems solved in C++ on LeetCode. Comfortable across Python,
+        Java, TypeScript, FastAPI and Firebase, and equally at home in Figma producing design systems for commercial clients.
+      </p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry__top">
+          <span class="entry__title">B.Tech, Computer Science &amp; Engineering</span>
+          <span class="entry__date">2025 — 2029</span>
+        </div>
+        <p class="entry__sub">Samrat Ashok Technological Institute (SATI), Vidisha, Madhya Pradesh · GPA 8.00</p>
+        <p class="stack">Algorithms · Data Structures · OOP · Discrete Mathematics · Operating Systems · Computer Organization · Internet Programming · Linear Algebra</p>
+      </div>
+      <div class="entry">
+        <div class="entry__top">
+          <span class="entry__title">Senior Secondary (Class XII) &amp; Secondary (Class X) — PCM + Computer Science</span>
+          <span class="entry__date">2014 — 2025</span>
+        </div>
+        <p class="entry__sub">Holy Family Convent School, Indore · CBSE · Class XII 85% · Class X 94%</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <div class="entry">
+        <div class="entry__top">
+          <span class="entry__title">Junior UI/UX Designer — Xenon Media India</span>
+          <span class="entry__date">Oct 2025 — May 2026</span>
+        </div>
+        <ul>
+          <li>Designed website and mobile app interfaces in Figma and Elementor, building reusable layout, type and component systems that held across client projects.</li>
+          <li>Ran digital content workflows end to end — editorial templates in Canva, publishing timelines and performance tracking that tightened delivery turnaround.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Selected Projects</h2>
+      <div class="entry">
+        <div class="entry__top">
+          <span class="entry__title">KrayaSetu — Railway Block Bundling &amp; Possession Scheduling</span>
+          <span class="entry__date">Active build</span>
+        </div>
+        <p class="entry__sub">Corridor scheduling engine that bundles compatible maintenance blocks so no two possessions overlap.</p>
+        <p class="stack">React · Next.js · FastAPI · PostgreSQL · PostGIS · Google OR-Tools · NetworkX</p>
+      </div>
+      <div class="entry">
+        <div class="entry__top">
+          <span class="entry__title">CORE — Campus Operations &amp; Resource Engine</span>
+          <span class="entry__date">Deployed</span>
+        </div>
+        <p class="entry__sub">Role-based campus platform with dedicated dashboards, real-time grievance tracking and authenticated access.</p>
+        <p class="stack">HTML · CSS · JavaScript · Firebase Auth · Firestore · Firebase Hosting</p>
+      </div>
+      <div class="entry">
+        <div class="entry__top">
+          <span class="entry__title">CodeFluent — DSA Progress &amp; Revision Tracker</span>
+          <span class="entry__date">Live</span>
+        </div>
+        <p class="entry__sub">Browser-only tracker for organising solved problems by topic and reviewing them on a schedule.</p>
+        <p class="stack">HTML · CSS · JavaScript · GitHub Pages</p>
+      </div>
+      <div class="entry">
+        <div class="entry__top">
+          <span class="entry__title">75Sync — Timetable-Aware Attendance Manager</span>
+          <span class="entry__date">Live</span>
+        </div>
+        <p class="entry__sub">Cloud-synced attendance tracking with live percentage projection and holiday/cancelled-lecture exclusions.</p>
+        <p class="stack">JavaScript · Firebase Firestore · Firebase Hosting</p>
+      </div>
+      <div class="entry">
+        <div class="entry__top">
+          <span class="entry__title">Also built</span>
+          <span class="entry__date">Ongoing</span>
+        </div>
+        <p class="entry__sub">Galactic Civilization Dashboard (Python, Streamlit, Plotly, ReportLab) · Advanced Library Management System (Java, Swing, OOP) · Glowverse (desktop ambience + browser extension) · AlgoVisual Pro (Three.js visualiser) · CertifyX (template-driven PDF/DOCX generator).</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skill-line"><b>Languages</b><span>C · C++ · Python · Java · JavaScript · TypeScript · SQL</span></div>
+      <div class="skill-line"><b>Frontend</b><span>React.js · Next.js · HTML5 · CSS3 · Tailwind CSS · Streamlit · Three.js · Elementor</span></div>
+      <div class="skill-line"><b>Backend &amp; Data</b><span>FastAPI · Node.js · PostgreSQL · PostGIS · Firebase · Supabase</span></div>
+      <div class="skill-line"><b>CS &amp; Data</b><span>DSA · OOP · Operating Systems · Computer Organization · Pandas · Plotly · ReportLab · NetworkX · OR-Tools</span></div>
+      <div class="skill-line"><b>Design &amp; Tools</b><span>Figma · Canva · Git · GitHub · VS Code · Antigravity IDE</span></div>
+    </section>
+
+    <section>
+      <h2>Certification &amp; Activities</h2>
+      <div class="entry">
+        <p><strong>Algorithm Design and Analysis</strong> — NPTEL, 8-week online course.</p>
+      </div>
+      <div class="entry">
+        <p>IEEE-format research manuscript on integrated railway maintenance block bundling and constraint-based possession scheduling. Hackathons: Smart India Hackathon (internal round), DUHacks 5.0, Hackxios 2K25, Sui Overflow 2026. Member: Coding Club SATI, Wiki Club SATI, GDG On Campus SATI, NCC.</p>
+      </div>
+    </section>
+
+    <footer class="footnote">
+      <span>Jatin Choudhary · choudharyjatin.3110@gmail.com</span>
+      <span>Indore &amp; Vidisha, India</span>
+    </footer>
+  </main>
+
+  <script>
+    if (window.location.hash === '#print') {
+      window.addEventListener('load', function () {
+        window.setTimeout(function () { window.print(); }, 350);
+      });
+    }
+  </script>
+</body>
+</html>

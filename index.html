@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>document.documentElement.classList.add('js');</script>
+  <title>Jatin Choudhary — Software Developer & UI/UX Designer</title>
+  <meta name="description" content="Portfolio of Jatin Choudhary — computer science undergraduate at SATI Vidisha building constraint solvers, campus platforms and Figma interfaces." />
+  <meta name="keywords" content="Jatin Choudhary, software developer, UI UX designer, SATI Vidisha, FastAPI, React, Next.js, KrayaSetu, portfolio" />
+  <meta name="author" content="Jatin Choudhary" />
+  <meta name="theme-color" content="#030014" />
+  <meta name="color-scheme" content="dark" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Jatin Choudhary — Software Developer & UI/UX Designer" />
+  <meta property="og:description" content="Constraint solvers, campus platforms and quiet interfaces. B.Tech CSE at SATI Vidisha, 270+ problems solved on LeetCode." />
+  <meta property="og:image" content="assets/space-telemetry.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Jatin Choudhary — Software Developer & UI/UX Designer" />
+  <meta name="twitter:description" content="Constraint solvers, campus platforms and quiet interfaces." />
+  <meta name="twitter:image" content="assets/space-telemetry.jpg" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23030014'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' fill='%233fe8ff' text-anchor='middle'%3EJC%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="is-loading">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="pre__inner">
+      <p class="pre__mark">Jatin Choudhary</p>
+      <div class="pre__rule"><span id="pre-bar"></span></div>
+      <div class="pre__foot">
+        <span class="pre__status" id="pre-status">Systems check</span>
+        <span class="pre__count" id="pre-count">00</span>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div id="sky-fallback" aria-hidden="true"></div>
+  <div class="haze" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="reticle" id="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="scroll-rail" aria-hidden="true"><i></i></div>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="brand" href="#home">
+        <span class="brand__mark">JC</span>
+        <span class="brand__name">Jatin Choudhary</span>
+      </a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#certs">Certs</a>
+        <a href="#profiles">Profiles</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="hero__stage">
+        <div class="wrap hero__inner">
+          <p class="hero__tag"><i aria-hidden="true"></i> Personal portfolio</p>
+          <h1 class="hero__name" id="hero-name">
+            <span class="hero__word" id="hero-first">Jatin</span>
+            <span class="hero__word hero__last" id="hero-last">Choudhary</span>
+          </h1>
+          <p class="hero__tagline">
+            <span class="hero__typed" id="tagline">Ideate. Design. Develop. Innovate.</span><span class="caret" aria-hidden="true"></span>
+          </p>
+        </div>
+        <a class="scrollcue mono" href="#about"><span>Scroll</span><i aria-hidden="true"></i></a>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">01 — About</p>
+          <h2>Spec sheet</h2>
+          <p class="sec-sub">Who is flying this thing, and what he is currently pointed at.</p>
+        </header>
+        <div class="about">
+          <div class="about__copy reveal">
+            <p id="about-copy"></p>
+            <p class="about__aside mono">Currently: semester coursework, KrayaSetu solver tuning, and freelance interface work.</p>
+            <ul class="telemetry mono" id="hero-telemetry"></ul>
+          </div>
+          <dl class="spec reveal" id="about-spec"></dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">02 — Flight log</p>
+          <h2>Experience</h2>
+          <p class="sec-sub">Where the work has actually shipped, and what it moved.</p>
+        </header>
+        <ol class="timeline" id="exp-list"></ol>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">03 — Payload</p>
+          <h2>What I've built</h2>
+          <p class="sec-sub">Constraint solvers, campus platforms, and small tools I keep using myself.</p>
+        </header>
+        <div class="grid" id="projects-grid"></div>
+
+        <div class="transmissions">
+          <header class="sub-head reveal">
+            <p class="eyebrow">Deep space network</p>
+            <h3>Downlinks</h3>
+          </header>
+          <div id="transmission-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">04 — Systems</p>
+          <h2>Skills</h2>
+          <p class="sec-sub">Drag the sphere to spin it, or filter the grid if you prefer your inventory flat.</p>
+        </header>
+        <div class="skills">
+          <div class="skills__sphere reveal">
+            <p class="sphere-hint mono">Drag to spin · 36 systems online</p>
+            <div class="skill-sphere" id="skill-sphere" aria-hidden="true"></div>
+          </div>
+          <div class="skills__panel reveal">
+            <div class="tabs" id="skill-tabs" role="group" aria-label="Filter skills by category"></div>
+            <ul class="skill-grid" id="skill-grid"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="certs">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">05 — Credentials</p>
+          <h2>Certifications</h2>
+          <p class="sec-sub">The coursework that went past the syllabus.</p>
+        </header>
+        <div class="grid grid--wide" id="certs-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="profiles">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">06 — Channels</p>
+          <h2>Profiles</h2>
+          <p class="sec-sub">Where the code and the receipts live.</p>
+        </header>
+        <div class="grid" id="profiles-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">07 — Uplink</p>
+          <h2>Send a transmission</h2>
+          <p class="sec-sub">Internships, freelance interface work, or a project that needs a scheduling engine.</p>
+        </header>
+        <div class="contact">
+          <div class="contact__intro reveal">
+            <a class="contact__email" id="contact-email" href="mailto:choudharyjatin.3110@gmail.com">choudharyjatin.3110@gmail.com</a>
+            <ul class="contact__facts">
+              <li><span class="mono">Base</span> Indore &amp; Vidisha, India · IST (UTC+5:30)</li>
+              <li><span class="mono">Open to</span> Internships, freelance UI/UX, collaborations</li>
+              <li><span class="mono">Reply</span> Usually within a day or two</li>
+            </ul>
+            <button class="btn btn--ghost contact__resume" type="button" data-open-resume>View résumé</button>
+            <p class="contact__note">The form below opens your mail client with the message already written. Nothing is stored on a server.</p>
+          </div>
+
+          <form class="form reveal" id="contact-form" novalidate>
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required placeholder="Your name" />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@domain.com" />
+            </div>
+            <div class="field">
+              <label for="purpose">Purpose</label>
+              <select id="purpose" name="purpose" required></select>
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required placeholder="What are we building?"></textarea>
+            </div>
+            <button class="btn btn--primary form__submit" type="submit">Send transmission <span aria-hidden="true">→</span></button>
+            <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p class="mono footer__copy">© <span id="year">2026</span> Jatin Choudhary</p>
+      <nav class="footer__links mono" id="footer-links" aria-label="Social profiles"></nav>
+      <a class="footer__top mono" href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <dialog class="dlg" id="resume-dialog" aria-labelledby="resume-title">
+    <div class="dlg__bar">
+      <p class="mono dlg__title" id="resume-title">Résumé — Jatin Choudhary</p>
+      <div class="dlg__actions">
+        <a class="btn btn--ghost btn--sm" href="resume.html" target="_blank" rel="noopener">Open in new tab</a>
+        <a class="btn btn--ghost btn--sm" href="resume.html#print">Print / PDF</a>
+        <button class="btn btn--ghost btn--sm" type="button" data-close-resume>Close</button>
+      </div>
+    </div>
+    <iframe class="dlg__frame" title="Résumé preview"></iframe>
+  </dialog>
+
+  <noscript>
+    <p class="noscript">This portfolio renders its projects and skills from data.js, which needs JavaScript enabled.</p>
+  </noscript>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="effects.js"></script>
+  <script type="module" src="sky.js"></script>
+</body>
+</html>
