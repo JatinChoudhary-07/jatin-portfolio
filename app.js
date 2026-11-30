@@ -98,6 +98,77 @@
       .join('');
   }
 
+  /* ---------- hackathons ---------- */
+  const hacks = $('#hack-list');
+  if (hacks && Array.isArray(D.hackathons)) {
+    hacks.innerHTML = D.hackathons
+      .map(
+        (h, i) => `
+        <li class="hack reveal">
+          <span class="hack__num mono">${String(i + 1).padStart(2, '0')}</span>
+          <span class="hack__name">${esc(h.name)}</span>
+          <span class="hack__note mono">${esc(h.note || '')}</span>
+        </li>`
+      )
+      .join('');
+  }
+
+  /* ---------- gallery + lightbox ---------- */
+  const galleryGrid = $('#gallery-grid');
+  const lightbox = $('#lightbox');
+
+  if (galleryGrid && lightbox && Array.isArray(D.gallery) && D.gallery.length) {
+    const shots = D.gallery;
+    const bigImg = $('#lightbox-img');
+    const capEl = $('#lightbox-cap');
+    const countEl = $('#lightbox-count');
+    let at = 0;
+
+    galleryGrid.innerHTML = shots
+      .map(
+        (shot, i) => `
+        <button class="tile reveal" type="button" data-index="${i}">
+          <img src="${esc(shot.src)}" alt="${esc(shot.alt)}" loading="lazy" decoding="async" />
+          <span class="tile__cap">${esc(shot.caption)}</span>
+        </button>`
+      )
+      .join('');
+
+    const show = (index) => {
+      at = (index + shots.length) % shots.length;
+      const shot = shots[at];
+      bigImg.src = shot.src;
+      bigImg.alt = shot.alt;
+      capEl.textContent = shot.caption;
+      countEl.textContent = `${String(at + 1).padStart(2, '0')} / ${String(shots.length).padStart(2, '0')}`;
+    };
+
+    const openAt = (index) => {
+      show(index);
+      if (typeof lightbox.showModal === 'function') lightbox.showModal();
+      else lightbox.setAttribute('open', '');
+    };
+
+    galleryGrid.addEventListener('click', (event) => {
+      const tile = event.target.closest('.tile');
+      if (tile) openAt(Number(tile.dataset.index));
+    });
+
+    $('#lightbox-prev').addEventListener('click', () => show(at - 1));
+    $('#lightbox-next').addEventListener('click', () => show(at + 1));
+    $('#lightbox-close').addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (!lightbox.open) return;
+      if (event.key === 'ArrowLeft') show(at - 1);
+      if (event.key === 'ArrowRight') show(at + 1);
+    });
+
+    show(0);
+  }
+
   /* ---------- projects ---------- */
   const projects = $('#projects-grid');
   if (projects) {

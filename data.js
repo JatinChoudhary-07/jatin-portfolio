@@ -183,6 +183,36 @@ window.DATA = {
     }
   ],
 
+  hackathons: [
+    { name: "Smart India Hackathon", note: "Internal round" },
+    { name: "DUHacks 5.0", note: "" },
+    { name: "Hackxios 2K25", note: "2025" },
+    { name: "Sui Overflow 2026", note: "2026" }
+  ],
+
+  gallery: [
+    {
+      src: "assets/desk.webp",
+      alt: "The desk at night: posters on the wall, laptop open, monitor glowing blue",
+      caption: "The desk, after hours"
+    },
+    {
+      src: "assets/paper-first-page.webp",
+      alt: "First page of the railway maintenance manuscript",
+      caption: "Manuscript, first page"
+    },
+    {
+      src: "assets/portrait.webp",
+      alt: "Portrait of Jatin Choudhary",
+      caption: "Portrait"
+    },
+    {
+      src: "assets/space-telemetry.jpg",
+      alt: "Nebula and star field used behind the hero",
+      caption: "Hero backdrop"
+    }
+  ],
+
   certifications: [
     {
       title: "Algorithm Design and Analysis",

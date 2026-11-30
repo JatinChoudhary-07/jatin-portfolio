@@ -830,6 +830,144 @@ body.is-loading { overflow: hidden; }
 }
 .social-card a:hover svg { transform: scale(1.12); }
 
+/* ---------- hackathons (under the flight log) ---------- */
+
+.hacks {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.hack {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: baseline;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.35s ease, padding-left 0.35s ease;
+}
+.hack:hover { background: rgba(124, 92, 255, 0.07); padding-left: 0.5rem; }
+.hack__num {
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  color: var(--accent-2);
+}
+.hack__name {
+  font-family: var(--display);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  line-height: 1.2;
+}
+.hack__note {
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+  text-align: right;
+}
+
+/* ---------- gallery ---------- */
+
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+.tile {
+  position: relative;
+  display: block;
+  padding: 0;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b1024;
+  cursor: zoom-in;
+  transition: transform 0.35s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tile:hover { border-color: rgba(63, 232, 255, 0.38); box-shadow: 0 24px 50px -34px rgba(63, 232, 255, 0.5); }
+.tile:hover img { transform: scale(1.06); }
+.tile__cap {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 26px 12px 10px;
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #eef4ff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+  background: linear-gradient(
+    180deg,
+    rgba(4, 6, 20, 0) 0%,
+    rgba(4, 6, 20, 0.58) 46%,
+    rgba(4, 6, 20, 0.93) 100%
+  );
+}
+
+/* the viewer */
+.lightbox {
+  max-width: min(1100px, 94vw);
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+}
+.lightbox::backdrop {
+  background: rgba(3, 0, 20, 0.88);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.lightbox__inner { display: grid; gap: 12px; }
+.lightbox img {
+  display: block;
+  margin: 0 auto;
+  max-width: min(1100px, 94vw);
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 40px 90px -50px rgba(0, 0, 0, 0.95);
+}
+.lightbox__cap {
+  text-align: center;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.lightbox__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.lightbox__count { font-size: 0.6rem; letter-spacing: 0.16em; color: var(--dim); }
+.lightbox__btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+.lightbox__btn:hover { border-color: rgba(63, 232, 255, 0.4); background: rgba(63, 232, 255, 0.08); }
+.lightbox__close { margin-left: 8px; }
+
 /* ---------- education (under the flight log) ---------- */
 
 .edu { display: grid; gap: 18px; }

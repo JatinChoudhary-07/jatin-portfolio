@@ -138,6 +138,12 @@
           <h3>Education</h3>
         </header>
         <div class="edu" id="edu-list"></div>
+
+        <header class="sub-head reveal">
+          <p class="eyebrow">Field tests</p>
+          <h3>Hackathons</h3>
+        </header>
+        <ul class="hacks" id="hack-list"></ul>
       </div>
     </section>
 
@@ -188,6 +194,14 @@
           <p class="sec-sub">The coursework that went past the syllabus.</p>
         </header>
         <div class="grid grid--wide" id="certs-grid"></div>
+
+        <div class="gallery">
+          <header class="sub-head reveal">
+            <p class="eyebrow">Contact sheet</p>
+            <h3>Gallery</h3>
+          </header>
+          <div class="gallery__grid" id="gallery-grid"></div>
+        </div>
       </div>
     </section>
 
@@ -264,6 +278,19 @@
       </div>
     </div>
     <iframe class="dlg__frame" title="Résumé preview"></iframe>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-cap">
+    <div class="lightbox__inner">
+      <img id="lightbox-img" alt="" width="1200" height="900" />
+      <p class="lightbox__cap mono" id="lightbox-cap"></p>
+      <div class="lightbox__nav">
+        <button class="lightbox__btn" type="button" id="lightbox-prev" aria-label="Previous image">←</button>
+        <span class="lightbox__count mono" id="lightbox-count"></span>
+        <button class="lightbox__btn" type="button" id="lightbox-next" aria-label="Next image">→</button>
+        <button class="lightbox__btn lightbox__close" type="button" id="lightbox-close">Close</button>
+      </div>
+    </div>
   </dialog>
 
   <noscript>
