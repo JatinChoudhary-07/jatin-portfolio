@@ -57,6 +57,14 @@ window.DATA = {
       focus: ["Algorithms", "Backend systems", "UI/UX design"],
       note:
         "Coursework in data structures, operating systems and databases, with the interfaces for KrayaSetu and CORE built alongside it."
+    },
+    {
+      institution: "Holy Family Convent School, Indore",
+      degree: "Senior Secondary (Class XII) & Secondary (Class X) — PCM + Computer Science",
+      when: "2014 — 2025",
+      gpa: "Class XII 85% · Class X 94%",
+      focus: ["CBSE", "PCM", "Computer Science"],
+      note: "Central Board of Secondary Education, Indore, Madhya Pradesh."
     }
   ],
 
@@ -135,15 +143,20 @@ window.DATA = {
     }
   ],
 
-  transmissions: [
+  papers: [
     {
-      id: "TX 001",
-      title: "Bundling railway maintenance blocks without corridor conflicts",
-      finding:
-        "IEEE-format manuscript on integrated block bundling and constraint-based possession scheduling, written from the KrayaSetu engine: conflict graph construction, possession windows, and repair to a feasible schedule.",
-      type: "Manuscript",
-      meta: "IEEE format · repository",
-      href: "https://github.com/JatinChoudhary-07/KrayaSetuAI"
+      title: "Integrated Railway Maintenance Block Bundling",
+      subtitle:
+        "A Conceptual Decision Support Framework for Coordinated Railway Maintenance Block Planning",
+      status: "Selected for publication",
+      meta: "Manuscript · IEEE format · co-authored with five teammates",
+      authors: ["Pranav Dubey", "Dhruv Rajput", "Ananya Mishra", "Azeem Ahmad", "Jyotirmaya Lodhi", "Jatin Choudhary"],
+      guide: "Garima Jain",
+      summary:
+        "A decision-support framework that bundles compatible maintenance blocks so fewer track possessions are needed without breaching operational rules — a compatibility model separating spatial proximity from operational compatibility, constraint programming for the feasible schedule, and machine-learning estimates that inform the plan rather than decide it. Evaluated on synthetic Indian Railways data.",
+      note: "Accepted for publication — not yet published.",
+      image: "assets/paper-first-page.webp",
+      imageAlt: "First page of the manuscript: title, six authors and the abstract"
     }
   ],
 

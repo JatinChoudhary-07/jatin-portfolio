@@ -123,43 +123,24 @@
       .join('');
   }
 
-  /* ---------- transmissions ---------- */
-  /* A signal trace drawn twice end to end, then slid by half its width: the
-     loop never seams. A seeded PRNG keeps each row's noise stable across
-     reloads. */
-  const tracePoints = (seed) => {
-    let s = (seed + 1) * 9301;
-    const rand = () => (s = (s * 9301 + 49297) % 233280) / 233280;
-    const values = [];
-    for (let x = 0; x <= 98; x += 2) {
-      const burst = rand() > 0.86 ? 1 : 0.28;
-      values.push(11 + (rand() - 0.5) * 17 * burst);
-    }
-    const points = [];
-    for (let copy = 0; copy < 2; copy += 1) {
-      values.forEach((v, k) => points.push(`${copy * 100 + k * 2},${v.toFixed(1)}`));
-    }
-    points.push(`200,${values[0].toFixed(1)}`);
-    return points.join(' ');
-  };
-
-  const transmissions = $('#transmission-list');
-  if (transmissions) {
-    transmissions.innerHTML = D.transmissions
+  /* ---------- research paper ---------- */
+  const papers = $('#paper-list');
+  if (papers && Array.isArray(D.papers)) {
+    papers.innerHTML = D.papers
       .map(
-        (t, i) => `
-        <article class="transmission reveal">
-          <p class="transmission__id">${esc(t.id)}</p>
-          <div>
-            <h4 class="transmission__title">${esc(t.title)}</h4>
-            <p class="transmission__finding">${esc(t.finding)}</p>
-            <p class="transmission__meta">${esc(t.type)} · ${esc(t.meta)}</p>
-            <div class="transmission__trace" aria-hidden="true">
-              <svg viewBox="0 0 200 22" preserveAspectRatio="none"><polyline points="${tracePoints(i)}" /></svg>
-            </div>
-          </div>
-          <div class="transmission__side">
-            <a class="link" href="${esc(t.href)}" target="_blank" rel="noopener">Downlink <span aria-hidden="true">↗</span></a>
+        (p) => `
+        <article class="paper__card reveal">
+          <a class="paper__page" href="${esc(p.image)}" target="_blank" rel="noopener" aria-label="Open the first page of ${esc(p.title)}">
+            <img src="${esc(p.image)}" alt="${esc(p.imageAlt)}" width="1127" height="1600" loading="lazy" decoding="async" />
+            <span class="paper__zoom">Open page <span aria-hidden="true">↗</span></span>
+          </a>
+          <div class="paper__body">
+            <p class="paper__badge"><span class="status-tag">${esc(p.status)}</span><span class="paper__note mono">${esc(p.note)}</span></p>
+            <h4 class="paper__title">${esc(p.title)}</h4>
+            <p class="paper__subtitle">${esc(p.subtitle)}</p>
+            <p class="paper__summary">${esc(p.summary)}</p>
+            <p class="paper__authors">${p.authors.map((a) => `<b>${esc(a)}</b>`).join('<span class="paper__dot" aria-hidden="true">·</span>')}</p>
+            <p class="paper__meta mono">${esc(p.meta)}${p.guide ? ` · guide ${esc(p.guide)}` : ''}</p>
           </div>
         </article>`
       )

@@ -1202,71 +1202,96 @@ body.is-loading { overflow: hidden; }
 }
 .link:hover { border-color: var(--accent-2); }
 
-/* ---------- transmissions ---------- */
+/* ---------- research paper ---------- */
 
-.transmission {
+.paper__card {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 26px;
-  align-items: center;
-  padding: 24px;
+  grid-template-columns: minmax(0, 0.4fr) minmax(0, 1fr);
+  gap: clamp(1.6rem, 4vw, 3.2rem);
+  align-items: start;
+  padding: 26px;
   border-radius: var(--radius);
   border: 1px solid var(--line);
-  background:
-    radial-gradient(600px 200px at 0% 0%, rgba(63, 232, 255, 0.07), transparent 70%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
 }
-.transmission__id {
+
+/* the first page, as an object you can pick up and open */
+.paper__page {
+  position: relative;
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0b1024;
+  box-shadow:
+    0 30px 60px -42px rgba(0, 0, 0, 0.95),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.3s ease;
+}
+.paper__page img { display: block; width: 100%; height: auto; }
+.paper__page:hover {
+  transform: translateY(-4px);
+  border-color: rgba(63, 232, 255, 0.4);
+  box-shadow: 0 40px 70px -40px rgba(63, 232, 255, 0.35);
+}
+.paper__zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(6, 8, 20, 0.74);
   font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
-  color: var(--accent-2);
-  white-space: nowrap;
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #eef4ff;
 }
-.transmission__title {
-  font-family: var(--display);
-  font-size: 1.2rem;
-  font-weight: 400;
-  line-height: 1.35;
-  margin-bottom: 6px;
+
+.paper__body { display: flex; flex-direction: column; gap: 14px; }
+.paper__badge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
-.transmission__finding { font-size: 0.96rem; color: var(--muted); max-width: 74ch; }
-.transmission__meta {
-  margin-top: 10px;
-  font-family: var(--mono);
-  font-size: 0.64rem;
+.paper__note {
+  font-size: 0.6rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--dim);
 }
-.transmission__trace {
-  position: relative;
-  height: 22px;
-  max-width: 240px;
-  margin-top: 14px;
-  overflow: hidden;
-  opacity: 0.5;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+.paper__title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+  line-height: 1.14;
+  letter-spacing: -0.01em;
 }
-.transmission__trace svg {
-  display: block;
-  width: 200%;
-  height: 100%;
-  animation: trace-scroll 7s linear infinite;
+.paper__subtitle {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(238, 241, 246, 0.82);
 }
-.transmission__trace polyline {
-  fill: none;
-  stroke: var(--accent-2);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
+.paper__summary { max-width: 68ch; font-size: 0.95rem; color: var(--muted); }
+.paper__authors {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.9;
+  color: var(--dim);
 }
-@keyframes trace-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+.paper__authors b { font-weight: 500; color: var(--text); }
+.paper__dot { margin: 0 6px; color: var(--accent-2); }
+.paper__meta {
+  margin-top: 2px;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
 }
-
-.transmission__side { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
 
 /* ---------- skills ---------- */
 
@@ -1705,13 +1730,62 @@ textarea { min-height: 118px; resize: vertical; }
 .split-line.is-in > span { transform: none; opacity: 1; }
 .sec-head h2.split-line { margin-bottom: 10px; }
 
+/* ---------- glass ----------
+   A frosted surface over the scene: the starfield still reads through it,
+   but the copy sits on a panel instead of fighting the sky. */
+.card:not(.card--world),
+.tl-card,
+.edu__card,
+.form,
+.dlg,
+.paper__card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025));
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 34px 64px -48px rgba(0, 0, 0, 0.95);
+}
+
+/* the bar gets the same treatment, which also stops section text from
+   colliding with the links as it scrolls underneath */
+.nav {
+  background: linear-gradient(180deg, rgba(7, 5, 26, 0.78), rgba(7, 5, 26, 0.26));
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+@media (max-width: 760px) {
+  /* a blanket blur over the WebGL canvas is expensive on phone GPUs */
+  .card:not(.card--world),
+  .tl-card,
+  .edu__card,
+  .form,
+  .dlg,
+  .paper__card,
+  .nav {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .card:not(.card--world),
+  .tl-card,
+  .edu__card,
+  .form,
+  .paper__card {
+    background: linear-gradient(160deg, rgba(16, 14, 36, 0.86), rgba(9, 8, 24, 0.72));
+  }
+  .nav { background: rgba(7, 5, 26, 0.88); }
+}
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 1080px) {
   .skill-sphere { height: 620px; }
   /* the three-column downlink row needs room; stack it before it pinches */
-  .transmission { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .transmission__side { align-items: flex-start; }
+  .paper__card { grid-template-columns: minmax(0, 1fr); }
+  .paper__page { max-width: 420px; }
 }
 
 @media (max-width: 900px) {
@@ -1728,8 +1802,8 @@ textarea { min-height: 118px; resize: vertical; }
   .skills__sphere { position: static; order: -1; }
   .skill-sphere { height: 520px; }
 
-  .transmission { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .transmission__side { align-items: flex-start; }
+  .paper__card { grid-template-columns: minmax(0, 1fr); }
+  .paper__page { max-width: 420px; }
 
   .nav__inner { gap: 12px; padding-top: 1.1rem; }
   /* the full name needs ~140px the eight links do not have: show the mark */
@@ -1756,7 +1830,7 @@ textarea { min-height: 118px; resize: vertical; }
   .card__world { width: 128px; height: 128px; margin-bottom: 1.1rem; }
 
   .record__row { grid-template-columns: 86px auto minmax(0, 1fr); gap: 10px; }
-  .tl-card, .card, .form, .cert, .transmission { padding: 18px; }
+  .tl-card, .card, .form, .cert, .paper__card { padding: 18px; }
   .skill-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
   .profile { grid-template-columns: 40px minmax(0, 1fr); }
   .profile__action { grid-column: 2; }

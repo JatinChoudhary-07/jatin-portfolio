@@ -584,14 +584,19 @@ function start() {
       group.add(ringMesh);
     }
     scene.add(group);
-    planets.push({ group, surface, wire, ringMesh, appear, dist, spin: spin || 0.0009 });
+    planets.push({ group, surface, wire, ringMesh, appear, dist, baseX: x, spin: spin || 0.0009 });
   }
 
+  addPlanet({ radius: 96, color: 0x24406e, x: -1680, y: 420, dist: 2000, appear: 0.16, spin: 0.0014 });
   addPlanet({ radius: 150, color: 0x3a2a86, x: 1620, y: -300, dist: 2700, appear: 0.5, ring: true, ringColor: 0xb39dff, spin: 0.0011 });
   addPlanet({ radius: 70, color: 0x6a3a6e, x: -1480, y: 460, dist: 2500, appear: 0.6, spin: 0.0016 });
   addPlanet({ radius: 240, color: 0x1d2b58, x: -1900, y: -620, dist: 3400, appear: 0.68, spin: 0.0006 });
   addPlanet({ radius: 52, color: 0x2f6f8a, x: 1560, y: 560, dist: 2200, appear: 0.76, spin: 0.0022 });
   addPlanet({ radius: 100, color: 0x5a3a2e, x: -1320, y: -460, dist: 1900, appear: 0.84, spin: 0.0019 });
+  addPlanet({ radius: 42, color: 0x8a5a7a, x: 1480, y: -540, dist: 1500, appear: 0.3, spin: 0.0026 });
+  addPlanet({ radius: 210, color: 0x1b2854, x: 1820, y: 540, dist: 3200, appear: 0.62, ring: true, ringColor: 0x8fb8ff, spin: 0.0007 });
+  addPlanet({ radius: 30, color: 0x3f8a80, x: -1560, y: -600, dist: 1300, appear: 0.9, spin: 0.003 });
+  addPlanet({ radius: 74, color: 0x6b4a8a, x: 1640, y: 260, dist: 2400, appear: 0.97, ring: true, ringColor: 0xd8c3ff, spin: 0.0012 });
 
   /* ---------- project worlds ----------
      One lit sphere per project card, drawn in an orthographic scene where a
@@ -1142,6 +1147,9 @@ function start() {
       planet.wire.material.opacity = inView * 0.05;
       if (planet.ringMesh) planet.ringMesh.material.opacity = inView * 0.22;
       planet.group.position.z = flyZ - planet.dist;
+      // keep them inside the frustum on narrow screens, where a fixed +-1600
+      // world unit offset would put every one of them off the side
+      planet.group.position.x = planet.baseX * Math.min(1, camera.aspect / 1.5);
       planet.group.rotation.y += planet.spin;
       planet.group.visible = inView > 0.01;
     }
