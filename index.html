@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
   <!-- bump ?v= on every deploy: GitHub Pages caches these for 10 minutes, and
        a stale stylesheet next to fresh markup renders the page unstyled -->
-  <link rel="stylesheet" href="styles.css?v=20261130a" />
+  <link rel="stylesheet" href="styles.css?v=20261130c" />
 
   <script type="importmap">
     {
@@ -72,8 +72,10 @@
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
+        <a href="#design">Design</a>
         <a href="#skills">Skills</a>
         <a href="#certs">Certs</a>
+        <a href="#gallery">Beyond</a>
         <a href="#profiles">Profiles</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -200,10 +202,40 @@
           <h3>Hackathons</h3>
         </header>
         <ul class="hacks" id="hack-list">
-          <li class="hack reveal"><span class="hack__num mono">01</span><span class="hack__name">Smart India Hackathon</span><span class="hack__note mono">Internal round</span></li>
-          <li class="hack reveal"><span class="hack__num mono">02</span><span class="hack__name">DUHacks 5.0</span><span class="hack__note mono"></span></li>
-          <li class="hack reveal"><span class="hack__num mono">03</span><span class="hack__name">Hackxios 2K25</span><span class="hack__note mono">2025</span></li>
-          <li class="hack reveal"><span class="hack__num mono">04</span><span class="hack__name">Sui Overflow 2026</span><span class="hack__note mono">2026</span></li>
+          <li class="hack reveal">
+            <span class="hack__num mono">01</span>
+            <span class="hack__name">Smart India Hackathon</span>
+            <span class="hack__end">
+              <span class="hack__note mono">Internal round · 2026</span>
+              <a class="hack__cert mono" href="assets/cert-sih.webp" target="_blank" rel="noopener" data-cert-open="1">Certificate <span aria-hidden="true">↗</span></a>
+            </span>
+          </li>
+          <li class="hack reveal">
+            <span class="hack__num mono">02</span>
+            <span class="hack__name">KrackHack</span>
+            <span class="hack__end">
+              <span class="hack__note mono">GDG IIT Mandi · 48 hours</span>
+              <a class="hack__cert mono" href="assets/cert-krackhack.webp" target="_blank" rel="noopener" data-cert-open="6">Certificate <span aria-hidden="true">↗</span></a>
+            </span>
+          </li>
+          <li class="hack reveal">
+            <span class="hack__num mono">03</span>
+            <span class="hack__name">Technovision 2026</span>
+            <span class="hack__end">
+              <span class="hack__note mono">CodeCraft 2.0</span>
+              <a class="hack__cert mono" href="assets/cert-technovision.webp" target="_blank" rel="noopener" data-cert-open="4">Certificate <span aria-hidden="true">↗</span></a>
+            </span>
+          </li>
+          <li class="hack reveal"><span class="hack__num mono">04</span><span class="hack__name">DUHacks 5.0</span><span class="hack__end"></span></li>
+          <li class="hack reveal">
+            <span class="hack__num mono">05</span>
+            <span class="hack__name">Hackxios 2K25</span>
+            <span class="hack__end">
+              <span class="hack__note mono">29 Dec 2025 · Team Innovatex</span>
+              <a class="hack__cert mono" href="assets/cert-hackxios.webp" target="_blank" rel="noopener" data-cert-open="7">Certificate <span aria-hidden="true">↗</span></a>
+            </span>
+          </li>
+          <li class="hack reveal"><span class="hack__num mono">06</span><span class="hack__name">Sui Overflow 2026</span><span class="hack__end"><span class="hack__note mono">2026</span></span></li>
         </ul>
       </div>
     </section>
@@ -336,10 +368,64 @@
       </div>
     </section>
 
+    <section class="section" id="design">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">04 — Design practice</p>
+          <h2>Design</h2>
+          <p class="sec-sub">Interfaces, systems and graphics — the work that happens before the code.</p>
+        </header>
+        <!-- Static copy of data.design. Keep the two in step. -->
+        <div class="design" id="design-grid">
+          <article class="dcase reveal">
+            <div class="dcase__shot"><img src="assets/krayasetu-gantt.webp" alt="KrayaSetu dashboard showing the corridor gantt and block inspector" loading="lazy" decoding="async" /></div>
+            <div class="dcase__body">
+              <p class="dcase__kind mono">Product UI</p>
+              <h3 class="dcase__title">KrayaSetu</h3>
+              <p class="dcase__sub">Scheduling console &amp; case study</p>
+              <p class="dcase__desc">The dashboard behind the solver: a corridor gantt, conflict markers and a block inspector. Designed in Figma, built in Next.js and Tailwind, then written up as a full case study.</p>
+              <ul class="chips"><li class="chip">Figma</li><li class="chip">Next.js</li><li class="chip">Tailwind</li><li class="chip">Case study</li></ul>
+              <a class="link" href="krayasetu.html">Case study <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="dcase reveal">
+            <div class="dcase__shot dcase__shot--type" aria-hidden="true"><span>CORE</span></div>
+            <div class="dcase__body">
+              <p class="dcase__kind mono">Product UI</p>
+              <h3 class="dcase__title">CORE</h3>
+              <p class="dcase__sub">Four dashboards, one system</p>
+              <p class="dcase__desc">Screens for students, faculty, authorities and administrators that share one component language, so four audiences read the same interface differently.</p>
+              <ul class="chips"><li class="chip">Figma</li><li class="chip">HTML/CSS</li><li class="chip">Firebase</li></ul>
+              <a class="link" href="https://aegis-protocol-bd795.web.app" target="_blank" rel="noopener">Live app <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="dcase reveal">
+            <div class="dcase__shot dcase__shot--type" aria-hidden="true"><span>XENON</span></div>
+            <div class="dcase__body">
+              <p class="dcase__kind mono">Client work · 2025–26</p>
+              <h3 class="dcase__title">Xenon Media</h3>
+              <p class="dcase__sub">Interfaces &amp; content systems</p>
+              <p class="dcase__desc">Website and mobile layouts in Figma and Elementor, plus the type, spacing and component rules that kept client projects consistent; editorial templates in Canva.</p>
+              <ul class="chips"><li class="chip">Figma</li><li class="chip">Elementor</li><li class="chip">Canva</li><li class="chip">Design systems</li></ul>
+              <a class="link" href="#experience">Work history <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+        <ul class="chips design__kit" aria-label="Design capabilities">
+          <li class="chip">UI/UX design</li>
+          <li class="chip">Design systems</li>
+          <li class="chip">Wireframes</li>
+          <li class="chip">Prototypes</li>
+          <li class="chip">Posters &amp; social graphics</li>
+          <li class="chip">Editorial layout</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="section" id="skills">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="eyebrow">04 — Toolkit</p>
+          <p class="eyebrow">05 — Toolkit</p>
           <h2>Skills</h2>
           <p class="sec-sub">Languages, frameworks and tools I reach for, by category.</p>
         </header>
@@ -403,42 +489,130 @@
     <section class="section" id="certs">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="eyebrow">05 — Credentials</p>
+          <p class="eyebrow">06 — Credentials</p>
           <h2>Certifications</h2>
-          <p class="sec-sub">The coursework that went past the syllabus.</p>
+          <p class="sec-sub">Eight certificates — a conference paper, three hackathons, cloud and algorithm courses, a coding competition, and a football final.</p>
         </header>
         <div class="grid grid--wide" id="certs-grid">
           <article class="card cert reveal">
-            <p class="cert__issuer">NPTEL · 8-week online course</p>
-            <h3>Algorithm Design and Analysis</h3>
-            <p>Completed the NPTEL certification covering algorithm design paradigms, asymptotic analysis and correctness arguments — the theory behind the solvers in KrayaSetu.</p>
-            <div class="cert__meta"><span>Credential ID available on request</span></div>
+            <a class="cert__thumb" href="assets/cert-sath.webp" target="_blank" rel="noopener" data-cert-open="0" aria-label="Open the certificate: SATH 2026 paper presentation">
+              <img src="assets/cert-sath.webp" alt="Certificate of presentation for the railway maintenance block bundling paper, SATH 2026" loading="lazy" decoding="async" />
+              <span class="cert__zoom">View <span aria-hidden="true">↗</span></span>
+            </a>
+            <p class="cert__issuer"><span class="cert__kind mono">Publication</span>SATH 2026 · SATI Vidisha</p>
+            <h3>Integrated Railway Maintenance Block Bundling</h3>
+            <p>Presented the paper at the 2nd National Conference on Advanced Computer Science and Information Technology, held at SATI Vidisha with the Madhya Pradesh Council of Science and Technology.</p>
+            <div class="cert__meta"><span>29 Sep – 1 Oct 2026</span><span>Paper · six authors</span></div>
+          </article>
+          <article class="card cert reveal">
+            <a class="cert__thumb" href="assets/cert-sih.webp" target="_blank" rel="noopener" data-cert-open="1" aria-label="Open the certificate: Smart India Hackathon 2026">
+              <img src="assets/cert-sih.webp" alt="Certificate of participation for the internal round of Smart India Hackathon 2026" loading="lazy" decoding="async" />
+              <span class="cert__zoom">View <span aria-hidden="true">↗</span></span>
+            </a>
+            <p class="cert__issuer"><span class="cert__kind mono">Hackathon</span>Startup Cell · SATI Vidisha</p>
+            <h3>Smart India Hackathon 2026</h3>
+            <p>Cleared the internal round of SIH 2026, run by the Institute Startup Cell and MIIC-SATI with the Department of CSE &amp; AI.</p>
+            <div class="cert__meta"><span>10 Sep 2026 · Internal round</span><span>Hackathon</span></div>
+          </article>
+          <article class="card cert reveal">
+            <a class="cert__thumb" href="assets/cert-nptel.webp" target="_blank" rel="noopener" data-cert-open="2" aria-label="Open the certificate: NPTEL Design and Analysis of Algorithms">
+              <img src="assets/cert-nptel.webp" alt="NPTEL online certification for Design and Analysis of Algorithms, IIT Madras" loading="lazy" decoding="async" />
+              <span class="cert__zoom">View <span aria-hidden="true">↗</span></span>
+            </a>
+            <p class="cert__issuer"><span class="cert__kind mono">Course</span>NPTEL · IIT Madras</p>
+            <h3>Design and Analysis of Algorithms</h3>
+            <p>Algorithm design paradigms, asymptotic analysis and correctness arguments, closed out with a proctored exam — the theory behind the solvers in KrayaSetu.</p>
+            <div class="cert__meta"><span>Jul – Sep 2026 · 8 weeks</span><span>Score 58%</span></div>
+          </article>
+          <article class="card cert reveal">
+            <a class="cert__thumb" href="assets/cert-gcloud.webp" target="_blank" rel="noopener" data-cert-open="3" aria-label="Open the certificate: Google Cloud Study Jams 2025">
+              <img src="assets/cert-gcloud.webp" alt="Google Cloud Study Jams 2025 certificate for completing 19 modules" loading="lazy" decoding="async" />
+              <span class="cert__zoom">View <span aria-hidden="true">↗</span></span>
+            </a>
+            <p class="cert__issuer"><span class="cert__kind mono">Course</span>GDG on Campus · SATI Vidisha</p>
+            <h3>Google Cloud &amp; Generative AI</h3>
+            <p>Google Cloud Study Jams 2025: Cloud Storage, Pub/Sub, API Gateway, Cloud Functions, Vertex AI prompt design and Gemini with Streamlit — 19 modules plus the arcade game.</p>
+            <div class="cert__meta"><span>Oct 2025 · 19 modules</span><span>+ 1 arcade game</span></div>
+          </article>
+          <article class="card cert reveal">
+            <a class="cert__thumb" href="assets/cert-technovision.webp" target="_blank" rel="noopener" data-cert-open="4" aria-label="Open the certificate: Technovision 2026 CodeCraft 2.0">
+              <img src="assets/cert-technovision.webp" alt="Technovision 2026 certificate of participation for CodeCraft 2.0" loading="lazy" decoding="async" />
+              <span class="cert__zoom">View <span aria-hidden="true">↗</span></span>
+            </a>
+            <p class="cert__issuer"><span class="cert__kind mono">Competition</span>Technovision 2026 · SATI</p>
+            <h3>CodeCraft 2.0</h3>
+            <p>Coding competition in first year, second semester — timed problem solving against the clock.</p>
+            <div class="cert__meta"><span>19 – 20 Feb 2026</span><span>Participation</span></div>
+          </article>
+          <article class="card cert reveal">
+            <a class="cert__thumb" href="assets/cert-football.webp" target="_blank" rel="noopener" data-cert-open="5" aria-label="Open the certificate: football runners-up, Samrat Utsav 2026">
+              <img src="assets/cert-football.webp" alt="Football runners-up certificate and medal from Samrat Utsav 2026" loading="lazy" decoding="async" />
+              <span class="cert__zoom">View <span aria-hidden="true">↗</span></span>
+            </a>
+            <p class="cert__issuer"><span class="cert__kind mono">Sport</span>Samrat Utsav 2026 · SATI</p>
+            <h3>Football · second place</h3>
+            <p>Runners-up with the college team at Samrat Utsav 2026, the institute's annual social gathering and sports meet.</p>
+            <div class="cert__meta"><span>Annual sports meet 2025–26</span><span>Team</span></div>
+          </article>
+          <article class="card cert reveal">
+            <a class="cert__thumb" href="assets/cert-krackhack.webp" target="_blank" rel="noopener" data-cert-open="6" aria-label="Open the certificate: KrackHack, GDG IIT Mandi">
+              <img src="assets/cert-krackhack.webp" alt="GDG IIT Mandi certificate of completion for KrackHack" loading="lazy" decoding="async" />
+              <span class="cert__zoom">View <span aria-hidden="true">↗</span></span>
+            </a>
+            <p class="cert__issuer"><span class="cert__kind mono">Hackathon</span>GDG on Campus · IIT Mandi</p>
+            <h3>KrackHack</h3>
+            <p>Completed GDG IIT Mandi's 48-hour hackathon — problem framing, collaboration and a working prototype inside the deadline.</p>
+            <div class="cert__meta"><span>48-hour hackathon</span><span>Completion</span></div>
+          </article>
+          <article class="card cert reveal">
+            <a class="cert__thumb" href="assets/cert-hackxios.webp" target="_blank" rel="noopener" data-cert-open="7" aria-label="Open the certificate: HackXios 2k25">
+              <img src="assets/cert-hackxios.webp" alt="HackXios 2k25 certificate of participation from Axios and AWS" loading="lazy" decoding="async" />
+              <span class="cert__zoom">View <span aria-hidden="true">↗</span></span>
+            </a>
+            <p class="cert__issuer"><span class="cert__kind mono">Hackathon</span>Axios · with AWS</p>
+            <h3>HackXios 2k25</h3>
+            <p>Represented Team Innovatex at HackXios 2k25, the Axios hackathon held with AWS — problem framing, teamwork and a build inside the event window.</p>
+            <div class="cert__meta"><span>29 Dec 2025</span><span>Team Innovatex</span></div>
           </article>
         </div>
 
-        <div class="gallery">
-          <header class="sub-head reveal">
-            <p class="eyebrow">Images</p>
-            <h3>Gallery</h3>
-          </header>
-          <div class="gallery__grid" id="gallery-grid">
-            <button class="tile reveal" type="button" data-index="0">
-              <img src="assets/desk.webp" alt="The desk at night: posters on the wall, laptop open, monitor glowing blue" loading="lazy" decoding="async" />
-              <span class="tile__cap">The desk, after hours</span>
-            </button>
-            <button class="tile reveal" type="button" data-index="1">
-              <img src="assets/paper-first-page.webp" alt="First page of the railway maintenance manuscript" loading="lazy" decoding="async" />
-              <span class="tile__cap">Manuscript, first page</span>
-            </button>
-            <button class="tile reveal" type="button" data-index="2">
-              <img src="assets/portrait.webp" alt="Portrait of Jatin Choudhary" loading="lazy" decoding="async" />
-              <span class="tile__cap">Portrait</span>
-            </button>
-            <button class="tile reveal" type="button" data-index="3">
-              <img src="assets/space-telemetry.jpg" alt="Nebula and star field used behind the hero" loading="lazy" decoding="async" />
-              <span class="tile__cap">Hero backdrop</span>
-            </button>
-          </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">07 — Beyond code</p>
+          <h2>Beyond code</h2>
+          <p class="sec-sub">The video games I play, football, campus, the desk at 2am — everything that isn't a commit.</p>
+        </header>
+        <!-- filters are built from the `cat` field in data.gallery -->
+        <div class="tabs gallery__cats" id="gallery-cats" role="group" aria-label="Filter the gallery by category"></div>
+        <div class="gallery__grid" id="gallery-grid">
+          <button class="tile reveal" type="button" data-index="0" data-cat="Me">
+            <img src="assets/portrait.webp" alt="Portrait of Jatin Choudhary" loading="lazy" decoding="async" />
+            <span class="tile__cap">Portrait</span>
+          </button>
+          <button class="tile reveal" type="button" data-index="1" data-cat="Studio">
+            <img src="assets/desk.webp" alt="The desk at night: posters on the wall, laptop open, monitor glowing blue" loading="lazy" decoding="async" />
+            <span class="tile__cap">The desk, after hours</span>
+          </button>
+          <button class="tile reveal" type="button" data-index="2" data-cat="Sport">
+            <img src="assets/cert-football.webp" alt="Football runners-up certificate and medal from Samrat Utsav 2026" loading="lazy" decoding="async" />
+            <span class="tile__cap">Football · runners-up, Samrat Utsav 2026</span>
+          </button>
+          <button class="tile reveal" type="button" data-index="3" data-cat="Design">
+            <img src="assets/krayasetu-gantt.webp" alt="KrayaSetu scheduling dashboard with the corridor gantt" loading="lazy" decoding="async" />
+            <span class="tile__cap">KrayaSetu console</span>
+          </button>
+          <button class="tile reveal" type="button" data-index="4" data-cat="Campus">
+            <img src="assets/paper-first-page.webp" alt="First page of the railway maintenance manuscript" loading="lazy" decoding="async" />
+            <span class="tile__cap">Manuscript, first page</span>
+          </button>
+          <button class="tile reveal" type="button" data-index="5" data-cat="Studio">
+            <img src="assets/space-telemetry.jpg" alt="Nebula and star field used behind the hero" loading="lazy" decoding="async" />
+            <span class="tile__cap">Hero backdrop</span>
+          </button>
         </div>
       </div>
     </section>
@@ -446,7 +620,7 @@
     <section class="section" id="profiles">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="eyebrow">06 — Elsewhere</p>
+          <p class="eyebrow">08 — Elsewhere</p>
           <h2>Profiles</h2>
           <p class="sec-sub">Where the code and the receipts live.</p>
         </header>
@@ -485,7 +659,7 @@
     <section class="section section--bg" id="contact">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="eyebrow">07 — Get in touch</p>
+          <p class="eyebrow">09 — Get in touch</p>
           <h2>Contact</h2>
           <p class="sec-sub">Internships, freelance interface work, or a project that needs a scheduling engine.</p>
         </header>
@@ -584,9 +758,9 @@
     <p class="noscript">JavaScript is off. Everything written here is readable without it — only the 3D planet views, the skill filter and the image viewer need it.</p>
   </noscript>
 
-  <script src="data.js?v=20261130a"></script>
-  <script src="app.js?v=20261130a"></script>
-  <script src="effects.js?v=20261130a"></script>
-  <script type="module" src="sky.js?v=20261130a"></script>
+  <script src="data.js?v=20261130c"></script>
+  <script src="app.js?v=20261130c"></script>
+  <script src="effects.js?v=20261130c"></script>
+  <script type="module" src="sky.js?v=20261130c"></script>
 </body>
 </html>

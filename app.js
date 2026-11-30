@@ -21,6 +21,16 @@
     if (el) el.textContent = text;
   };
 
+  /* certificates, shared by the hackathon list, the credential grid and the
+     lightbox — one list so a "Certificate" link opens the right neighbour */
+  const certsWithImage = (Array.isArray(D.certifications) ? D.certifications : []).filter((c) => c.image);
+  const certShots = certsWithImage.map((c) => ({
+    src: c.image,
+    alt: c.imageAlt || c.title,
+    caption: `${c.title} · ${c.issuer}`
+  }));
+  const certIndexBySrc = new Map(certsWithImage.map((c, i) => [c.image, i]));
+
   /* ---------- identity ---------- */
   setText('#hero-first', D.identity.first);
   setText('#hero-last', D.identity.last);
@@ -102,71 +112,116 @@
   const hacks = $('#hack-list');
   if (hacks && Array.isArray(D.hackathons)) {
     hacks.innerHTML = D.hackathons
-      .map(
-        (h, i) => `
+      .map((h, i) => {
+        const certIndex = h.cert ? certIndexBySrc.get(h.cert) : undefined;
+        return `
         <li class="hack reveal">
           <span class="hack__num mono">${String(i + 1).padStart(2, '0')}</span>
           <span class="hack__name">${esc(h.name)}</span>
-          <span class="hack__note mono">${esc(h.note || '')}</span>
-        </li>`
-      )
+          <span class="hack__end">
+            ${h.note ? `<span class="hack__note mono">${esc(h.note)}</span>` : ''}
+            ${
+              h.cert
+                ? `<a class="hack__cert mono" href="${esc(h.cert)}" target="_blank" rel="noopener"${
+                    Number.isInteger(certIndex) ? ` data-cert-open="${certIndex}"` : ''
+                  }>Certificate <span aria-hidden="true">↗</span></a>`
+                : ''
+            }
+          </span>
+        </li>`;
+      })
       .join('');
   }
 
-  /* ---------- gallery + lightbox ---------- */
-  const galleryGrid = $('#gallery-grid');
+  /* ---------- lightbox: gallery tiles and certificates share it ---------- */
   const lightbox = $('#lightbox');
+  const bigImg = $('#lightbox-img');
+  const capEl = $('#lightbox-cap');
+  const countEl = $('#lightbox-count');
+  let activeShots = [];
+  let at = 0;
 
-  if (galleryGrid && lightbox && Array.isArray(D.gallery) && D.gallery.length) {
-    const shots = D.gallery;
-    const bigImg = $('#lightbox-img');
-    const capEl = $('#lightbox-cap');
-    const countEl = $('#lightbox-count');
-    let at = 0;
+  const paintLightbox = (index) => {
+    if (!lightbox || !activeShots.length) return;
+    at = (index + activeShots.length) % activeShots.length;
+    const shot = activeShots[at];
+    bigImg.src = shot.src;
+    bigImg.alt = shot.alt || '';
+    capEl.textContent = shot.caption || '';
+    countEl.textContent = `${String(at + 1).padStart(2, '0')} / ${String(activeShots.length).padStart(2, '0')}`;
+  };
 
-    galleryGrid.innerHTML = shots
-      .map(
-        (shot, i) => `
-        <button class="tile reveal" type="button" data-index="${i}">
-          <img src="${esc(shot.src)}" alt="${esc(shot.alt)}" loading="lazy" decoding="async" />
-          <span class="tile__cap">${esc(shot.caption)}</span>
-        </button>`
-      )
-      .join('');
+  const openLightbox = (list, index) => {
+    if (!lightbox || !Array.isArray(list) || !list.length) return;
+    activeShots = list;
+    paintLightbox(index);
+    if (typeof lightbox.showModal === 'function') lightbox.showModal();
+    else lightbox.setAttribute('open', '');
+  };
 
-    const show = (index) => {
-      at = (index + shots.length) % shots.length;
-      const shot = shots[at];
-      bigImg.src = shot.src;
-      bigImg.alt = shot.alt;
-      capEl.textContent = shot.caption;
-      countEl.textContent = `${String(at + 1).padStart(2, '0')} / ${String(shots.length).padStart(2, '0')}`;
-    };
-
-    const openAt = (index) => {
-      show(index);
-      if (typeof lightbox.showModal === 'function') lightbox.showModal();
-      else lightbox.setAttribute('open', '');
-    };
-
-    galleryGrid.addEventListener('click', (event) => {
-      const tile = event.target.closest('.tile');
-      if (tile) openAt(Number(tile.dataset.index));
-    });
-
-    $('#lightbox-prev').addEventListener('click', () => show(at - 1));
-    $('#lightbox-next').addEventListener('click', () => show(at + 1));
+  if (lightbox) {
+    $('#lightbox-prev').addEventListener('click', () => paintLightbox(at - 1));
+    $('#lightbox-next').addEventListener('click', () => paintLightbox(at + 1));
     $('#lightbox-close').addEventListener('click', () => lightbox.close());
     lightbox.addEventListener('click', (event) => {
       if (event.target === lightbox) lightbox.close();
     });
     document.addEventListener('keydown', (event) => {
       if (!lightbox.open) return;
-      if (event.key === 'ArrowLeft') show(at - 1);
-      if (event.key === 'ArrowRight') show(at + 1);
+      if (event.key === 'ArrowLeft') paintLightbox(at - 1);
+      if (event.key === 'ArrowRight') paintLightbox(at + 1);
     });
+    document.addEventListener('click', (event) => {
+      const trigger = event.target.closest('[data-cert-open]');
+      if (!trigger) return;
+      const index = Number(trigger.dataset.certOpen);
+      if (!Number.isInteger(index) || !certShots[index]) return;
+      event.preventDefault();
+      openLightbox(certShots, index);
+    });
+  }
 
-    show(0);
+  /* ---------- gallery (filterable) ---------- */
+  const galleryGrid = $('#gallery-grid');
+  const galleryCats = $('#gallery-cats');
+  const shots = Array.isArray(D.gallery) ? D.gallery : [];
+
+  if (galleryGrid && shots.length) {
+    const paintTiles = (cat) => {
+      const list = cat && cat !== 'All' ? shots.filter((shot) => (shot.cat || 'Other') === cat) : shots;
+      galleryGrid.innerHTML = list
+        .map(
+          (shot) => `
+        <button class="tile" type="button" data-index="${shots.indexOf(shot)}">
+          <img src="${esc(shot.src)}" alt="${esc(shot.alt)}" loading="lazy" decoding="async" />
+          <span class="tile__cap">${esc(shot.caption)}</span>
+        </button>`
+        )
+        .join('');
+    };
+
+    paintTiles('All');
+
+    if (galleryCats) {
+      const cats = ['All', ...new Set(shots.map((shot) => shot.cat || 'Other'))];
+      galleryCats.innerHTML = cats
+        .map(
+          (cat, i) =>
+            `<button class="tab" type="button" aria-pressed="${i === 0}" data-cat="${esc(cat)}"><i class="tab__dot" aria-hidden="true"></i>${esc(cat)}</button>`
+        )
+        .join('');
+      galleryCats.addEventListener('click', (event) => {
+        const button = event.target.closest('.tab');
+        if (!button) return;
+        galleryCats.querySelectorAll('.tab').forEach((tab) => tab.setAttribute('aria-pressed', String(tab === button)));
+        paintTiles(button.dataset.cat);
+      });
+    }
+
+    galleryGrid.addEventListener('click', (event) => {
+      const tile = event.target.closest('.tile');
+      if (tile) openLightbox(shots, Number(tile.dataset.index));
+    });
   }
 
   /* ---------- projects ---------- */
@@ -267,17 +322,54 @@
   const certs = $('#certs-grid');
   if (certs) {
     certs.innerHTML = D.certifications
-      .map(
-        (c) => `
+      .map((c) => {
+        const shotIndex = certsWithImage.indexOf(c);
+        return `
         <article class="card cert reveal">
-          <p class="cert__issuer">${esc(c.issuer)} · ${esc(c.meta)}</p>
+          ${
+            c.image
+              ? `<a class="cert__thumb" href="${esc(c.image)}" target="_blank" rel="noopener"${
+                  shotIndex >= 0 ? ` data-cert-open="${shotIndex}"` : ''
+                } aria-label="Open the certificate: ${esc(c.title)}">
+                  <img src="${esc(c.image)}" alt="${esc(c.imageAlt || c.title)}" loading="lazy" decoding="async" />
+                  <span class="cert__zoom">View <span aria-hidden="true">↗</span></span>
+                </a>`
+              : ''
+          }
+          <p class="cert__issuer"><span class="cert__kind mono">${esc(c.kind || 'Credential')}</span>${esc(c.issuer)}</p>
           <h3>${esc(c.title)}</h3>
           <p>${esc(c.summary)}</p>
           <div class="cert__meta">
+            <span>${esc(c.meta)}</span>
+            <span>${esc(c.note || '')}</span>
+          </div>
+        </article>`;
+      })
+      .join('');
+  }
+
+  /* ---------- design work ---------- */
+  const designGrid = $('#design-grid');
+  if (designGrid && Array.isArray(D.design)) {
+    designGrid.innerHTML = D.design
+      .map(
+        (d) => `
+        <article class="dcase reveal">
+          ${
+            d.image
+              ? `<div class="dcase__shot"><img src="${esc(d.image)}" alt="${esc(d.imageAlt || d.title)}" loading="lazy" decoding="async" /></div>`
+              : `<div class="dcase__shot dcase__shot--type" aria-hidden="true"><span>${esc(d.mark || d.title)}</span></div>`
+          }
+          <div class="dcase__body">
+            <p class="dcase__kind mono">${esc(d.kind)}</p>
+            <h3 class="dcase__title">${esc(d.title)}</h3>
+            <p class="dcase__sub">${esc(d.subtitle)}</p>
+            <p class="dcase__desc">${esc(d.summary)}</p>
+            <ul class="chips">${(d.tags || []).map((t) => `<li class="chip">${esc(t)}</li>`).join('')}</ul>
             ${
-              c.href
-                ? `<a class="link" href="${esc(c.href)}" target="_blank" rel="noopener">View credential <span aria-hidden="true">↗</span></a>`
-                : `<span>${esc(c.note || 'Completed')}</span>`
+              d.link
+                ? `<a class="link" href="${esc(d.link)}"${d.external ? ' target="_blank" rel="noopener"' : ''}>${esc(d.action || 'View')} <span aria-hidden="true">${d.external ? '↗' : '→'}</span></a>`
+                : ''
             }
           </div>
         </article>`

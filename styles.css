@@ -864,6 +864,22 @@ html.js body.is-loading { overflow: hidden; }
   color: var(--dim);
   text-align: right;
 }
+.hack__end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+.hack__cert {
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  border-bottom: 1px solid rgba(63, 232, 255, 0.25);
+  padding-bottom: 1px;
+  transition: border-color 0.2s ease;
+}
+.hack__cert:hover { border-bottom-color: var(--accent-2); }
 
 /* ---------- gallery ---------- */
 
@@ -872,6 +888,7 @@ html.js body.is-loading { overflow: hidden; }
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 14px;
 }
+.gallery__cats { justify-content: flex-start; margin: 0 0 18px; }
 .tile {
   position: relative;
   display: block;
@@ -1590,6 +1607,87 @@ html.js body.is-loading { overflow: hidden; }
   text-shadow: 0 0 16px currentColor;
 }
 
+/* ---------- design practice ---------- */
+
+.design {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+.dcase {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  transition: transform 0.3s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+.dcase:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-2);
+  box-shadow: 0 26px 44px -34px rgba(124, 92, 255, 0.95);
+}
+.dcase__shot {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: #0a0f24;
+}
+.dcase__shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.dcase:hover .dcase__shot img { transform: scale(1.04); }
+.dcase__shot--type {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(120% 90% at 20% 10%, rgba(124, 92, 255, 0.3), transparent 65%),
+    radial-gradient(100% 80% at 90% 100%, rgba(63, 232, 255, 0.2), transparent 70%),
+    #0a0f24;
+}
+.dcase__shot--type span {
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.2);
+}
+.dcase__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 9px;
+  padding: 22px;
+}
+.dcase__kind {
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  opacity: 0.85;
+}
+.dcase__title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+.dcase__sub {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.dcase__desc { font-size: 0.92rem; color: var(--muted); }
+.dcase__body .link { margin-top: auto; padding-top: 6px; }
+.design__kit { margin-top: 18px; }
+
 /* ---------- certifications ---------- */
 
 .cert {
@@ -1632,6 +1730,57 @@ html.js body.is-loading { overflow: hidden; }
   text-transform: uppercase;
   color: var(--dim);
 }
+
+/* certificate cards carry a scan above the text, bled to the card edges */
+.card.cert { overflow: hidden; }
+.cert__thumb {
+  position: relative;
+  display: block;
+  margin: -24px -24px 8px;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: #0b1024;
+}
+.cert__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cert__thumb:hover img { transform: scale(1.03); }
+.cert__zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(4, 6, 20, 0.72);
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #eef4ff;
+}
+.cert__issuer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cert__kind {
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(63, 232, 255, 0.32);
+  background: rgba(63, 232, 255, 0.1);
+  color: var(--accent-2);
+  letter-spacing: 0.12em;
+  font-size: 0.54rem;
+}
+.cert__meta span + span { color: rgba(255, 255, 255, 0.34); }
 
 /* ---------- profiles ---------- */
 
@@ -2108,7 +2257,7 @@ html:not(.js) .reticle,
 html:not(.js) .scroll-rail,
 html:not(.js) .caret,
 html:not(.js) .copy-btn,
-html:not(.js) #skill-tabs {
+html:not(.js) .tabs {
   display: none;
 }
 

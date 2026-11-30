@@ -144,6 +144,46 @@ window.DATA = {
     }
   ],
 
+  /* UI/UX and graphic work. Cards with an `image` show it; cards with `mark`
+     fall back to a typographic poster, so no placeholder art is needed. */
+  design: [
+    {
+      kind: "Product UI",
+      title: "KrayaSetu",
+      subtitle: "Scheduling console & case study",
+      summary:
+        "The dashboard behind the solver: a corridor gantt, conflict markers and a block inspector. Designed in Figma, built in Next.js and Tailwind, then written up as a full case study.",
+      tags: ["Figma", "Next.js", "Tailwind", "Case study"],
+      image: "assets/krayasetu-gantt.webp",
+      imageAlt: "KrayaSetu dashboard showing the corridor gantt and block inspector",
+      link: "krayasetu.html",
+      action: "Case study"
+    },
+    {
+      kind: "Product UI",
+      title: "CORE",
+      subtitle: "Four dashboards, one system",
+      summary:
+        "Screens for students, faculty, authorities and administrators that share one component language, so four audiences read the same interface differently.",
+      tags: ["Figma", "HTML/CSS", "Firebase"],
+      mark: "CORE",
+      link: "https://aegis-protocol-bd795.web.app",
+      action: "Live app",
+      external: true
+    },
+    {
+      kind: "Client work · 2025–26",
+      title: "Xenon Media",
+      subtitle: "Interfaces & content systems",
+      summary:
+        "Website and mobile layouts in Figma and Elementor, plus the type, spacing and component rules that kept client projects consistent; editorial templates in Canva.",
+      tags: ["Figma", "Elementor", "Canva", "Design systems"],
+      mark: "XENON",
+      link: "#experience",
+      action: "Work history"
+    }
+  ],
+
   papers: [
     {
       title: "Integrated Railway Maintenance Block Bundling",
@@ -185,44 +225,144 @@ window.DATA = {
   ],
 
   hackathons: [
-    { name: "Smart India Hackathon", note: "Internal round" },
+    { name: "Smart India Hackathon", note: "Internal round · 2026", cert: "assets/cert-sih.webp" },
+    { name: "KrackHack", note: "GDG IIT Mandi · 48 hours", cert: "assets/cert-krackhack.webp" },
+    { name: "Technovision 2026", note: "CodeCraft 2.0", cert: "assets/cert-technovision.webp" },
     { name: "DUHacks 5.0", note: "" },
-    { name: "Hackxios 2K25", note: "2025" },
+    { name: "Hackxios 2K25", note: "29 Dec 2025 · Team Innovatex", cert: "assets/cert-hackxios.webp" },
     { name: "Sui Overflow 2026", note: "2026" }
   ],
 
+  /* Each entry gets a `cat` — the gallery filter builds itself from these. */
   gallery: [
+    {
+      src: "assets/portrait.webp",
+      alt: "Portrait of Jatin Choudhary",
+      caption: "Portrait",
+      cat: "Me"
+    },
     {
       src: "assets/desk.webp",
       alt: "The desk at night: posters on the wall, laptop open, monitor glowing blue",
-      caption: "The desk, after hours"
+      caption: "The desk, after hours",
+      cat: "Studio"
+    },
+    {
+      src: "assets/cert-football.webp",
+      alt: "Football runners-up certificate and medal from Samrat Utsav 2026",
+      caption: "Football · runners-up, Samrat Utsav 2026",
+      cat: "Sport"
+    },
+    {
+      src: "assets/krayasetu-gantt.webp",
+      alt: "KrayaSetu scheduling dashboard with the corridor gantt",
+      caption: "KrayaSetu console",
+      cat: "Design"
     },
     {
       src: "assets/paper-first-page.webp",
       alt: "First page of the railway maintenance manuscript",
-      caption: "Manuscript, first page"
-    },
-    {
-      src: "assets/portrait.webp",
-      alt: "Portrait of Jatin Choudhary",
-      caption: "Portrait"
+      caption: "Manuscript, first page",
+      cat: "Campus"
     },
     {
       src: "assets/space-telemetry.jpg",
       alt: "Nebula and star field used behind the hero",
-      caption: "Hero backdrop"
+      caption: "Hero backdrop",
+      cat: "Studio"
     }
   ],
 
+  /* Newest first. `image` is the scan shown in the card; `kind` labels the card
+     and the lightbox caption. The order here is also the order of the cards. */
   certifications: [
     {
-      title: "Algorithm Design and Analysis",
-      issuer: "NPTEL",
-      meta: "8-week online course",
+      kind: "Publication",
+      title: "Integrated Railway Maintenance Block Bundling",
+      issuer: "SATH 2026 · SATI Vidisha",
+      meta: "29 Sep – 1 Oct 2026",
       summary:
-        "Completed the NPTEL certification covering algorithm design paradigms, asymptotic analysis and correctness arguments — the theory behind the solvers in KrayaSetu.",
-      href: "",
-      note: "Credential ID available on request"
+        "Presented the paper at the 2nd National Conference on Advanced Computer Science and Information Technology, held at SATI Vidisha with the Madhya Pradesh Council of Science and Technology.",
+      note: "Paper · six authors",
+      image: "assets/cert-sath.webp",
+      imageAlt: "Certificate of presentation for the railway maintenance block bundling paper, SATH 2026"
+    },
+    {
+      kind: "Hackathon",
+      title: "Smart India Hackathon 2026",
+      issuer: "Startup Cell · SATI Vidisha",
+      meta: "10 Sep 2026 · Internal round",
+      summary:
+        "Cleared the internal round of SIH 2026, run by the Institute Startup Cell and MIIC-SATI with the Department of CSE & AI.",
+      note: "Hackathon · internal round",
+      image: "assets/cert-sih.webp",
+      imageAlt: "Certificate of participation for the internal round of Smart India Hackathon 2026"
+    },
+    {
+      kind: "Course",
+      title: "Design and Analysis of Algorithms",
+      issuer: "NPTEL · IIT Madras",
+      meta: "Jul – Sep 2026 · 8 weeks",
+      summary:
+        "Algorithm design paradigms, asymptotic analysis and correctness arguments, closed out with a proctored exam — the theory behind the solvers in KrayaSetu.",
+      note: "Score 58% · 20.43/25 assignments",
+      image: "assets/cert-nptel.webp",
+      imageAlt: "NPTEL online certification for Design and Analysis of Algorithms, IIT Madras"
+    },
+    {
+      kind: "Course",
+      title: "Google Cloud & Generative AI",
+      issuer: "GDG on Campus · SATI Vidisha",
+      meta: "Oct 2025 · 19 modules",
+      summary:
+        "Google Cloud Study Jams 2025: Cloud Storage, Pub/Sub, API Gateway, Cloud Functions, Vertex AI prompt design and Gemini with Streamlit — 19 modules plus the arcade game.",
+      note: "19 modules + 1 arcade game",
+      image: "assets/cert-gcloud.webp",
+      imageAlt: "Google Cloud Study Jams 2025 certificate for completing 19 modules"
+    },
+    {
+      kind: "Competition",
+      title: "CodeCraft 2.0",
+      issuer: "Technovision 2026 · SATI",
+      meta: "19 – 20 Feb 2026",
+      summary:
+        "Coding competition in first year, second semester — timed problem solving against the clock.",
+      note: "Competition · participation",
+      image: "assets/cert-technovision.webp",
+      imageAlt: "Technovision 2026 certificate of participation for CodeCraft 2.0"
+    },
+    {
+      kind: "Sport",
+      title: "Football · second place",
+      issuer: "Samrat Utsav 2026 · SATI",
+      meta: "Annual sports meet 2025–26",
+      summary:
+        "Runners-up with the college team at Samrat Utsav 2026, the institute's annual social gathering and sports meet.",
+      note: "Sport · team",
+      image: "assets/cert-football.webp",
+      imageAlt: "Football runners-up certificate and medal from Samrat Utsav 2026"
+    },
+    {
+      kind: "Hackathon",
+      title: "KrackHack",
+      issuer: "GDG on Campus · IIT Mandi",
+      meta: "48-hour hackathon",
+      summary:
+        "Completed GDG IIT Mandi's 48-hour hackathon — problem framing, collaboration and a working prototype inside the deadline.",
+      note: "Hackathon · completion",
+      image: "assets/cert-krackhack.webp",
+      imageAlt: "GDG IIT Mandi certificate of completion for KrackHack"
+    },
+    {
+      kind: "Hackathon",
+      title: "HackXios 2k25",
+      issuer: "Axios · with AWS",
+      meta: "29 Dec 2025 · Team Innovatex",
+      summary:
+        "Represented Team Innovatex at HackXios 2k25, the Axios hackathon held with AWS — problem framing, teamwork and a build inside the event window.",
+      note: "Hackathon · participation",
+      image: "assets/cert-hackxios.webp",
+      imageAlt: "HackXios 2k25 certificate of participation from Axios and AWS"
     }
   ],
 

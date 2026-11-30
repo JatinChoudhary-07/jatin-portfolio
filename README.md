@@ -16,7 +16,7 @@ A single-page, mission-control themed portfolio. Plain HTML, CSS and JavaScript;
 | `krayasetu.html` | Standalone case study for KrayaSetu — problem, constraints, architecture, screenshot, decisions |
 | `case.css` | Styles used only by the case study page |
 | `docs/` | Ready-to-publish GitHub profile README and a short post on the scheduler |
-| `assets/` | Portrait, desk, manuscript page, hero backdrop, KrayaSetu dashboard capture |
+| `assets/` | Portrait, desk, manuscript page, hero backdrop, KrayaSetu dashboard capture, certificate scans (`cert-*.webp`) |
 
 ## Nothing is rendered only by JavaScript
 
@@ -33,6 +33,20 @@ search engines and no-JS visitors see.
 
 Everything visible is in `data.js`. To add a project, append to `projects` with `category`, `status`, `title`,
 `description`, `tech[]`, `world`, `live` and `source` (leave `live` empty for repos without a deployment).
+
+**Certificates:** append to `certifications` with `kind` (`Course`, `Hackathon`, `Competition`, `Publication`,
+`Sport`), `title`, `issuer`, `meta`, `summary`, `note` and the scan as `image` + `imageAlt`. The cards are ordered
+as the array is, newest first, and clicking any scan opens the lightbox over all of them. A hackathon row in
+`hackathons` shows a "Certificate" link when it has a `cert` pointing at the same file.
+
+**Design:** append to `design` with `kind`, `title`, `subtitle`, `summary`, `tags[]` and either `image` or a
+`mark` (a wordmark drawn over a gradient poster, used when there is no screenshot). `link` + `action` add the
+closing link; set `external: true` for links that leave the site.
+
+**Beyond code (the gallery):** every entry needs a `cat` (`Me`, `Studio`, `Sport`, `Design`, `Campus`, `Gaming`, …).
+The filter row is built from the categories present, so adding `/assets/gaming-01.webp` with `cat: "Gaming"`
+adds a Gaming chip by itself. Certificates live in the grid above rather than in the gallery, so the two do not
+repeat each other.
 
 `world` picks the planet palette rendered in that card's window. The specs live in `sky.js` under `WORLDS`
 (`krayasetu`, `core`, `codefluent`, `sync75`, `galactic`, `library`). Reuse an existing key or add one.
