@@ -79,6 +79,7 @@ window.DATA = {
         "Railway block bundling and possession scheduling. A corridor engine that bundles compatible maintenance blocks so no two possessions collide — NetworkX for the conflict graph, Google OR-Tools for the solver, PostGIS spatial modelling behind FastAPI.",
       tech: ["React", "Next.js", "FastAPI", "PostgreSQL", "PostGIS", "OR-Tools", "NetworkX"],
       live: "",
+      case: "krayasetu.html",
       source: "https://github.com/JatinChoudhary-07/KrayaSetuAI"
     },
     {
@@ -250,6 +251,10 @@ window.DATA = {
   ],
 
   contact: {
+    /* Web3Forms access key — free, works on GitHub Pages, no server. Grab one at
+       https://web3forms.com (paste the key it emails you). While this is empty
+       the form tells visitors to copy the address instead of failing quietly. */
+    formKey: "",
     purposes: [
       "Internship or role",
       "Freelance UI/UX work",

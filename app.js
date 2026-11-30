@@ -186,6 +186,7 @@
           <p class="card__desc">${esc(p.description)}</p>
           <ul class="chips">${p.tech.map((t) => `<li class="chip">${esc(t)}</li>`).join('')}</ul>
           <div class="card__links">
+            ${p.case ? `<a class="link" href="${esc(p.case)}">Case study <span aria-hidden="true">→</span></a>` : ''}
             ${p.live ? `<a class="link" href="${esc(p.live)}" target="_blank" rel="noopener">Live app <span aria-hidden="true">↗</span></a>` : ''}
             ${p.source ? `<a class="link" href="${esc(p.source)}" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>` : ''}
           </div>
@@ -326,26 +327,108 @@
 
   setText('#year', String(new Date().getFullYear()));
 
-  /* ---------- contact form ---------- */
+  /* ---------- copy the address ---------- */
+  const copyBtn = $('#copy-email');
+  if (copyBtn) {
+    const label = $('#copy-label');
+    copyBtn.addEventListener('click', async () => {
+      const value = copyBtn.dataset.copy || D.identity.email;
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(value);
+        copied = true;
+      } catch (err) {
+        /* clipboard needs a secure context; fall back to a hidden field */
+        const area = document.createElement('textarea');
+        area.value = value;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.top = '-1000px';
+        document.body.appendChild(area);
+        area.select();
+        try {
+          copied = document.execCommand('copy');
+        } catch (err2) {
+          copied = false;
+        }
+        area.remove();
+      }
+      if (!copied) {
+        /* Clipboard blocked: select the address so one keystroke finishes it. */
+        const address = $('#contact-email');
+        if (address && window.getSelection) {
+          const range = document.createRange();
+          range.selectNodeContents(address);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+      }
+
+      copyBtn.classList.add('is-copied');
+      if (label) label.textContent = copied ? 'Copied' : 'Selected — press Ctrl/Cmd + C';
+      window.setTimeout(() => {
+        copyBtn.classList.remove('is-copied');
+        if (label) label.textContent = 'Copy';
+      }, 3200);
+    });
+  }
+
+  /* ---------- contact form (Web3Forms — no mail client needed) ---------- */
   const form = $('#contact-form');
   if (form) {
     const status = $('#form-status');
-    form.addEventListener('submit', (event) => {
+    const fallback = $('#form-fallback');
+    const keyField = $('#form-access-key');
+    const key = (D.contact && D.contact.formKey) || '';
+
+    if (keyField) keyField.value = key;
+    if (!key && fallback) fallback.hidden = false;
+
+    const say = (text, kind) => {
+      if (!status) return;
+      status.textContent = text;
+      status.classList.toggle('is-ok', kind === 'ok');
+      status.classList.toggle('is-err', kind === 'err');
+    };
+
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (!form.reportValidity()) return;
 
-      const data = new FormData(form);
-      const name = String(data.get('name') || '').trim();
-      const email = String(data.get('email') || '').trim();
-      const chosen = String(data.get('purpose') || '').trim();
-      const message = String(data.get('message') || '').trim();
+      if (!key) {
+        if (fallback) fallback.hidden = false;
+        say(`The form isn't connected yet — copy the address above and write to ${D.identity.email}.`, 'err');
+        return;
+      }
 
-      const subject = `[${chosen}] ${name}`;
-      const body = `${message}\n\n— ${name}\n${email}`;
-      window.location.href = `mailto:${D.identity.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const button = form.querySelector('.form__submit');
+      const resting = button ? button.innerHTML : '';
+      if (button) {
+        button.disabled = true;
+        button.textContent = 'Sending…';
+      }
+      say('Sending…', '');
 
-      if (status) {
-        status.textContent = `Opening your mail client. If nothing happens, write to ${D.identity.email}.`;
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form)
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.success) throw new Error(result.message || 'rejected');
+
+        form.reset();
+        if (keyField) keyField.value = key;
+        say('Sent. I read every message and usually reply within a day or two.', 'ok');
+      } catch (err) {
+        say(`That didn't go through. Email ${D.identity.email} instead — that always arrives.`, 'err');
+      } finally {
+        if (button) {
+          button.disabled = false;
+          button.innerHTML = resting;
+        }
       }
     });
   }

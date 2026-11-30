@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KrayaSetu — case study · Jatin Choudhary</title>
+  <meta name="description" content="Case study: KrayaSetu, a railway maintenance block bundling system. The problem, the constraints, the architecture, and the decisions behind a CP-SAT scheduling engine for Indian Railways corridor maintenance." />
+  <meta name="theme-color" content="#030014" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23030014'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' fill='%233fe8ff' text-anchor='middle'%3EJC%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261130a" />
+  <link rel="stylesheet" href="case.css?v=20261130a" />
+</head>
+<body class="case-page">
+
+  <header class="case-nav">
+    <a class="case-nav__back" href="index.html">← Portfolio</a>
+    <span class="case-nav__title">Case study · SIH26027</span>
+    <a class="case-nav__repo" href="https://github.com/JatinChoudhary-07/KrayaSetuAI" target="_blank" rel="noopener">Repository ↗</a>
+  </header>
+
+  <main class="case">
+
+    <header class="case-hero">
+      <p class="case-hero__eyebrow">Case study</p>
+      <h1>KrayaSetu</h1>
+      <p class="case-hero__sub">Integrated railway maintenance block bundling</p>
+      <p class="case-hero__lede">
+        A railway corridor has one scarce resource: the hours it can be closed. KrayaSetu takes
+        a pile of maintenance requests, works out which ones can share a possession without
+        breaking operational rules, schedules the rest against crews, plant and train movements,
+        and — when work has to be dropped — says why. This is the problem, the constraints, and
+        the decisions behind it.
+      </p>
+
+      <dl class="case-meta">
+        <div><dt>Role</dt><dd>Solver design, ML pipeline, dashboard</dd></div>
+        <div><dt>Team</dt><dd>Six, for Smart India Hackathon problem statement SIH26027</dd></div>
+        <div><dt>Stack</dt><dd>TypeScript, React, FastAPI, OR-Tools CP-SAT, XGBoost, PostgreSQL/PostGIS</dd></div>
+        <div><dt>Status</dt><dd>Working dashboard, typed contract, ML and solver modules, automated tests</dd></div>
+      </dl>
+    </header>
+
+    <section class="case__section">
+      <span class="case__num">01 — The problem</span>
+      <h2>Every repair needs the track closed. There are never enough closures.</h2>
+      <p>
+        Track maintenance is not scheduled one job at a time. A repair needs a <strong>block
+        section</strong>, a <strong>possession</strong> (the window in which the track is closed),
+        a crew, and plant. Requests are raised independently by different departments, then a
+        controller tries to bundle compatible ones into the same possession so the corridor shuts
+        once instead of eleven times.
+      </p>
+      <p>
+        Done by hand this breaks in two directions at once. Bundle too eagerly and two possessions
+        collide on the same corridor — physically impossible, and a safety problem. Bundle too
+        timidly and every small repair gets its own blockade, and the line loses capacity it
+        cannot afford to lose.
+      </p>
+      <p>
+        At realistic size — hundreds of requests across several corridors, each sliced into
+        five-minute slots, with headways, precedences, crew limits and travelling time between
+        jobs — nobody can hold the constraint set in their head, and nobody can prove afterwards
+        that the plan they produced was legal. That is the gap KrayaSetu is built for.
+      </p>
+    </section>
+
+    <section class="case__section">
+      <span class="case__num">02 — Constraints</span>
+      <h2>What the planner refuses to compromise on</h2>
+      <p>
+        These came out of the operating rules and the hackathon brief, and they shaped the
+        architecture more than any technology choice did:
+      </p>
+      <ul>
+        <li><strong>Answer inside a meeting.</strong> The solver is capped at eight seconds with eight workers; past that it must degrade to a heuristic plan rather than hang.</li>
+        <li><strong>Reproducible plans.</strong> Fixed seed (42) and worker count, so the same inputs produce the same schedule when a controller asks "why this plan and not the other one".</li>
+        <li><strong>Five-minute discretisation.</strong> Railway possessions are planned in five-minute blocks; a finer model buys nothing and explodes the search space.</li>
+        <li><strong>Safety before cost.</strong> A two-pass lexicographic objective schedules critical and safety-relevant work first, then optimises everything else — rather than a single weighted sum where a cheap weight could trade away a critical repair.</li>
+        <li><strong>Deferred work needs a reason.</strong> Work that does not make the plan comes back with machine-readable reason codes, not silence.</li>
+        <li><strong>One contract, two languages.</strong> The scheduler's input and output shape is defined once in <code>contracts.ts</code> and mirrored in Pydantic, so the React dashboard and the Python engine cannot drift apart.</li>
+      </ul>
+    </section>
+
+    <section class="case__section">
+      <span class="case__num">03 — Approach</span>
+      <h2>Built contract-first, so the hard interface existed before the hard maths</h2>
+      <ol class="steps">
+        <li>
+          <h3>The typed contract</h3>
+          <p>
+            <code>PlanningRequest</code> in, <code>ScheduleResponse</code> out: horizons and
+            timezones, block sections and adjacency, train movements and headways, maintenance
+            requests with priorities, crew and plant capacity, solver configuration, selected and
+            deferred work packages, conflicts, KPIs and Gantt tasks. Writing this first meant the
+            dashboard could be built against fixtures while the solver was still being written — and
+            it is what lets a Python engine feed a TypeScript UI without a translation layer.
+          </p>
+        </li>
+        <li>
+          <h3>Topology and grouping</h3>
+          <p>
+            NetworkX models the corridor as a graph of adjacent block sections, so "these two
+            repairs are on the same line" is a real query rather than string matching. DBSCAN over
+            one-dimensional chainage groups neighbouring defects — fifty fracture repairs spread
+            down a corridor collapse into a handful of cluster candidates.
+          </p>
+        </li>
+        <li>
+          <h3>ML that informs, never decides</h3>
+          <p>
+            An XGBoost regressor predicts the P80 duration for a job (the estimate you would plan
+            against, not the average), and a calibrated classifier predicts escalation risk.
+            SHAP explains which features moved each prediction, and low-confidence predictions are
+            flagged rather than trusted. None of this can make an infeasible plan look feasible:
+            the solver still owns feasibility.
+          </p>
+        </li>
+        <li>
+          <h3>The solver</h3>
+          <p>
+            Google OR-Tools CP-SAT schedules over precomputed candidate blocks, five-minute slots,
+            with resource, precedence, headway and travel constraints, and the two-pass objective
+            above. A greedy heuristic sits underneath as the fallback path: if CP-SAT hits its
+            limit or reports infeasible, the operator still gets a plan — clearly labelled as the
+            fallback, never dressed up as optimal.
+          </p>
+        </li>
+        <li>
+          <h3>The dashboard</h3>
+          <p>
+            React and DHTMLX Gantt render the result as a corridor tree on an hourly scale, with
+            priority styling, explicit conflict markers and a solver-status banner (optimal,
+            feasible-at-time-limit, infeasible, fallback). It is read-only by default; dispatcher
+            overrides travel as explicit payloads (<code>LOCK_POSSESSION</code>,
+            <code>REJECT_CANDIDATE</code>) instead of dragging bars around and hoping.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="case__section">
+      <span class="case__num">04 — Architecture</span>
+      <h2>How the pieces talk to each other</h2>
+
+      <div class="flow">
+        <div class="flow__row">
+          <div class="flow__node">
+            <b>Input</b>
+            <span>Maintenance requests, block sections, train movements, crew and plant capacity</span>
+          </div>
+        </div>
+
+        <div class="flow__arrow"><i>↓</i><span>enrichment</span><i>↓</i></div>
+
+        <div class="flow__row">
+          <div class="flow__node">
+            <b>Topology · NetworkX + DBSCAN</b>
+            <span>Corridor graph, adjacency, defect clustering into candidate bundles</span>
+          </div>
+          <div class="flow__node">
+            <b>ML · XGBoost + SHAP</b>
+            <span>P80 duration estimates, escalation risk, explanations, confidence flags</span>
+          </div>
+        </div>
+
+        <div class="flow__arrow"><i>↓</i><span>candidates + estimates</span><i>↓</i></div>
+
+        <div class="flow__row">
+          <div class="flow__node flow__node--accent">
+            <b>Scheduling engine · OR-Tools CP-SAT</b>
+            <span>Two-pass lexicographic objective, 5-minute slots, 8s cap, seed 42 → selected and deferred work with reason codes</span>
+          </div>
+          <div class="flow__node">
+            <b>Fallback · greedy heuristic</b>
+            <span>Takes over on timeout or infeasibility, and is labelled as such</span>
+          </div>
+        </div>
+
+        <div class="flow__arrow"><i>↓</i><span>ScheduleResponse</span><i>↓</i></div>
+
+        <div class="flow__row">
+          <div class="flow__node">
+            <b>API · FastAPI</b>
+            <span>Typed endpoints mirroring the shared contract</span>
+          </div>
+          <div class="flow__node">
+            <b>Storage · PostgreSQL + PostGIS</b>
+            <span>Spatial corridor data, requests, stored plans</span>
+          </div>
+        </div>
+
+        <div class="flow__arrow"><i>↓</i><span>JSON</span><i>↓</i></div>
+
+        <div class="flow__row">
+          <div class="flow__node">
+            <b>Dashboard · React + DHTMLX Gantt</b>
+            <span>Corridor tree, hourly timeline, conflict markers, solver status, dispatcher overrides</span>
+          </div>
+        </div>
+
+        <p class="flow__legend">Contract shared in both directions: contracts.ts ↔ Pydantic schemas</p>
+      </div>
+    </section>
+
+    <section class="case__section">
+      <span class="case__num">05 — The dashboard</span>
+      <h2>Fifty repairs, three corridors, one timeline</h2>
+      <p>
+        This is a stress capture, not a marketing screenshot. Fifty fracture repairs are spread
+        across Corridors A, B and C over a multi-day window, and the banner at the top reads
+        <strong>Fallback Heuristic Active</strong> — CP-SAT hit its limit and the greedy path took
+        over. That state is deliberately visible: an operator should always know which engine
+        produced the plan they are looking at.
+      </p>
+
+      <figure class="shot">
+        <img src="assets/krayasetu-gantt.webp" alt="KrayaSetu dashboard: a Gantt timeline with Corridors A, B and C, fifty fracture repairs and a banner reading Fallback Heuristic Active" width="1280" height="1000" />
+        <figcaption>
+          SIH26027 Block Bundling Dashboard — adversarial stress test, fallback heuristic active.
+          Captured from the React + DHTMLX Gantt frontend in the repository.
+        </figcaption>
+      </figure>
+
+      <!-- Demo video slot: record a 60–90s walkthrough (load plan → banner → conflict
+           marker → override), drop it in assets/krayasetu-demo.mp4, and uncomment this.
+      <figure class="shot">
+        <video controls preload="metadata" poster="assets/krayasetu-gantt.webp" width="1280" height="720">
+          <source src="assets/krayasetu-demo.mp4" type="video/mp4" />
+        </video>
+        <figcaption>Two-minute walkthrough: a plan, a deliberate conflict, and an override.</figcaption>
+      </figure>
+      -->
+    </section>
+
+    <section class="case__section">
+      <span class="case__num">06 — Where it stands</span>
+      <h2>What works today, and what is still scaffolding</h2>
+      <p>
+        Being precise about this matters more than sounding finished. The repository is a
+        research-grade prototype for a hackathon problem statement — not a system running against
+        a real railway.
+      </p>
+      <ul class="status-list">
+        <li><b class="tag-ok">Built</b><span>Shared typed contract in TypeScript and Pydantic, covering requests, work packages, KPIs, conflicts and Gantt tasks.</span></li>
+        <li><b class="tag-ok">Built</b><span>React + DHTMLX Gantt dashboard: corridor hierarchy, hourly scale, priority styling, conflict markers, read-only mode, override payloads, solver-status banners.</span></li>
+        <li><b class="tag-ok">Built</b><span>ML modules: DBSCAN clustering, P80 duration regressor, calibrated escalation-risk classifier, SHAP explanations with confidence flags.</span></li>
+        <li><b class="tag-ok">Built</b><span>CP-SAT solver core and greedy fallback, plus a pytest suite covering contracts, solver behaviour, ML, the API and adversarial inputs.</span></li>
+        <li><b class="tag-ok">Verified</b><span>Playwright acceptance run over the dashboard, including the adversarial fifty-repair stress capture above.</span></li>
+        <li><b class="tag-next">Next</b><span>Real data ingestion instead of synthetic seeds, stored plans in PostGIS, a deployed solver service, and PDF export for the dispatcher's shift handover.</span></li>
+        <li><b class="tag-next">Next</b><span>Constraint coverage against the full IRPWM rule set — the manuals are in the repo, the encoding is partial.</span></li>
+      </ul>
+      <p class="case__note">
+        The accompanying manuscript, "Integrated Railway Maintenance Block Bundling", formalises the
+        compatibility model behind the bundling step and is accepted for publication.
+      </p>
+    </section>
+
+    <section class="case__section">
+      <span class="case__num">07 — Decisions</span>
+      <h2>The choices I would defend in review</h2>
+
+      <dl class="qa">
+        <div>
+          <dt>Why CP-SAT and not a hand-written scheduler?</dt>
+          <dd>
+            Bundling is simultaneously a packing problem (which jobs share a possession) and a
+            scheduling problem (when, with which crew). Those interact: a bundle that looks cheap
+            can be infeasible once travel time and headways are added. CP-SAT lets the constraints
+            be declared separately and searches them together, and it reports infeasibility instead
+            of returning a quietly broken plan. A hand-written heuristic would have needed the same
+            logic in imperative form, with no proof of anything.
+          </dd>
+        </div>
+        <div>
+          <dt>Why keep a greedy fallback if it is worse?</dt>
+          <dd>
+            Because the alternative at 07:00 on a shift change is no plan at all. The fallback is
+            never presented as the good answer — the dashboard banner and the response payload both
+            mark which engine produced it, so the operator knows to review it more closely.
+          </dd>
+        </div>
+        <div>
+          <dt>Why a two-pass lexicographic objective?</dt>
+          <dd>
+            A single weighted sum forces you to state what a critical repair is worth in the same
+            units as an hour of train delay, and then quietly trades one against the other. Two
+            passes — criticality first, efficiency second — makes that priority explicit and
+            reviewable, at the cost of some optimality in the second pass.
+          </dd>
+        </div>
+        <div>
+          <dt>Why does the ML not schedule anything?</dt>
+          <dd>
+            Duration and risk models are estimates, and estimates should not be able to declare a
+            plan legal. They feed the solver's parameters and are explained with SHAP so a planner
+            can see why a job was predicted to take nine hours; feasibility stays with the solver.
+          </dd>
+        </div>
+        <div>
+          <dt>Why reason codes for deferred work?</dt>
+          <dd>
+            "Not scheduled" is the least useful thing you can tell an engineer. Deferred packages
+            carry codes for the resource or rule that excluded them, which turns the output into
+            something a controller can argue with — and something that can be aggregated to find
+            which constraint is chronically binding.
+          </dd>
+        </div>
+        <div>
+          <dt>Why is the dashboard read-only?</dt>
+          <dd>
+            Dragging a bar can produce a schedule the engine never validated. Overrides are explicit
+            payloads instead — lock a possession, reject a candidate — so every deviation from the
+            computed plan is a recorded decision rather than an accident of the mouse.
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="case__section">
+      <span class="case__num">08 — If I built it again</span>
+      <h2>What I would do differently</h2>
+      <ul>
+        <li><strong>Ship the contract as a generated schema.</strong> Keeping TypeScript and Pydantic in sync by hand worked, but codegen would have removed the class of bug entirely.</li>
+        <li><strong>Record a demo before the deadline.</strong> The dashboard has been demonstrated live more often than it has been recorded, which makes it harder for someone to evaluate it without running the repo.</li>
+        <li><strong>Start the rules encoding earlier.</strong> The IRPWM manual work is the real depth of this problem, and it is the part I would now begin on day one instead of after the UI.</li>
+      </ul>
+
+      <div class="case-links">
+        <a href="https://github.com/JatinChoudhary-07/KrayaSetuAI" target="_blank" rel="noopener">Repository ↗</a>
+        <a href="index.html#projects">All projects</a>
+        <a href="index.html#contact">Get in touch</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="case-footer">
+    <span>© 2026 Jatin Choudhary</span>
+    <a href="index.html">← Back to portfolio</a>
+  </footer>
+
+</body>
+</html>

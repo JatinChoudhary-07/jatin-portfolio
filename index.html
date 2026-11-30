@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
   <!-- bump ?v= on every deploy: GitHub Pages caches these for 10 minutes, and
        a stale stylesheet next to fresh markup renders the page unstyled -->
-  <link rel="stylesheet" href="styles.css?v=91d8142" />
+  <link rel="stylesheet" href="styles.css?v=20261130a" />
 
   <script type="importmap">
     {
@@ -46,7 +46,7 @@
       <p class="pre__mark">Jatin Choudhary</p>
       <div class="pre__rule"><span id="pre-bar"></span></div>
       <div class="pre__foot">
-        <span class="pre__status" id="pre-status">Systems check</span>
+        <span class="pre__status" id="pre-status">Loading</span>
         <span class="pre__count" id="pre-count">00</span>
       </div>
     </div>
@@ -117,10 +117,29 @@
           <div class="about__body reveal">
             <p class="eyebrow">01 — About</p>
             <h2 class="about__title">About me</h2>
-            <p class="about__lede" id="about-copy"></p>
-            <dl class="record" id="about-spec"></dl>
-            <ul class="telemetry mono" id="hero-telemetry"></ul>
-            <div class="social-card" id="about-social" aria-label="Contact links"></div>
+            <!-- Everything below is written out as static markup so the page reads
+                 without JavaScript. app.js re-renders the same strings over it. -->
+            <p class="about__lede" id="about-copy">I’m a Computer Science undergraduate at SATI, Vidisha, and most of what I build starts as an awkward constraint. KrayaSetu bundles railway maintenance blocks so two possessions never collide on the same corridor. CORE runs a campus on role-based access instead of group chats. CodeFluent keeps 270+ solved problems from quietly evaporating. I write the backend in Python and C++, the interfaces in React, Next.js and Tailwind, and I design the thing in Figma before it exists — which is also what I did commercially for Xenon Media. I’d rather ship a quiet, correct tool than a loud demo.</p>
+            <dl class="record" id="about-spec">
+              <div class="record__row"><dt>Name</dt><span class="record__sep" aria-hidden="true">:</span><dd>Jatin Choudhary</dd></div>
+              <div class="record__row"><dt>Institution</dt><span class="record__sep" aria-hidden="true">:</span><dd>SATI, Vidisha</dd></div>
+              <div class="record__row"><dt>Program</dt><span class="record__sep" aria-hidden="true">:</span><dd>B.Tech, Computer Science &amp; Engineering</dd></div>
+              <div class="record__row"><dt>Batch</dt><span class="record__sep" aria-hidden="true">:</span><dd>2025 – 2029 · GPA 8.00</dd></div>
+              <div class="record__row"><dt>Base</dt><span class="record__sep" aria-hidden="true">:</span><dd>Indore &amp; Vidisha, MP, India</dd></div>
+              <div class="record__row"><dt>Focus</dt><span class="record__sep" aria-hidden="true">:</span><dd>Algorithms, backend systems, UI/UX</dd></div>
+              <div class="record__row"><dt>Status</dt><span class="record__sep" aria-hidden="true">:</span><dd>Open to internships &amp; freelance work</dd></div>
+            </dl>
+            <ul class="telemetry mono" id="hero-telemetry">
+              <li>22.72°N 75.86°E · Indore, IN</li>
+              <li>270+ LeetCode problems</li>
+              <li>GPA 8.00 / 10.00</li>
+              <li>B.Tech CSE '29</li>
+            </ul>
+            <div class="social-card" id="about-social" aria-label="Contact links">
+              <a href="mailto:choudharyjatin.3110@gmail.com" aria-label="Email"><svg class="stroked" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></a>
+              <a href="https://github.com/JatinChoudhary-07" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 496 512" aria-hidden="true"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"></path></svg></a>
+              <a href="https://www.linkedin.com/in/jatin-choudhary-390336378" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"></path></svg></a>
+            </div>
           </div>
         </div>
       </div>
@@ -129,41 +148,190 @@
     <section class="section" id="experience">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="eyebrow">02 — Flight log</p>
+          <p class="eyebrow">02 — Work history</p>
           <h2>Experience</h2>
           <p class="sec-sub">Where the work has actually shipped, and what it moved.</p>
         </header>
-        <ol class="timeline" id="exp-list"></ol>
+        <ol class="timeline" id="exp-list">
+          <li class="tl-item reveal">
+            <article class="tl-card">
+              <div class="tl-top">
+                <span class="tl-num mono">01</span>
+                <span class="tl-dates mono">Oct 2025 — May 2026</span>
+              </div>
+              <h3 class="tl-role">Junior UI/UX Designer</h3>
+              <p class="tl-company mono">Xenon Media India · India</p>
+              <ul class="bullets">
+                <li>Designed website and mobile app interfaces in Figma and Elementor, building reusable layout, type and component systems that held across client projects.</li>
+                <li>Ran digital content workflows end to end — editorial templates in Canva, publishing timelines and performance tracking that tightened delivery turnaround.</li>
+              </ul>
+              <ul class="chips"><li class="chip">Figma</li><li class="chip">Elementor</li><li class="chip">Canva</li><li class="chip">Design systems</li></ul>
+            </article>
+          </li>
+        </ol>
 
         <header class="sub-head reveal">
-          <p class="eyebrow">Ground station</p>
+          <p class="eyebrow">Academics</p>
           <h3>Education</h3>
         </header>
-        <div class="edu" id="edu-list"></div>
+        <div class="edu" id="edu-list">
+          <article class="edu__card reveal">
+            <div>
+              <h4 class="edu__school">SATI, Vidisha</h4>
+              <p class="edu__degree mono">B.Tech, Computer Science &amp; Engineering</p>
+            </div>
+            <p class="edu__when mono">2025 — 2029<span>GPA 8.00 / 10.00</span></p>
+            <p class="edu__note">Coursework in data structures, operating systems and databases, with the interfaces for KrayaSetu and CORE built alongside it.</p>
+            <ul class="chips"><li class="chip">Algorithms</li><li class="chip">Backend systems</li><li class="chip">UI/UX design</li></ul>
+          </article>
+          <article class="edu__card reveal">
+            <div>
+              <h4 class="edu__school">Holy Family Convent School, Indore</h4>
+              <p class="edu__degree mono">Senior Secondary (Class XII) &amp; Secondary (Class X) — PCM + Computer Science</p>
+            </div>
+            <p class="edu__when mono">2014 — 2025<span>Class XII 85% · Class X 94%</span></p>
+            <p class="edu__note">Central Board of Secondary Education, Indore, Madhya Pradesh.</p>
+            <ul class="chips"><li class="chip">CBSE</li><li class="chip">PCM</li><li class="chip">Computer Science</li></ul>
+          </article>
+        </div>
 
         <header class="sub-head reveal">
-          <p class="eyebrow">Field tests</p>
+          <p class="eyebrow">Competitions</p>
           <h3>Hackathons</h3>
         </header>
-        <ul class="hacks" id="hack-list"></ul>
+        <ul class="hacks" id="hack-list">
+          <li class="hack reveal"><span class="hack__num mono">01</span><span class="hack__name">Smart India Hackathon</span><span class="hack__note mono">Internal round</span></li>
+          <li class="hack reveal"><span class="hack__num mono">02</span><span class="hack__name">DUHacks 5.0</span><span class="hack__note mono"></span></li>
+          <li class="hack reveal"><span class="hack__num mono">03</span><span class="hack__name">Hackxios 2K25</span><span class="hack__note mono">2025</span></li>
+          <li class="hack reveal"><span class="hack__num mono">04</span><span class="hack__name">Sui Overflow 2026</span><span class="hack__note mono">2026</span></li>
+        </ul>
       </div>
     </section>
 
     <section class="section" id="projects">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="eyebrow">03 — Payload</p>
-          <h2>What I've built</h2>
+          <p class="eyebrow">03 — Selected work</p>
+          <h2>Projects</h2>
           <p class="sec-sub">Constraint solvers, campus platforms, and small tools I keep using myself.</p>
         </header>
-        <div class="grid" id="projects-grid"></div>
+        <div class="grid" id="projects-grid">
+          <article class="card card--world reveal" style="--glow:#7fe6ff">
+            <span class="card__index mono" aria-hidden="true">01</span>
+            <div class="card__world" data-world="krayasetu" aria-hidden="true"></div>
+            <div class="card__top">
+              <span class="card__cat"><i class="card__dot" aria-hidden="true"></i>Optimization engine</span>
+              <span class="status-tag">Active build</span>
+            </div>
+            <h3 class="card__title">KrayaSetu</h3>
+            <p class="card__desc">Railway block bundling and possession scheduling. A corridor engine that bundles compatible maintenance blocks so no two possessions collide — NetworkX for the conflict graph, Google OR-Tools for the solver, PostGIS spatial modelling behind FastAPI.</p>
+            <ul class="chips"><li class="chip">React</li><li class="chip">Next.js</li><li class="chip">FastAPI</li><li class="chip">PostgreSQL</li><li class="chip">PostGIS</li><li class="chip">OR-Tools</li><li class="chip">NetworkX</li></ul>
+            <div class="card__links">
+              <a class="link" href="krayasetu.html">Case study <span aria-hidden="true">→</span></a>
+              <a class="link" href="https://github.com/JatinChoudhary-07/KrayaSetuAI" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="card card--world reveal" style="--glow:#ffb267">
+            <span class="card__index mono" aria-hidden="true">02</span>
+            <div class="card__world" data-world="core" aria-hidden="true"></div>
+            <div class="card__top">
+              <span class="card__cat"><i class="card__dot" aria-hidden="true"></i>Campus platform</span>
+              <span class="status-tag">Deployed</span>
+            </div>
+            <h3 class="card__title">CORE</h3>
+            <p class="card__desc">Campus operations and resource engine with dedicated dashboards for students, faculty, authorities and administrators, real-time grievance tracking and authenticated access workflows.</p>
+            <ul class="chips"><li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">JavaScript</li><li class="chip">Firebase Auth</li><li class="chip">Firestore</li><li class="chip">Firebase Hosting</li></ul>
+            <div class="card__links">
+              <a class="link" href="https://aegis-protocol-bd795.web.app" target="_blank" rel="noopener">Live app <span aria-hidden="true">↗</span></a>
+              <a class="link" href="https://github.com/JatinChoudhary-07/CORE---Campus-Operations-and-Resource-Engine" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="card card--world reveal" style="--glow:#63e6ff">
+            <span class="card__index mono" aria-hidden="true">03</span>
+            <div class="card__world" data-world="codefluent" aria-hidden="true"></div>
+            <div class="card__top">
+              <span class="card__cat"><i class="card__dot" aria-hidden="true"></i>DSA tracker</span>
+              <span class="status-tag">Live</span>
+            </div>
+            <h3 class="card__title">CodeFluent</h3>
+            <p class="card__desc">A browser-only tracker for organising solved problems by topic and revisiting them before they fade. No framework, no build step — pages that load before you finish clicking.</p>
+            <ul class="chips"><li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">JavaScript</li><li class="chip">GitHub Pages</li></ul>
+            <div class="card__links">
+              <a class="link" href="https://jatinchoudhary-07.github.io/CodeFluent" target="_blank" rel="noopener">Live app <span aria-hidden="true">↗</span></a>
+              <a class="link" href="https://github.com/JatinChoudhary-07/CodeFluent" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="card card--world reveal" style="--glow:#b58cff">
+            <span class="card__index mono" aria-hidden="true">04</span>
+            <div class="card__world" data-world="sync75" aria-hidden="true"></div>
+            <div class="card__top">
+              <span class="card__cat"><i class="card__dot" aria-hidden="true"></i>Attendance</span>
+              <span class="status-tag">Live</span>
+            </div>
+            <h3 class="card__title">75Sync</h3>
+            <p class="card__desc">Attendance tracking that knows your B.Tech timetable: Firestore sync across devices, live percentage projections, and exclusions for holidays and cancelled lectures.</p>
+            <ul class="chips"><li class="chip">JavaScript</li><li class="chip">Firebase Firestore</li><li class="chip">Firebase Hosting</li><li class="chip">GitHub Pages</li></ul>
+            <div class="card__links">
+              <a class="link" href="https://jatinchoudhary-07.github.io/75Sync-Attendance-Manager-for-college-students" target="_blank" rel="noopener">Live app <span aria-hidden="true">↗</span></a>
+              <a class="link" href="https://github.com/JatinChoudhary-07/75Sync-Attendance-Manager-for-college-students" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="card card--world reveal" style="--glow:#8b78ff">
+            <span class="card__index mono" aria-hidden="true">05</span>
+            <div class="card__world" data-world="galactic" aria-hidden="true"></div>
+            <div class="card__top">
+              <span class="card__cat"><i class="card__dot" aria-hidden="true"></i>Data analytics</span>
+              <span class="status-tag">Local tool</span>
+            </div>
+            <h3 class="card__title">Galactic Civilization Dashboard</h3>
+            <p class="card__desc">A Python dashboard comparing civilisation metrics across dimensions with dynamic Plotly charts and automatically generated PDF briefings via ReportLab.</p>
+            <ul class="chips"><li class="chip">Python</li><li class="chip">Streamlit</li><li class="chip">Pandas</li><li class="chip">Plotly</li><li class="chip">ReportLab</li></ul>
+            <div class="card__links">
+              <a class="link" href="https://github.com/JatinChoudhary-07/galactic-civilization-dashboard" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="card card--world reveal" style="--glow:#d3b98a">
+            <span class="card__index mono" aria-hidden="true">06</span>
+            <div class="card__world" data-world="library" aria-hidden="true"></div>
+            <div class="card__top">
+              <span class="card__cat"><i class="card__dot" aria-hidden="true"></i>Java desktop</span>
+              <span class="status-tag">Local tool</span>
+            </div>
+            <h3 class="card__title">Library Management System</h3>
+            <p class="card__desc">Swing-based library administration on a modular OOP core: catalogue inventory, member registration, issue and return flows, overdue fine calculation and persistent local storage.</p>
+            <ul class="chips"><li class="chip">Java</li><li class="chip">Java Swing</li><li class="chip">OOP</li><li class="chip">File I/O</li></ul>
+            <div class="card__links">
+              <a class="link" href="https://github.com/JatinChoudhary-07/Advanced_Library_Management_System_Java" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
 
         <div class="research">
           <header class="sub-head reveal">
-            <p class="eyebrow">Peer review</p>
+            <p class="eyebrow">Publication</p>
             <h3>Research</h3>
           </header>
-          <div id="paper-list"></div>
+          <div id="paper-list">
+            <article class="paper__card reveal">
+              <a class="paper__page" href="assets/paper-first-page.webp" target="_blank" rel="noopener" aria-label="Open the first page of Integrated Railway Maintenance Block Bundling">
+                <img src="assets/paper-first-page.webp" alt="First page of the manuscript: title, six authors and the abstract" width="1127" height="1600" loading="lazy" decoding="async" />
+                <span class="paper__zoom">Open page <span aria-hidden="true">↗</span></span>
+              </a>
+              <div class="paper__body">
+                <p class="paper__badge"><span class="status-tag">Selected for publication</span><span class="paper__note mono">Accepted for publication — not yet published.</span></p>
+                <h4 class="paper__title">Integrated Railway Maintenance Block Bundling</h4>
+                <p class="paper__subtitle">A Conceptual Decision Support Framework for Coordinated Railway Maintenance Block Planning</p>
+                <p class="paper__summary">A decision-support framework that bundles compatible maintenance blocks so fewer track possessions are needed without breaching operational rules — a compatibility model separating spatial proximity from operational compatibility, constraint programming for the feasible schedule, and machine-learning estimates that inform the plan rather than decide it. Evaluated on synthetic Indian Railways data.</p>
+                <p class="paper__authors"><b>Pranav Dubey</b><span class="paper__dot" aria-hidden="true">·</span><b>Dhruv Rajput</b><span class="paper__dot" aria-hidden="true">·</span><b>Ananya Mishra</b><span class="paper__dot" aria-hidden="true">·</span><b>Azeem Ahmad</b><span class="paper__dot" aria-hidden="true">·</span><b>Jyotirmaya Lodhi</b><span class="paper__dot" aria-hidden="true">·</span><b>Jatin Choudhary</b></p>
+                <p class="paper__meta mono">Manuscript · IEEE format · co-authored with five teammates · guide Garima Jain</p>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -171,9 +339,9 @@
     <section class="section" id="skills">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="eyebrow">04 — Systems</p>
+          <p class="eyebrow">04 — Toolkit</p>
           <h2>Skills</h2>
-          <p class="sec-sub">Drag the sphere to spin it, or filter the grid if you prefer your inventory flat.</p>
+          <p class="sec-sub">Languages, frameworks and tools I reach for, by category.</p>
         </header>
         <div class="skills">
           <div class="skills__sphere reveal">
@@ -181,8 +349,52 @@
             <div class="skill-sphere" id="skill-sphere" aria-hidden="true"></div>
           </div>
           <div class="skills__panel reveal">
-            <div class="tabs" id="skill-tabs" role="group" aria-label="Filter skills by category"></div>
-            <ul class="skill-grid" id="skill-grid"></ul>
+            <div class="tabs" id="skill-tabs" role="group" aria-label="Filter skills by category">
+              <button class="tab" type="button" aria-pressed="true" data-category="All"><i class="tab__dot" aria-hidden="true"></i>All</button>
+              <button class="tab" type="button" aria-pressed="false" data-category="Languages"><i class="tab__dot" aria-hidden="true"></i>Languages</button>
+              <button class="tab" type="button" aria-pressed="false" data-category="Frontend"><i class="tab__dot" aria-hidden="true"></i>Frontend</button>
+              <button class="tab" type="button" aria-pressed="false" data-category="Backend &amp; Data"><i class="tab__dot" aria-hidden="true"></i>Backend &amp; Data</button>
+              <button class="tab" type="button" aria-pressed="false" data-category="CS &amp; Data"><i class="tab__dot" aria-hidden="true"></i>CS &amp; Data</button>
+              <button class="tab" type="button" aria-pressed="false" data-category="Design &amp; Tools"><i class="tab__dot" aria-hidden="true"></i>Design &amp; Tools</button>
+            </div>
+            <ul class="skill-grid" id="skill-grid">
+              <li class="skill" style="--i:0"><span>C</span><span class="skill__cat">Languages</span></li>
+              <li class="skill" style="--i:1"><span>C++</span><span class="skill__cat">Languages</span></li>
+              <li class="skill" style="--i:2"><span>Python</span><span class="skill__cat">Languages</span></li>
+              <li class="skill" style="--i:3"><span>Java</span><span class="skill__cat">Languages</span></li>
+              <li class="skill" style="--i:4"><span>JavaScript</span><span class="skill__cat">Languages</span></li>
+              <li class="skill" style="--i:5"><span>TypeScript</span><span class="skill__cat">Languages</span></li>
+              <li class="skill" style="--i:6"><span>SQL</span><span class="skill__cat">Languages</span></li>
+              <li class="skill" style="--i:7"><span>React.js</span><span class="skill__cat">Frontend</span></li>
+              <li class="skill" style="--i:8"><span>Next.js</span><span class="skill__cat">Frontend</span></li>
+              <li class="skill" style="--i:9"><span>HTML5</span><span class="skill__cat">Frontend</span></li>
+              <li class="skill" style="--i:10"><span>CSS3</span><span class="skill__cat">Frontend</span></li>
+              <li class="skill" style="--i:11"><span>Tailwind CSS</span><span class="skill__cat">Frontend</span></li>
+              <li class="skill" style="--i:12"><span>Streamlit</span><span class="skill__cat">Frontend</span></li>
+              <li class="skill" style="--i:13"><span>Three.js</span><span class="skill__cat">Frontend</span></li>
+              <li class="skill" style="--i:14"><span>Elementor</span><span class="skill__cat">Frontend</span></li>
+              <li class="skill" style="--i:15"><span>FastAPI</span><span class="skill__cat">Backend</span></li>
+              <li class="skill" style="--i:16"><span>Node.js</span><span class="skill__cat">Backend</span></li>
+              <li class="skill" style="--i:17"><span>PostgreSQL</span><span class="skill__cat">Backend</span></li>
+              <li class="skill" style="--i:18"><span>PostGIS</span><span class="skill__cat">Backend</span></li>
+              <li class="skill" style="--i:19"><span>Firebase</span><span class="skill__cat">Backend</span></li>
+              <li class="skill" style="--i:20"><span>Supabase</span><span class="skill__cat">Backend</span></li>
+              <li class="skill" style="--i:21"><span>DSA</span><span class="skill__cat">CS</span></li>
+              <li class="skill" style="--i:22"><span>OOP</span><span class="skill__cat">CS</span></li>
+              <li class="skill" style="--i:23"><span>Operating Systems</span><span class="skill__cat">CS</span></li>
+              <li class="skill" style="--i:24"><span>Computer Organization</span><span class="skill__cat">CS</span></li>
+              <li class="skill" style="--i:25"><span>Pandas</span><span class="skill__cat">CS</span></li>
+              <li class="skill" style="--i:26"><span>Plotly</span><span class="skill__cat">CS</span></li>
+              <li class="skill" style="--i:27"><span>ReportLab</span><span class="skill__cat">CS</span></li>
+              <li class="skill" style="--i:28"><span>NetworkX</span><span class="skill__cat">CS</span></li>
+              <li class="skill" style="--i:29"><span>OR-Tools</span><span class="skill__cat">CS</span></li>
+              <li class="skill" style="--i:30"><span>Figma</span><span class="skill__cat">Design</span></li>
+              <li class="skill" style="--i:31"><span>Canva</span><span class="skill__cat">Design</span></li>
+              <li class="skill" style="--i:32"><span>Git</span><span class="skill__cat">Design</span></li>
+              <li class="skill" style="--i:33"><span>GitHub</span><span class="skill__cat">Design</span></li>
+              <li class="skill" style="--i:34"><span>VS Code</span><span class="skill__cat">Design</span></li>
+              <li class="skill" style="--i:35"><span>Antigravity IDE</span><span class="skill__cat">Design</span></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -195,14 +407,38 @@
           <h2>Certifications</h2>
           <p class="sec-sub">The coursework that went past the syllabus.</p>
         </header>
-        <div class="grid grid--wide" id="certs-grid"></div>
+        <div class="grid grid--wide" id="certs-grid">
+          <article class="card cert reveal">
+            <p class="cert__issuer">NPTEL · 8-week online course</p>
+            <h3>Algorithm Design and Analysis</h3>
+            <p>Completed the NPTEL certification covering algorithm design paradigms, asymptotic analysis and correctness arguments — the theory behind the solvers in KrayaSetu.</p>
+            <div class="cert__meta"><span>Credential ID available on request</span></div>
+          </article>
+        </div>
 
         <div class="gallery">
           <header class="sub-head reveal">
-            <p class="eyebrow">Contact sheet</p>
+            <p class="eyebrow">Images</p>
             <h3>Gallery</h3>
           </header>
-          <div class="gallery__grid" id="gallery-grid"></div>
+          <div class="gallery__grid" id="gallery-grid">
+            <button class="tile reveal" type="button" data-index="0">
+              <img src="assets/desk.webp" alt="The desk at night: posters on the wall, laptop open, monitor glowing blue" loading="lazy" decoding="async" />
+              <span class="tile__cap">The desk, after hours</span>
+            </button>
+            <button class="tile reveal" type="button" data-index="1">
+              <img src="assets/paper-first-page.webp" alt="First page of the railway maintenance manuscript" loading="lazy" decoding="async" />
+              <span class="tile__cap">Manuscript, first page</span>
+            </button>
+            <button class="tile reveal" type="button" data-index="2">
+              <img src="assets/portrait.webp" alt="Portrait of Jatin Choudhary" loading="lazy" decoding="async" />
+              <span class="tile__cap">Portrait</span>
+            </button>
+            <button class="tile reveal" type="button" data-index="3">
+              <img src="assets/space-telemetry.jpg" alt="Nebula and star field used behind the hero" loading="lazy" decoding="async" />
+              <span class="tile__cap">Hero backdrop</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -210,34 +446,74 @@
     <section class="section" id="profiles">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="eyebrow">06 — Channels</p>
+          <p class="eyebrow">06 — Elsewhere</p>
           <h2>Profiles</h2>
           <p class="sec-sub">Where the code and the receipts live.</p>
         </header>
-        <div class="grid" id="profiles-grid"></div>
+        <div class="grid" id="profiles-grid">
+          <a class="card profile reveal" href="https://github.com/JatinChoudhary-07" target="_blank" rel="noopener">
+            <span class="profile__mark mono" aria-hidden="true">GI</span>
+            <span>
+              <span class="profile__platform">GitHub</span>
+              <span class="profile__handle mono">@JatinChoudhary-07</span>
+              <span class="profile__note">Repositories &amp; experiments</span>
+            </span>
+            <span class="profile__action mono">Browse code <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="card profile reveal" href="https://www.linkedin.com/in/jatin-choudhary-390336378" target="_blank" rel="noopener">
+            <span class="profile__mark mono" aria-hidden="true">LI</span>
+            <span>
+              <span class="profile__platform">LinkedIn</span>
+              <span class="profile__handle mono">jatin-choudhary-390336378</span>
+              <span class="profile__note">Experience &amp; references</span>
+            </span>
+            <span class="profile__action mono">Connect <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="card profile reveal" href="https://leetcode.com/u/JatinChoudhary-07/" target="_blank" rel="noopener">
+            <span class="profile__mark mono" aria-hidden="true">LE</span>
+            <span>
+              <span class="profile__platform">LeetCode</span>
+              <span class="profile__handle mono">JatinChoudhary-07</span>
+              <span class="profile__note">270+ problems solved</span>
+            </span>
+            <span class="profile__action mono">View profile <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
       </div>
     </section>
 
     <section class="section section--bg" id="contact">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="eyebrow">07 — Uplink</p>
-          <h2>Send a transmission</h2>
+          <p class="eyebrow">07 — Get in touch</p>
+          <h2>Contact</h2>
           <p class="sec-sub">Internships, freelance interface work, or a project that needs a scheduling engine.</p>
         </header>
         <div class="contact">
           <div class="contact__intro reveal">
-            <a class="contact__email" id="contact-email" href="mailto:choudharyjatin.3110@gmail.com">choudharyjatin.3110@gmail.com</a>
+            <div class="contact__emailrow">
+              <a class="contact__email" id="contact-email" href="mailto:choudharyjatin.3110@gmail.com">choudharyjatin.3110@gmail.com</a>
+              <button class="copy-btn" type="button" id="copy-email" data-copy="choudharyjatin.3110@gmail.com" aria-label="Copy email address to clipboard">
+                <span id="copy-label">Copy</span>
+              </button>
+            </div>
             <ul class="contact__facts">
               <li><span class="mono">Base</span> Indore &amp; Vidisha, India · IST (UTC+5:30)</li>
               <li><span class="mono">Open to</span> Internships, freelance UI/UX, collaborations</li>
               <li><span class="mono">Reply</span> Usually within a day or two</li>
             </ul>
             <button class="btn btn--ghost contact__resume" type="button" data-open-resume>View résumé</button>
-            <p class="contact__note">The form below opens your mail client with the message already written. Nothing is stored on a server.</p>
+            <p class="contact__note">The form posts straight to my inbox through Web3Forms — nothing is stored, and you don't need a mail app. Prefer writing directly? Use the copy button above.</p>
           </div>
 
-          <form class="form reveal" id="contact-form" novalidate>
+          <form class="form reveal" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <input type="hidden" name="access_key" id="form-access-key" value="" />
+            <input type="hidden" name="subject" value="Portfolio message — jatinchoudhary-07.github.io" />
+            <input type="hidden" name="from_name" value="jatin-portfolio" />
+            <div class="form__honey" aria-hidden="true">
+              <label for="botcheck">Leave this empty</label>
+              <input id="botcheck" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" />
+            </div>
             <div class="field">
               <label for="name">Name</label>
               <input id="name" name="name" type="text" autocomplete="name" required placeholder="Your name" />
@@ -254,8 +530,12 @@
               <label for="message">Message</label>
               <textarea id="message" name="message" required placeholder="What are we building?"></textarea>
             </div>
-            <button class="btn btn--primary form__submit" type="submit">Send transmission <span aria-hidden="true">→</span></button>
+            <button class="btn btn--primary form__submit" type="submit">Send message <span aria-hidden="true">→</span></button>
             <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+            <p class="form__fallback" id="form-fallback" hidden>
+              The form isn't connected yet, so it can't send. Copy the address above, or
+              <a href="mailto:choudharyjatin.3110@gmail.com">open your mail app</a>.
+            </p>
           </form>
         </div>
       </div>
@@ -265,7 +545,12 @@
   <footer class="footer">
     <div class="wrap footer__inner">
       <p class="mono footer__copy">© <span id="year">2026</span> Jatin Choudhary</p>
-      <nav class="footer__links mono" id="footer-links" aria-label="Social profiles"></nav>
+      <nav class="footer__links mono" id="footer-links" aria-label="Social profiles">
+        <a href="https://github.com/JatinChoudhary-07" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/jatin-choudhary-390336378" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://leetcode.com/u/JatinChoudhary-07/" target="_blank" rel="noopener">LeetCode</a>
+        <a href="mailto:choudharyjatin.3110@gmail.com">Email</a>
+      </nav>
       <a class="footer__top mono" href="#home">Back to top ↑</a>
     </div>
   </footer>
@@ -296,12 +581,12 @@
   </dialog>
 
   <noscript>
-    <p class="noscript">This portfolio renders its projects and skills from data.js, which needs JavaScript enabled.</p>
+    <p class="noscript">JavaScript is off. Everything written here is readable without it — only the 3D planet views, the skill filter and the image viewer need it.</p>
   </noscript>
 
-  <script src="data.js?v=91d8142"></script>
-  <script src="app.js?v=91d8142"></script>
-  <script src="effects.js?v=91d8142"></script>
-  <script type="module" src="sky.js?v=91d8142"></script>
+  <script src="data.js?v=20261130a"></script>
+  <script src="app.js?v=20261130a"></script>
+  <script src="effects.js?v=20261130a"></script>
+  <script type="module" src="sky.js?v=20261130a"></script>
 </body>
 </html>

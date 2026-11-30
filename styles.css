@@ -254,7 +254,7 @@ main, .footer { position: relative; z-index: 1; }
   color: var(--dim);
 }
 .pre__count { color: var(--accent-2); }
-body.is-loading { overflow: hidden; }
+html.js body.is-loading { overflow: hidden; }
 
 /* ---------- nav ---------- */
 
@@ -1864,12 +1864,18 @@ textarea { min-height: 118px; resize: vertical; }
 
 /* ---------- reveal ---------- */
 
+/* The hidden start state only exists once script has claimed the page, so a
+   visitor without JavaScript still sees every word. */
 .reveal {
-  opacity: 0;
-  transform: translate3d(0, 44px, -70px);
   transition: opacity 0.9s ease, transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.reveal.is-in { opacity: 1; transform: none; }
+html.js .reveal:not(.is-in) {
+  opacity: 0;
+  transform: translate3d(0, 44px, -70px);
+}
+/* Only opacity here. .card.reveal.is-in composes its own tilt transform, and a
+   transform: none at this specificity would silently cancel it. */
+html.js .reveal.is-in { opacity: 1; }
 .reveal[data-delay="1"] { transition-delay: 0.08s; }
 .reveal[data-delay="2"] { transition-delay: 0.16s; }
 .reveal[data-delay="3"] { transition-delay: 0.24s; }
@@ -2017,3 +2023,94 @@ textarea { min-height: 118px; resize: vertical; }
   .caret, .status__dot, .scrollcue span { animation: none; }
   .cursor-dot, .reticle { display: none; }
 }
+
+/* ---------- contact: copy the address ---------- */
+
+.contact__emailrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.copy-btn {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  padding: 8px 13px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.copy-btn:hover { color: var(--accent-2); border-color: var(--accent-2); }
+.copy-btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+.copy-btn.is-copied {
+  color: var(--accent-2);
+  border-color: var(--accent-2);
+  background: rgba(63, 232, 255, 0.09);
+}
+
+/* ---------- contact form: states ---------- */
+
+.form__honey {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.form__status.is-ok { color: var(--accent-2); }
+.form__status.is-err { color: #ff9d8a; }
+
+.form__fallback {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  line-height: 1.7;
+  color: var(--muted);
+  border-left: 2px solid rgba(255, 157, 138, 0.5);
+  padding-left: 12px;
+}
+.form__fallback a { color: var(--accent-2); text-decoration: underline; }
+.form__fallback[hidden] { display: none; }
+
+/* ---------- without JavaScript ----------
+   Every section is written out in the markup, so switching script off should
+   lose the 3D views and the filters, not the content. Anything script would
+   have filled in is hidden rather than left as an empty box. */
+
+html:not(.js) .preloader { display: none; }
+
+html:not(.js) #sky { display: none; }
+html:not(.js) #sky-fallback {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(80% 55% at 50% 104%, #2a1d68 0%, transparent 62%),
+    radial-gradient(60% 40% at 78% 8%, #1c1246 0%, transparent 72%),
+    linear-gradient(180deg, #030014, #0a0526);
+}
+html:not(.js) .hero {
+  background: url("assets/space-telemetry.jpg") no-repeat center right / cover;
+}
+
+html:not(.js) .skills__sphere,
+html:not(.js) .card__world,
+html:not(.js) .cursor-dot,
+html:not(.js) .reticle,
+html:not(.js) .scroll-rail,
+html:not(.js) .caret,
+html:not(.js) .copy-btn,
+html:not(.js) #skill-tabs {
+  display: none;
+}
+
+html:not(.js) .skills__panel { display: block; }
+html:not(.js) .gallery__grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }

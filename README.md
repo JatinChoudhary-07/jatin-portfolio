@@ -13,7 +13,21 @@ A single-page, mission-control themed portfolio. Plain HTML, CSS and JavaScript;
 | `effects.js` | Launch sequence, inertial scrolling, reticle cursor, scroll reveals, card tilt, perspective skill sphere |
 | `sky.js` | The WebGL scene: shader sky, star field, procedural planet, rocket launch, one lit sphere per project card |
 | `resume.html` | Printable résumé shown in the modal (Print / PDF uses the browser's print dialog) |
-| `assets/` | Share image and future project screenshots |
+| `krayasetu.html` | Standalone case study for KrayaSetu — problem, constraints, architecture, screenshot, decisions |
+| `case.css` | Styles used only by the case study page |
+| `docs/` | Ready-to-publish GitHub profile README and a short post on the scheduler |
+| `assets/` | Portrait, desk, manuscript page, hero backdrop, KrayaSetu dashboard capture |
+
+## Nothing is rendered only by JavaScript
+
+Every section — about, experience, education, hackathons, all six project cards with their
+descriptions and links, the paper, all 36 skills, certifications, gallery, profiles and contact —
+has its finished markup written into `index.html`. `app.js` re-renders the same strings over it for
+visitors with JavaScript, and `styles.css` hides the script-only pieces (`html:not(.js)` rules) so
+the page still reads with JS off, for a crawler, or for a preview bot.
+
+**If you change content in `data.js`, make the same change in `index.html`.** The static copy is what
+search engines and no-JS visitors see.
 
 ## Edit content
 
@@ -45,9 +59,14 @@ After you have a live URL, add it back to `index.html` as `<link rel="canonical"
 
 ## Notes
 
-- The contact form opens the visitor's mail client with the message pre-filled (`mailto:`). No server or API key needed.
-  If you want it to send from the site itself, point the form at Formspree or a serverless function instead of the
-  `submit` handler in `app.js`.
+- **The contact form posts to Web3Forms** (`https://api.web3forms.com/submit`), which needs no server and works on
+  GitHub Pages. Get a free access key at https://web3forms.com (it is emailed to you), then paste it into
+  `contact.formKey` in `data.js`. `app.js` fills the hidden `access_key` field and submits with `fetch`.
+  While the key is empty the form says so and points people at the copy-email button instead of failing silently.
+  The "Copy" button next to the address works regardless.
+- `?v=` on the stylesheet and script URLs is a cache-buster. GitHub Pages caches CSS/JS for ten minutes, so bump
+  `?v=` in `index.html` (and `krayasetu.html`) whenever you change `styles.css`, `app.js`, `data.js`, `effects.js`,
+  `sky.js` or `case.css` — otherwise returning visitors get new markup against an old cached stylesheet.
 - The résumé in the modal is `resume.html`. Swap it for a real PDF by replacing the iframe source and the two
   download links in `index.html` (`#resume-dialog`).
 - The 3D layer is Three.js loaded through the import map in `index.html` (jsDelivr). There is still no build step,
