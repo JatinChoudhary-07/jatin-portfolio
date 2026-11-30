@@ -1543,6 +1543,28 @@ body.is-loading { overflow: hidden; }
   white-space: nowrap;
 }
 
+/* ---------- the desk, behind the last section ----------
+   A photographed workspace instead of another starfield: the section where
+   you actually get in touch sits on the actual desk. It is isolated so the
+   layer stays above the fixed canvas but under every word on the page. */
+
+.section--bg { isolation: isolate; }
+
+.section--bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(3, 0, 20, 0.62) 0%, rgba(3, 0, 20, 0.16) 58%, rgba(3, 0, 20, 0.34) 100%),
+    url("assets/desk.webp") center 58% / cover no-repeat;
+  opacity: 0.42;
+  filter: saturate(0.88) brightness(0.76) contrast(1.06);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 74%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 74%, transparent 100%);
+  pointer-events: none;
+}
+
 /* ---------- contact ---------- */
 
 .contact {
