@@ -20,8 +20,8 @@ A single-page, mission-control themed portfolio. Plain HTML, CSS and JavaScript;
 
 ## Nothing is rendered only by JavaScript
 
-Every section — about, experience, education, hackathons, all six project cards with their
-descriptions and links, the paper, all 36 skills, certifications, beyond code, profiles and contact —
+Every section — about, experience, education, hackathons and their certificate previews, all six
+project cards with their descriptions and links, the paper, all 36 skills, profiles and contact —
 has its finished markup written into `index.html`. `app.js` re-renders the same strings over it for
 visitors with JavaScript, and `styles.css` hides the script-only pieces (`html:not(.js)` rules) so
 the page still reads with JS off, for a crawler, or for a preview bot.
@@ -34,17 +34,24 @@ search engines and no-JS visitors see.
 Everything visible is in `data.js`. To add a project, append to `projects` with `category`, `status`, `title`,
 `description`, `tech[]`, `world`, `live` and `source` (leave `live` empty for repos without a deployment).
 
-**Certificates:** append to `certifications` with `kind`, `title`, `event` (shown over the scan on hover), `issuer`,
-`meta` (the date), `summary`, `note`, the scan as `image` + `imageAlt`, and `feature: true` on the one card that
-should open the grid as a full width banner, with the scan on the left and the write up beside it. Add `verify: { href, label }` for a certificate with a verification page. Scans are 4:3
-WebP, cropped to the paper; sideways photos are rotated upright before slicing. A hackathon row in `hackathons`
-shows a "Certificate" link when it has a `cert` pointing at the same file.
+**Hackathons and certificates:** one list, `hackathons`, in the order the page shows it. Each row is `name`,
+`note` (the small line on the right) and an optional `cert` — the scan, which appears as a small preview beside
+the name and opens the lightbox. `certifications` still holds the write up for each scan (`title`, `event`,
+`issuer`, `meta`, `summary`, `note`, `image` + `imageAlt`, optional `verify: { href, label }`); the preview
+matches a row to its scan through that same file path, so the two must point at one file. Scans are 4:3 WebP,
+cropped to the paper; sideways photos are rotated upright before slicing.
+
+**Experience:** each entry is `company`, `role`, `start`, `end`, `location`, `bullets[]` and `tech[]`,
+plus an optional `logo` + `logoAlt` pair for the small square mark shown beside the role. Logos are
+transparent or dark backed WebP squares, so they sit on the card without a light plate.
 
 **Design:** append to `design` with `kind`, `title`, `subtitle`, `summary`, `tags[]` and either `image` or a
 `mark` (a wordmark drawn over a gradient poster, used when there is no screenshot). `link` + `action` add the
 closing link; set `external: true` for links that leave the site.
 
-**Beyond code:** `beyond.blurb` is the line under the filter pills. `beyond.tabs` holds one entry per group, with
+**Beyond code (parked):** the photo wall is not on the page right now — the section, its renderer and the nav
+link were removed, while `beyond` below and the `.shot` styles stay so it can come back unchanged.
+`beyond.blurb` is the line under the filter pills. `beyond.tabs` holds one entry per group, with
 `id`, `label`, `blurb` and `items`; an item is `src`, `alt` and a one line `caption`. Every photo from every group
 sits on one wall as a small 4:3 tile, five to a row and two on a phone, and the pills above only hide the tiles that
 do not match, so no photo is behind a second click. "All" is on by default and a click opens the lightbox over

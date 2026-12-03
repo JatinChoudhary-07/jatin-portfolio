@@ -79,8 +79,13 @@
               <span class="tl-num mono">${String(i + 1).padStart(2, '0')}</span>
               <span class="tl-dates mono">${esc(job.start)} — ${esc(job.end)}</span>
             </div>
-            <h3 class="tl-role">${esc(job.role)}</h3>
-            <p class="tl-company mono">${esc(job.company)}${job.location ? ' · ' + esc(job.location) : ''}</p>
+            <div class="tl-head">
+              ${job.logo ? `<span class="tl-logo"><img src="${esc(job.logo)}" alt="${esc(job.logoAlt || job.company + ' logo')}" width="96" height="96" loading="lazy" decoding="async" /></span>` : ''}
+              <div>
+                <h3 class="tl-role">${esc(job.role)}</h3>
+                <p class="tl-company mono">${esc(job.company)}${job.location ? ' · ' + esc(job.location) : ''}</p>
+              </div>
+            </div>
             <ul class="bullets">${job.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
             <ul class="chips">${job.tech.map((t) => `<li class="chip">${esc(t)}</li>`).join('')}</ul>
           </article>
@@ -108,23 +113,31 @@
       .join('');
   }
 
-  /* ---------- hackathons ---------- */
+  /* ---------- hackathons and certificates ---------- */
   const hacks = $('#hack-list');
   if (hacks && Array.isArray(D.hackathons)) {
     hacks.innerHTML = D.hackathons
       .map((h, i) => {
         const certIndex = h.cert ? certIndexBySrc.get(h.cert) : undefined;
+        const open = Number.isInteger(certIndex) ? ` data-cert-open="${certIndex}"` : '';
         return `
         <li class="hack reveal">
           <span class="hack__num mono">${String(i + 1).padStart(2, '0')}</span>
-          <span class="hack__name">${esc(h.name)}</span>
+          <span class="hack__head">
+            ${
+              h.cert
+                ? `<button class="hack__thumb" type="button"${open} aria-label="Open the certificate: ${esc(h.name)}">
+              <img src="${esc(h.cert)}" alt="Certificate: ${esc(h.name)}" width="1200" height="900" loading="lazy" decoding="async" />
+            </button>`
+                : ''
+            }
+            <span class="hack__name">${esc(h.name)}</span>
+          </span>
           <span class="hack__end">
             ${h.note ? `<span class="hack__note mono">${esc(h.note)}</span>` : ''}
             ${
               h.cert
-                ? `<a class="hack__cert mono" href="${esc(h.cert)}" target="_blank" rel="noopener"${
-                    Number.isInteger(certIndex) ? ` data-cert-open="${certIndex}"` : ''
-                  }>Certificate <span aria-hidden="true">↗</span></a>`
+                ? `<a class="hack__cert mono" href="${esc(h.cert)}" target="_blank" rel="noopener"${open}>Certificate <span aria-hidden="true">↗</span></a>`
                 : ''
             }
           </span>
@@ -133,7 +146,7 @@
       .join('');
   }
 
-  /* ---------- lightbox: beyond code cards and certificates share it ---------- */
+  /* ---------- lightbox: the certificate previews open it ---------- */
   const lightbox = $('#lightbox');
   const bigImg = $('#lightbox-img');
   const capEl = $('#lightbox-cap');
@@ -178,74 +191,6 @@
       if (!Number.isInteger(index) || !certShots[index]) return;
       event.preventDefault();
       openLightbox(certShots, index);
-    });
-  }
-
-  /* ---------- beyond code (one wall of photos, the pills filter it) ---------- */
-  const beyondTabs = $('#beyond-tabs');
-  const beyondGrid = $('#beyond-grid');
-  const beyondBlurb = $('#beyond-blurb');
-  const beyondData = D.beyond && Array.isArray(D.beyond.tabs) ? D.beyond.tabs : [];
-
-  const shotOf = (item) => ({
-    src: item.src,
-    alt: item.alt || item.caption || '',
-    caption: item.caption || ''
-  });
-
-  /* one flat list in render order, so the lightbox arrows walk the whole wall */
-  const beyondShots = [];
-  beyondData.forEach((tab) => {
-    (tab.items || []).forEach((item) => beyondShots.push(shotOf(item)));
-  });
-
-  if (beyondTabs && beyondGrid && beyondData.length) {
-    const pad = (n) => String(n).padStart(2, '0');
-    const groups = [{ label: 'All', count: beyondShots.length }].concat(
-      beyondData.map((tab) => ({ label: tab.label, count: (tab.items || []).length }))
-    );
-
-    beyondTabs.innerHTML = groups
-      .map(
-        (g, i) =>
-          `<button class="tab" type="button" data-photo-filter="${esc(g.label)}" aria-pressed="${i === 0}">${esc(
-            g.label
-          )} <span class="tab__n">${pad(g.count)}</span></button>`
-      )
-      .join('');
-
-    let at = 0;
-    const tiles = [];
-    beyondData.forEach((tab) => {
-      (tab.items || []).forEach((item) => {
-        const index = at++;
-        tiles.push(`<button class="shot" type="button" data-beyond="${index}" data-group="${esc(
-          tab.label
-        )}" aria-label="Open image: ${esc(item.caption || item.alt || '')}">
-            <img src="${esc(item.src)}" alt="${esc(item.alt || item.caption || '')}" width="1200" height="900" loading="lazy" decoding="async" />
-            <span class="shot__n mono" aria-hidden="true">${pad(index + 1)}</span>
-            <span class="shot__cap">${esc(item.caption || '')}</span>
-          </button>`);
-      });
-    });
-    beyondGrid.innerHTML = tiles.join('');
-
-    beyondTabs.addEventListener('click', (event) => {
-      const button = event.target.closest('.tab');
-      if (!button) return;
-      const filter = button.dataset.photoFilter;
-      const group = beyondData.find((tab) => tab.label === filter);
-      if (beyondBlurb) beyondBlurb.textContent = group ? group.blurb : D.beyond.blurb || '';
-      beyondTabs.querySelectorAll('.tab').forEach((tab) => tab.setAttribute('aria-pressed', String(tab === button)));
-      beyondGrid.querySelectorAll('.shot').forEach((shot) => {
-        shot.hidden = filter !== 'All' && shot.dataset.group !== filter;
-      });
-    });
-
-    document.addEventListener('click', (event) => {
-      const trigger = event.target.closest('[data-beyond]');
-      if (!trigger) return;
-      openLightbox(beyondShots, Number(trigger.dataset.beyond));
     });
   }
 
@@ -341,40 +286,6 @@
       });
       paint(button.dataset.category);
     });
-  }
-
-  /* ---------- certifications ---------- */
-  const certs = $('#certs-grid');
-  if (certs) {
-    certs.innerHTML = D.certifications
-      .map(
-        (c, index) => `
-        <article class="card cert${c.feature ? ' cert--feature' : ''} reveal">
-          <button class="cert__thumb" type="button" data-cert-open="${index}" aria-label="Open the certificate: ${esc(c.title)}">
-            <img src="${esc(c.image)}" alt="${esc(c.imageAlt || c.title)}" width="1200" height="900" loading="lazy" decoding="async" />
-            <span class="cert__hint mono" aria-hidden="true">Open scan</span>
-            <span class="cert__over">
-              <span class="cert__over-name">${esc(c.event || c.title)}</span>
-              <span class="cert__over-date mono">${esc(c.meta)}</span>
-            </span>
-          </button>
-          <div class="cert__body">
-            <p class="cert__kind mono">${esc(c.kind || 'Credential')}</p>
-            <h3>${esc(c.title)}</h3>
-            <p class="cert__issuer">${esc(c.issuer)}</p>
-            <p class="cert__summary">${esc(c.summary)}</p>
-            ${
-              c.verify
-                ? `<a class="cert__verify mono" href="${esc(c.verify.href)}" target="_blank" rel="noopener">${esc(
-                    c.verify.label
-                  )} <span aria-hidden="true">↗</span></a>`
-                : ''
-            }
-            <p class="cert__meta"><span>${esc(c.meta)}</span><span>${esc(c.note || '')}</span></p>
-          </div>
-        </article>`
-      )
-      .join('');
   }
 
   /* ---------- design work ---------- */

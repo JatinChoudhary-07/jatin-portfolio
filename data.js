@@ -36,15 +36,17 @@ window.DATA = {
   experience: [
     {
       company: "SATI Coding Club",
-      role: "Core Member",
-      start: "Aug 2025",
+      role: "Team Member",
+      start: "Sep 2026",
       end: "Present",
       location: "Vidisha",
+      logo: "assets/coding_club_sati.webp",
+      logoAlt: "SATI Coding Club logo",
       bullets: [
-        "Run weekly problem solving sessions with the club's core team, write contest problem sets and keep the shared DSA roadmap that new members work through.",
-        "Mentor first year members through their opening 100 problems and brief the club on the format before every contest."
+        "Hackathons and workshops for the college coding club, planned with the core team from the first call to the closing announcement.",
+        "Weekly online contests fill the gaps between them, and both keep planning, teamwork and problem solving sharp."
       ],
-      tech: ["C++", "Python", "DSA", "Mentoring"]
+      tech: ["Event planning", "Problem setting", "C++", "DSA"]
     },
     {
       company: "Xenon Media India",
@@ -52,6 +54,8 @@ window.DATA = {
       start: "Oct 2025",
       end: "May 2026",
       location: "India",
+      logo: "assets/xenon_media.webp",
+      logoAlt: "Xenon Media India logo",
       bullets: [
         "Designed website and mobile app interfaces in Figma and Elementor, building reusable layout, type and component systems that held across client projects.",
         "Ran digital content workflows end to end — editorial templates in Canva, publishing timelines and performance tracking that tightened delivery turnaround."
@@ -236,16 +240,25 @@ window.DATA = {
     }
   ],
 
+  /* The section on the page: hackathons first, then the paper, the course and
+     the cloud certificate, so every scan sits beside its own row as a small
+     preview. `cert` points at the same file as the matching entry in
+     `certifications`, which is what the preview and the lightbox read. */
   hackathons: [
     { name: "Smart India Hackathon", note: "Internal round · 2026", cert: "assets/sih_internal_2026.webp" },
     { name: "KrackHack", note: "GDG IIT Mandi · 48 hours", cert: "assets/krackhack_iit_mandi.webp" },
     { name: "Technovision 2026", note: "CodeCraft 2.0", cert: "assets/technovision_2026.webp" },
     { name: "DUHacks 5.0", note: "" },
     { name: "Hackxios 2K25", note: "29 Dec 2025 · Team Innovatex", cert: "assets/hackxios_2k25.webp" },
-    { name: "Sui Overflow 2026", note: "2026" }
+    { name: "Sui Overflow 2026", note: "2026" },
+    { name: "SATH 2026 paper presentation", note: "Conference · Sep to Oct 2026", cert: "assets/conference_presentation.webp" },
+    { name: "Google Cloud and Generative AI Foundation", note: "GDG on Campus · Oct 2025", cert: "assets/google_cloud_genai.webp" },
+    { name: "Design and Analysis of Algorithms", note: "NPTEL, IIT Madras · 2026", cert: "assets/nptel_daa.webp" }
   ],
 
-  /* Beyond code: three tabs of things that are not code. Every item is one
+  /* Beyond code: the photo wall is parked for now — the markup and the
+     renderer are removed, this data and the .shot styles stay for later.
+     Three tabs of things that are not code. Every item is one
      tile: `src`, alt text and a caption. Nothing is hidden behind a second
      click, so every photo a tab holds is on screen at once. */
   beyond: {
