@@ -5,46 +5,36 @@ window.DATA = {
     name: "Jatin Choudhary",
     first: "Jatin",
     last: "Choudhary",
-    role: "Software developer & UI/UX designer",
-    location: "Indore & Vidisha, Madhya Pradesh, India",
+    role: "Software developer and UI/UX designer",
+    location: "Indore, India",
     email: "choudharyjatin.3110@gmail.com",
     taglines: [
-      "Software developer & UI/UX designer.",
-      "Ideate. Design. Develop. Innovate.",
-      "Scheduling engines, campus platforms, quiet interfaces.",
-      "270+ problems solved. Still counting."
+      "Software developer and UI/UX designer building scheduling tools and clean interfaces."
     ],
     about:
-      "I'm a Computer Science undergraduate at SATI, Vidisha, and most of what I build starts as an awkward constraint. KrayaSetu bundles railway maintenance blocks so two possessions never collide on the same corridor. CORE runs a campus on role-based access instead of group chats. CodeFluent keeps 270+ solved problems from quietly evaporating. I write the backend in Python and C++, the interfaces in React, Next.js and Tailwind, and I design the thing in Figma before it exists — which is also what I did commercially for Xenon Media. I'd rather ship a quiet, correct tool than a loud demo.",
+      "Computer Science undergraduate who likes problems with strict rules, like scheduling railway maintenance so two crews never need the same track. That became KrayaSetu, the biggest project so far and the basis of a research paper presented at a national conference. Other builds include CORE, a campus platform with separate dashboards for students, faculty and administrators, and CodeFluent, a tracker for the 270+ problems solved on LeetCode. Backends run on Python and C++, interfaces on React, Next.js and Tailwind, and each one starts as a Figma design. That design work began as paid projects at Xenon Media. Next goal: an internship where algorithms and clean interfaces both matter.",
     spec: [
-      { k: "Name", v: "Jatin Choudhary" },
-      { k: "Institution", v: "SATI, Vidisha" },
-      { k: "Program", v: "B.Tech, Computer Science & Engineering" },
-      { k: "Batch", v: "2025 – 2029 · GPA 8.00" },
-      { k: "Base", v: "Indore & Vidisha, MP, India" },
+      { k: "Base", v: "Indore, India" },
       { k: "Focus", v: "Algorithms, backend systems, UI/UX" },
-      { k: "Status", v: "Open to internships & freelance work" }
+      { k: "Status", v: "Open to internships and freelance work" }
     ],
     telemetry: [
-      "22.72°N 75.86°E · Indore, IN",
-      "270+ LeetCode problems",
-      "GPA 8.00 / 10.00",
-      "B.Tech CSE '29"
+      "22.72°N 75.86°E · Indore, India",
+      "IST (UTC+5:30)"
     ]
   },
 
   experience: [
     {
-      company: "SATI Coding Club",
-      role: "Team Member",
+      company: "College Coding Club",
+      role: "Member and Event Organizer",
       start: "Sep 2026",
-      end: "Present",
-      location: "Vidisha",
+      end: "present",
       logo: "assets/coding_club_sati.webp",
-      logoAlt: "SATI Coding Club logo",
+      logoAlt: "College Coding Club logo",
       bullets: [
-        "Hackathons and workshops for the college coding club, planned with the core team from the first call to the closing announcement.",
-        "Weekly online contests fill the gaps between them, and both keep planning, teamwork and problem solving sharp."
+        "Organizing hackathons and workshops for the college coding club, from the first planning call to the closing announcement.",
+        "Weekly online contests fill the gaps between events, and both keep planning, teamwork and problem solving sharp."
       ],
       tech: ["Event planning", "Problem setting", "C++", "DSA"]
     },
@@ -53,12 +43,11 @@ window.DATA = {
       role: "Junior UI/UX Designer",
       start: "Oct 2025",
       end: "May 2026",
-      location: "India",
       logo: "assets/xenon_media.webp",
       logoAlt: "Xenon Media India logo",
       bullets: [
-        "Designed website and mobile app interfaces in Figma and Elementor, building reusable layout, type and component systems that held across client projects.",
-        "Ran digital content workflows end to end — editorial templates in Canva, publishing timelines and performance tracking that tightened delivery turnaround."
+        "Designed website and mobile app interfaces in Figma and Elementor, with reusable layouts, type and components that stayed consistent across client projects.",
+        "Also handled content work: editorial templates in Canva, publishing schedules and performance tracking that sped up delivery."
       ],
       tech: ["Figma", "Elementor", "Canva", "Design systems"]
     }
@@ -68,7 +57,7 @@ window.DATA = {
     {
       institution: "SATI, Vidisha",
       degree: "B.Tech, Computer Science & Engineering",
-      when: "2025 — 2029",
+      when: "2025 to 2029",
       gpa: "GPA 8.00 / 10.00",
       focus: ["Algorithms", "Backend systems", "UI/UX design"],
       note:
@@ -76,8 +65,8 @@ window.DATA = {
     },
     {
       institution: "Holy Family Convent School, Indore",
-      degree: "Senior Secondary (Class XII) & Secondary (Class X) — PCM + Computer Science",
-      when: "2014 — 2025",
+      degree: "Senior Secondary (Class XII) and Secondary (Class X), PCM and Computer Science",
+      when: "2014 to 2025",
       gpa: "Class XII 85% · Class X 94%",
       focus: ["CBSE", "PCM", "Computer Science"],
       note: "Central Board of Secondary Education, Indore, Madhya Pradesh."
@@ -92,8 +81,8 @@ window.DATA = {
       world: "krayasetu",
       glow: "#7fe6ff",
       description:
-        "Railway block bundling and possession scheduling. A corridor engine that bundles compatible maintenance blocks so no two possessions collide — NetworkX for the conflict graph, Google OR-Tools for the solver, PostGIS spatial modelling behind FastAPI.",
-      tech: ["React", "Next.js", "FastAPI", "PostgreSQL", "PostGIS", "OR-Tools", "NetworkX"],
+        "Plans railway maintenance so crews don’t clash. Compatible maintenance blocks are grouped into one track closure, using a conflict graph, an OR Tools solver and map data behind a FastAPI backend.",
+      tech: ["React", "Next.js", "FastAPI", "PostgreSQL", "PostGIS", "OR Tools", "NetworkX"],
       live: "",
       case: "krayasetu.html",
       source: "https://github.com/JatinChoudhary-07/KrayaSetuAI"
@@ -105,7 +94,7 @@ window.DATA = {
       world: "core",
       glow: "#ffb267",
       description:
-        "Campus operations and resource engine with dedicated dashboards for students, faculty, authorities and administrators, real-time grievance tracking and authenticated access workflows.",
+        "A campus operations platform with separate dashboards for students, faculty, authorities and administrators, plus live complaint tracking and secure sign in.",
       tech: ["HTML", "CSS", "JavaScript", "Firebase Auth", "Firestore", "Firebase Hosting"],
       live: "https://aegis-protocol-bd795.web.app",
       source: "https://github.com/JatinChoudhary-07/CORE---Campus-Operations-and-Resource-Engine"
@@ -117,7 +106,7 @@ window.DATA = {
       world: "codefluent",
       glow: "#63e6ff",
       description:
-        "A browser-only tracker for organising solved problems by topic and revisiting them before they fade. No framework, no build step — pages that load before you finish clicking.",
+        "A tracker for solved coding problems, sorted by topic so they can be revised before they’re forgotten. Runs in the browser with no framework or build step, so it loads instantly.",
       tech: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
       live: "https://jatinchoudhary-07.github.io/CodeFluent",
       source: "https://github.com/JatinChoudhary-07/CodeFluent"
@@ -129,7 +118,7 @@ window.DATA = {
       world: "sync75",
       glow: "#b58cff",
       description:
-        "Attendance tracking that knows your B.Tech timetable: Firestore sync across devices, live percentage projections, and exclusions for holidays and cancelled lectures.",
+        "Attendance tracker built around a B.Tech timetable. Syncs across devices, projects your attendance percentage, and skips holidays and cancelled lectures.",
       tech: ["JavaScript", "Firebase Firestore", "Firebase Hosting", "GitHub Pages"],
       live: "https://jatinchoudhary-07.github.io/75Sync-Attendance-Manager-for-college-students",
       source: "https://github.com/JatinChoudhary-07/75Sync-Attendance-Manager-for-college-students"
@@ -141,7 +130,7 @@ window.DATA = {
       world: "galactic",
       glow: "#8b78ff",
       description:
-        "A Python dashboard comparing civilisation metrics across dimensions with dynamic Plotly charts and automatically generated PDF briefings via ReportLab.",
+        "A Python dashboard that compares civilisations across several measures, with interactive Plotly charts and PDF reports generated automatically.",
       tech: ["Python", "Streamlit", "Pandas", "Plotly", "ReportLab"],
       live: "",
       source: "https://github.com/JatinChoudhary-07/galactic-civilization-dashboard"
@@ -153,7 +142,7 @@ window.DATA = {
       world: "library",
       glow: "#d3b98a",
       description:
-        "Swing-based library administration on a modular OOP core: catalogue inventory, member registration, issue and return flows, overdue fine calculation and persistent local storage.",
+        "A desktop library system in Java Swing. Handles the book catalogue, member registration, issuing and returning, overdue fines and local file storage.",
       tech: ["Java", "Java Swing", "OOP", "File I/O"],
       live: "",
       source: "https://github.com/JatinChoudhary-07/Advanced_Library_Management_System_Java"
@@ -168,7 +157,7 @@ window.DATA = {
       title: "KrayaSetu",
       subtitle: "Scheduling console & case study",
       summary:
-        "The dashboard behind the solver: a corridor gantt, conflict markers and a block inspector. Designed in Figma, built in Next.js and Tailwind, then written up as a full case study.",
+        "The dashboard behind the solver, with a corridor timeline, conflict markers and a block inspector. Designed in Figma, built in Next.js and Tailwind, and written up as a case study.",
       tags: ["Figma", "Next.js", "Tailwind", "Case study"],
       image: "assets/krayasetu-gantt.webp",
       imageAlt: "KrayaSetu dashboard showing the corridor gantt and block inspector",
@@ -180,7 +169,7 @@ window.DATA = {
       title: "CORE",
       subtitle: "Four dashboards, one system",
       summary:
-        "Screens for students, faculty, authorities and administrators that share one component language, so four audiences read the same interface differently.",
+        "Screens for four kinds of users that share one set of components, so each group gets what it needs from the same system.",
       tags: ["Figma", "HTML/CSS", "Firebase"],
       mark: "CORE",
       link: "https://aegis-protocol-bd795.web.app",
@@ -188,11 +177,11 @@ window.DATA = {
       external: true
     },
     {
-      kind: "Client work · 2025–26",
+      kind: "Client work · 2025 to 2026",
       title: "Xenon Media",
       subtitle: "Interfaces & content systems",
       summary:
-        "Website and mobile layouts in Figma and Elementor, plus the type, spacing and component rules that kept client projects consistent; editorial templates in Canva.",
+        "Website and mobile layouts in Figma and Elementor, with type, spacing and component rules that kept client work consistent, plus editorial templates in Canva.",
       tags: ["Figma", "Elementor", "Canva", "Design systems"],
       mark: "XENON",
       link: "#experience",
@@ -205,13 +194,18 @@ window.DATA = {
       title: "Integrated Railway Maintenance Block Bundling",
       subtitle:
         "A Conceptual Decision Support Framework for Coordinated Railway Maintenance Block Planning",
-      status: "Selected for publication",
-      meta: "Manuscript · IEEE format · co-authored with five teammates",
+      status: "Conference paper",
+      meta: "National Conference on Advanced Computer Science and Information Technology · with five teammates",
       authors: ["Pranav Dubey", "Dhruv Rajput", "Ananya Mishra", "Azeem Ahmad", "Jyotirmaya Lodhi", "Jatin Choudhary"],
       guide: "Garima Jain",
       summary:
-        "A decision-support framework that bundles compatible maintenance blocks so fewer track possessions are needed without breaching operational rules — a compatibility model separating spatial proximity from operational compatibility, constraint programming for the feasible schedule, and machine-learning estimates that inform the plan rather than decide it. Evaluated on synthetic Indian Railways data.",
-      note: "Accepted for publication — not yet published.",
+        "A framework that groups compatible railway maintenance blocks so fewer track closures are needed, without breaking operating rules. It separates physical closeness from operational compatibility, uses constraint programming to build a feasible schedule, and treats machine learning estimates as inputs to the plan, not the decision maker. Tested on synthetic Indian Railways data.",
+      note: "Presented at a national conference in 2026. Accepted for publication, not yet published.",
+      cert: {
+        src: "assets/conference_presentation.webp",
+        alt: "Certificate of presentation for the integrated railway maintenance block bundling paper",
+        label: "Presentation certificate"
+      },
       image: "assets/paper-first-page.webp",
       imageAlt: "First page of the manuscript: title, six authors and the abstract"
     }
@@ -365,11 +359,11 @@ window.DATA = {
     {
       kind: "Conference",
       title: "Integrated Railway Maintenance Block Bundling",
-      event: "SATH 2026 paper presentation",
-      issuer: "2nd National Conference on Advanced Computer Science and Information Technology, SATI Vidisha",
+      event: "National Conference on Advanced Computer Science and Information Technology",
+      issuer: "Madhya Pradesh Council of Science and Technology",
       meta: "29 September to 1 October 2026",
       summary:
-        "Presented the paper at SATH 2026, the conference held at SATI Vidisha with the Madhya Pradesh Council of Science and Technology.",
+        "Presented the paper at the national conference in September 2026.",
       note: "Paper presentation · six authors",
       feature: true,
       image: "assets/conference_presentation.webp",
@@ -379,7 +373,7 @@ window.DATA = {
       kind: "Course",
       title: "Google Cloud and Generative AI Foundation",
       event: "Google Cloud Study Jams 2025",
-      issuer: "GDG on Campus, SATI Vidisha",
+      issuer: "GDG on Campus",
       meta: "October 2025",
       summary:
         "Cloud Storage, Pub/Sub, API Gateway, Cloud Functions, Vertex AI prompt design and Gemini with Streamlit across 19 modules, closed out with the Arcade game.",
@@ -431,10 +425,10 @@ window.DATA = {
       kind: "Hackathon",
       title: "Smart India Hackathon 2026",
       event: "Smart India Hackathon 2026, internal round",
-      issuer: "Startup Cell, SATI Vidisha",
+      issuer: "Institute Startup Cell",
       meta: "10 September 2026",
       summary:
-        "Cleared the internal round of SIH 2026, run by the Institute Startup Cell and MIIC SATI with the Department of CSE and AI.",
+        "Cleared the internal round of SIH 2026, run by the institute startup cell and the Department of CSE and AI.",
       note: "Internal round",
       image: "assets/sih_internal_2026.webp",
       imageAlt: "Certificate of participation for the internal round of Smart India Hackathon 2026"
@@ -443,7 +437,7 @@ window.DATA = {
       kind: "Competition",
       title: "Technovision 2026 CodeCraft 2.0",
       event: "Technovision 2026, CodeCraft 2.0",
-      issuer: "SATI Vidisha",
+      issuer: "Technovision 2026",
       meta: "19 to 20 February 2026",
       summary:
         "Coding competition in first year, second semester, timed problem solving against the clock.",

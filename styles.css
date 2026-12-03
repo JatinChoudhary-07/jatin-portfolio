@@ -1474,6 +1474,35 @@ html.js body.is-loading { overflow: hidden; }
 
 /* ---------- research paper ---------- */
 
+.paper__cert {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 8px 14px 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.paper__cert:hover {
+  transform: translateY(-2px);
+  border-color: rgba(63, 232, 255, 0.34);
+  background: rgba(63, 232, 255, 0.06);
+}
+.paper__cert img {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 999px;
+}
+.paper__certlabel {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+
 .paper__card {
   display: grid;
   grid-template-columns: minmax(0, 0.4fr) minmax(0, 1fr);

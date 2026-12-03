@@ -77,7 +77,7 @@
           <article class="tl-card">
             <div class="tl-top">
               <span class="tl-num mono">${String(i + 1).padStart(2, '0')}</span>
-              <span class="tl-dates mono">${esc(job.start)} — ${esc(job.end)}</span>
+              <span class="tl-dates mono">${esc(job.start)} to ${esc(job.end)}</span>
             </div>
             <div class="tl-head">
               ${job.logo ? `<span class="tl-logo"><img src="${esc(job.logo)}" alt="${esc(job.logoAlt || job.company + ' logo')}" width="96" height="96" loading="lazy" decoding="async" /></span>` : ''}
@@ -238,6 +238,14 @@
             <p class="paper__summary">${esc(p.summary)}</p>
             <p class="paper__authors">${p.authors.map((a) => `<b>${esc(a)}</b>`).join('<span class="paper__dot" aria-hidden="true">·</span>')}</p>
             <p class="paper__meta mono">${esc(p.meta)}${p.guide ? ` · guide ${esc(p.guide)}` : ''}</p>
+            ${
+              p.cert
+                ? `<a class="paper__cert" href="${esc(p.cert.src)}" target="_blank" rel="noopener" data-cert-open="${certIndexBySrc.get(p.cert.src) ?? ''}">
+              <img src="${esc(p.cert.src)}" alt="${esc(p.cert.alt || p.cert.label)}" width="1200" height="900" loading="lazy" decoding="async" />
+              <span class="paper__certlabel mono">${esc(p.cert.label)} <span aria-hidden="true">↗</span></span>
+            </a>`
+                : ''
+            }
           </div>
         </article>`
       )
