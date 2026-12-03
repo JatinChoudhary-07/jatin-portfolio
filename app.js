@@ -329,6 +329,21 @@
       .join('');
   }
 
+  /* ---------- beyond the code ---------- */
+  const interests = $('#interest-grid');
+  if (interests && Array.isArray(D.interests)) {
+    interests.innerHTML = D.interests
+      .map(
+        (item, i) => `
+        <article class="interest reveal">
+          <span class="interest__n mono" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+          <h3 class="interest__title">${esc(item.title)}</h3>
+          <p class="interest__note">${esc(item.note)}</p>
+        </article>`
+      )
+      .join('');
+  }
+
   /* ---------- profiles ---------- */
   const profiles = $('#profiles-grid');
   if (profiles) {

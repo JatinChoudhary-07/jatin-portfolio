@@ -927,171 +927,40 @@ html.js body.is-loading { overflow: hidden; }
   .hack__thumb { width: 46px; }
 }
 
-/* ---------- beyond code ---------- */
+/* ---------- beyond the code ---------- */
 
-/* one wall of photos: the filter only hides tiles, nothing is behind a second click */
-.tabs.beyond__tabs { justify-content: flex-start; margin: 0 0 12px; gap: 6px; }
-.beyond__tabs .tab { min-height: 34px; padding: 0.35rem 0.85rem; font-size: 0.64rem; }
-.beyond__tabs .tab__n { font-size: 0.54rem; letter-spacing: 0.1em; opacity: 0.55; }
-.beyond__tabs .tab[aria-pressed="true"] .tab__n { opacity: 0.75; }
-.beyond__blurb {
-  margin: 0 0 18px;
-  padding-bottom: 14px;
-  max-width: 62ch;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.94rem;
-}
-
-.beyond__grid {
+/* Four quiet cards. They hold one idea each and nothing to click. */
+.interests {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
-
-/* an image tile: rounded, clipped, numbered, with a soft blue glow on hover */
-.shot {
-  position: relative;
-  display: block;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  aspect-ratio: 4 / 3;
+.interest {
+  padding: 22px 24px;
   border: 1px solid var(--line);
-  border-radius: 14px;
-  overflow: hidden;
-  background: #0b1024;
-  font: inherit;
-  color: inherit;
-  cursor: zoom-in;
-  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
 }
-.shot[hidden] { display: none; }
-.shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.shot:hover,
-.shot:focus-visible {
-  border-color: rgba(63, 232, 255, 0.42);
-  box-shadow: 0 26px 56px -30px rgba(63, 232, 255, 0.6);
-}
-.shot:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
-
-.shot__n {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  padding: 2px 7px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(4, 6, 20, 0.58);
-  color: #dfe9ff;
-  font-size: 0.5rem;
-  letter-spacing: 0.14em;
-}
-
-/* the caption sits over the image and fades in */
-.shot__cap {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 30px 12px 11px;
-  font-family: var(--mono);
-  font-size: 0.56rem;
-  letter-spacing: 0.12em;
-  line-height: 1.5;
-  text-transform: uppercase;
-  text-align: left;
-  color: #eef4ff;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
-  background: linear-gradient(180deg, rgba(4, 6, 20, 0) 0%, rgba(4, 6, 20, 0.6) 46%, rgba(4, 6, 20, 0.94) 100%);
-  opacity: 0;
-}
-.shot:hover .shot__cap,
-.shot:focus-visible .shot__cap { opacity: 1; }
-
-/* no hover to rely on, so the captions are simply visible */
-@media (hover: none) {
-  .shot__cap { opacity: 1; }
-}
-
-@media (max-width: 980px) {
-  .beyond__grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
-}
-@media (max-width: 640px) {
-  .beyond__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .beyond__blurb { font-size: 0.9rem; }
-}
-
-/* every bit of motion, off for anyone who asks for less */
-@media (prefers-reduced-motion: no-preference) {
-  .shot img {
-    transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1), filter 0.5s ease;
-  }
-  .shot:hover img,
-  .shot:focus-visible img { transform: scale(1.06); filter: brightness(1.08); }
-  .shot__cap { transition: opacity 0.5s ease; }
-
-  .cert__thumb img {
-    transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1), filter 0.5s ease;
-  }
-  .cert__thumb:hover img,
-  .cert__thumb:focus-visible img { transform: scale(1.05); filter: brightness(1.08); }
-  .cert__over { transition: opacity 0.5s ease; }
-}
-
-/* the viewer */
-.lightbox {
-  max-width: min(1100px, 94vw);
-  width: auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--text);
-}
-.lightbox::backdrop {
-  background: rgba(3, 0, 20, 0.88);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-}
-.lightbox__inner { display: grid; gap: 12px; }
-.lightbox img {
+.interest__n {
   display: block;
-  margin: 0 auto;
-  max-width: min(1100px, 94vw);
-  max-height: 76vh;
-  width: auto;
-  height: auto;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 40px 90px -50px rgba(0, 0, 0, 0.95);
-}
-.lightbox__cap {
-  text-align: center;
+  margin-bottom: 10px;
   font-size: 0.62rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
+  letter-spacing: 0.18em;
+  color: var(--accent-2);
+  opacity: 0.7;
 }
-.lightbox__nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
+.interest__title {
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  margin-bottom: 6px;
 }
-.lightbox__count { font-size: 0.6rem; letter-spacing: 0.16em; color: var(--dim); }
-.lightbox__btn {
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text);
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: border-color 0.25s ease, background 0.25s ease;
+.interest__note { color: var(--muted); font-size: 0.95rem; }
+
+@media (max-width: 640px) {
+  .interests { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .interest { padding: 18px; }
 }
-.lightbox__btn:hover { border-color: rgba(63, 232, 255, 0.4); background: rgba(63, 232, 255, 0.08); }
-.lightbox__close { margin-left: 8px; }
 
 /* ---------- education (under the flight log) ---------- */
 

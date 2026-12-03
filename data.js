@@ -5,36 +5,36 @@ window.DATA = {
     name: "Jatin Choudhary",
     first: "Jatin",
     last: "Choudhary",
-    role: "Software developer and UI/UX designer",
+    role: "Computer science student",
     location: "Indore, India",
     email: "choudharyjatin.3110@gmail.com",
     taglines: [
-      "Software developer and UI/UX designer building scheduling tools and clean interfaces."
+      "Computer science student. I build scheduling tools and small web apps, and I'm learning backend engineering as I go."
     ],
     about:
-      "Computer Science undergraduate who likes problems with strict rules, like scheduling railway maintenance so two crews never need the same track. That became KrayaSetu, the biggest project so far and the basis of a research paper presented at a national conference. Other builds include CORE, a campus platform with separate dashboards for students, faculty and administrators, and CodeFluent, a tracker for the 270+ problems solved on LeetCode. Backends run on Python and C++, interfaces on React, Next.js and Tailwind, and each one starts as a Figma design. That design work began as paid projects at Xenon Media. Next goal: an internship where algorithms and clean interfaces both matter.",
+      "I'm in my second year of a computer science degree, and most of what I know came from trying to build something and getting stuck. I like problems with hard rules: timetables, attendance, maintenance windows, the kind where a small mistake shows up straight away. KrayaSetu grew out of one of those and it is still the project I have spent the most time on. Most of my code is Python, with C++ for the parts that need it, React and Tailwind for interfaces, and Figma before any of that. Outside of that I read about space, Greek and Egyptian myth, play story heavy games and follow football. Right now I am looking for an internship where I can work on backend systems and learn from people who have been doing it longer than me.",
     spec: [
       { k: "Base", v: "Indore, India" },
-      { k: "Focus", v: "Algorithms, backend systems, UI/UX" },
-      { k: "Status", v: "Open to internships and freelance work" }
+      { k: "Focus", v: "Backend engineering, algorithms, interface design" },
+      { k: "Status", v: "Open to internships" }
     ],
     telemetry: [
-      "22.72°N 75.86°E · Indore, India",
-      "IST (UTC+5:30)"
+      "Indore, India \u00b7 IST (UTC+5:30)",
+      "Currently learning Spring Boot and cloud basics"
     ]
   },
 
   experience: [
     {
       company: "College Coding Club",
-      role: "Member and Event Organizer",
+      role: "Team Member",
       start: "Sep 2026",
       end: "present",
       logo: "assets/coding_club_sati.webp",
       logoAlt: "College Coding Club logo",
       bullets: [
-        "Organizing hackathons and workshops for the college coding club, from the first planning call to the closing announcement.",
-        "Weekly online contests fill the gaps between events, and both keep planning, teamwork and problem solving sharp."
+        "Help the core team plan hackathons and workshops, from the first planning call to the closing announcement.",
+        "Write problems for the weekly online contests, which keeps problem solving sharp between events."
       ],
       tech: ["Event planning", "Problem setting", "C++", "DSA"]
     },
@@ -46,8 +46,8 @@ window.DATA = {
       logo: "assets/xenon_media.webp",
       logoAlt: "Xenon Media India logo",
       bullets: [
-        "Designed website and mobile app interfaces in Figma and Elementor, with reusable layouts, type and components that stayed consistent across client projects.",
-        "Also handled content work: editorial templates in Canva, publishing schedules and performance tracking that sped up delivery."
+        "Designed website and mobile layouts in Figma and Elementor for client projects, with reusable type, spacing and component rules so screens stayed consistent.",
+        "Handled the content side too: editorial templates in Canva, publishing schedules and performance tracking."
       ],
       tech: ["Figma", "Elementor", "Canva", "Design systems"]
     }
@@ -56,12 +56,12 @@ window.DATA = {
   education: [
     {
       institution: "SATI, Vidisha",
-      degree: "B.Tech, Computer Science & Engineering",
+      degree: "B.Tech, Computer Science and Engineering (Blockchain Technology)",
       when: "2025 to 2029",
       gpa: "GPA 8.00 / 10.00",
       focus: ["Algorithms", "Backend systems", "UI/UX design"],
       note:
-        "Coursework in data structures, operating systems and databases, with the interfaces for KrayaSetu and CORE built alongside it."
+        "Coursework in data structures, algorithms, operating systems and databases, alongside the projects on this page."
     },
     {
       institution: "Holy Family Convent School, Indore",
@@ -75,15 +75,14 @@ window.DATA = {
 
   projects: [
     {
-      category: "Optimization engine",
-      status: "Active build",
+      category: "Railway scheduling",
+      status: "In progress",
       title: "KrayaSetu",
       world: "krayasetu",
       glow: "#7fe6ff",
       description:
-        "Plans railway maintenance so crews don’t clash. Compatible maintenance blocks are grouped into one track closure, using a conflict graph, an OR Tools solver and map data behind a FastAPI backend.",
-      tech: ["React", "Next.js", "FastAPI", "PostgreSQL", "PostGIS", "OR Tools", "NetworkX"],
-      live: "",
+        "Maintenance jobs often need the same stretch of track at the same time. KrayaSetu groups compatible blocks into one closure and schedules them. The repository has a React and DHTMLX Gantt dashboard, a FastAPI backend, an OR Tools CP SAT solver with a greedy fallback, and clustering and duration models on top. It runs locally, nothing is hosted.",
+      tech: ["React", "TypeScript", "FastAPI", "OR Tools", "NetworkX", "XGBoost"],
       case: "krayasetu.html",
       source: "https://github.com/JatinChoudhary-07/KrayaSetuAI"
     },
@@ -94,20 +93,20 @@ window.DATA = {
       world: "core",
       glow: "#ffb267",
       description:
-        "A campus operations platform with separate dashboards for students, faculty, authorities and administrators, plus live complaint tracking and secure sign in.",
-      tech: ["HTML", "CSS", "JavaScript", "Firebase Auth", "Firestore", "Firebase Hosting"],
+        "A campus platform where students, faculty and administrators each get a different view of the same data. Built as a static front end on Firebase Auth and Firestore, with role based screens and grievance tracking. This is where I first had to think about who is allowed to see what.",
+      tech: ["HTML", "CSS", "JavaScript", "Firebase Auth", "Firestore"],
       live: "https://aegis-protocol-bd795.web.app",
       source: "https://github.com/JatinChoudhary-07/CORE---Campus-Operations-and-Resource-Engine"
     },
     {
-      category: "DSA tracker",
+      category: "Practice tracker",
       status: "Live",
       title: "CodeFluent",
       world: "codefluent",
       glow: "#63e6ff",
       description:
-        "A tracker for solved coding problems, sorted by topic so they can be revised before they’re forgotten. Runs in the browser with no framework or build step, so it loads instantly.",
-      tech: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
+        "I kept forgetting problems I had already solved, so this keeps them sorted by topic and difficulty with a review list. Plain HTML, CSS and JavaScript, Tailwind from a CDN, no build step, and everything stays in the browser. No account, no server, no AI.",
+      tech: ["HTML", "CSS", "JavaScript", "Tailwind", "Chart.js"],
       live: "https://jatinchoudhary-07.github.io/CodeFluent",
       source: "https://github.com/JatinChoudhary-07/CodeFluent"
     },
@@ -118,21 +117,20 @@ window.DATA = {
       world: "sync75",
       glow: "#b58cff",
       description:
-        "Attendance tracker built around a B.Tech timetable. Syncs across devices, projects your attendance percentage, and skips holidays and cancelled lectures.",
-      tech: ["JavaScript", "Firebase Firestore", "Firebase Hosting", "GitHub Pages"],
+        "An attendance tracker built around a real B.Tech timetable. It syncs through Firestore, works out how many lectures you can still miss before 75 percent, and ignores holidays and cancelled classes. It installs like an app through a service worker.",
+      tech: ["JavaScript", "Firebase Auth", "Firestore", "PWA"],
       live: "https://jatinchoudhary-07.github.io/75Sync-Attendance-Manager-for-college-students",
       source: "https://github.com/JatinChoudhary-07/75Sync-Attendance-Manager-for-college-students"
     },
     {
-      category: "Data analytics",
+      category: "Data visualisation",
       status: "Local tool",
       title: "Galactic Civilization Dashboard",
       world: "galactic",
       glow: "#8b78ff",
       description:
-        "A Python dashboard that compares civilisations across several measures, with interactive Plotly charts and PDF reports generated automatically.",
+        "A Streamlit dashboard for invented civilisations, which started as an excuse to practise data work. Pandas holds the numbers, Plotly draws the comparisons and ReportLab writes the PDF briefing. The fun part was deciding which metrics make a civilisation worth watching.",
       tech: ["Python", "Streamlit", "Pandas", "Plotly", "ReportLab"],
-      live: "",
       source: "https://github.com/JatinChoudhary-07/galactic-civilization-dashboard"
     },
     {
@@ -142,9 +140,8 @@ window.DATA = {
       world: "library",
       glow: "#d3b98a",
       description:
-        "A desktop library system in Java Swing. Handles the book catalogue, member registration, issuing and returning, overdue fines and local file storage.",
+        "A library desk application in Java Swing: catalogue, members, issue and return, overdue fines and local file storage. It began as a console project in first year and grew a GUI, which is where most of my OOP practice came from.",
       tech: ["Java", "Java Swing", "OOP", "File I/O"],
-      live: "",
       source: "https://github.com/JatinChoudhary-07/Advanced_Library_Management_System_Java"
     }
   ],
@@ -155,21 +152,21 @@ window.DATA = {
     {
       kind: "Product UI",
       title: "KrayaSetu",
-      subtitle: "Scheduling console & case study",
+      subtitle: "Scheduling console",
       summary:
-        "The dashboard behind the solver, with a corridor timeline, conflict markers and a block inspector. Designed in Figma, built in Next.js and Tailwind, and written up as a case study.",
-      tags: ["Figma", "Next.js", "Tailwind", "Case study"],
+        "The dashboard from KrayaSetu: a corridor timeline, conflict markers and a block inspector. Layouts in Figma, built with React and DHTMLX Gantt, then written up as a case study.",
+      tags: ["Figma", "React", "Gantt", "Case study"],
       image: "assets/krayasetu-gantt.webp",
-      imageAlt: "KrayaSetu dashboard showing the corridor gantt and block inspector",
+      imageAlt: "KrayaSetu dashboard showing the corridor timeline and block inspector",
       link: "krayasetu.html",
       action: "Case study"
     },
     {
       kind: "Product UI",
       title: "CORE",
-      subtitle: "Four dashboards, one system",
+      subtitle: "Three roles, one system",
       summary:
-        "Screens for four kinds of users that share one set of components, so each group gets what it needs from the same system.",
+        "Students, faculty and administrators see different screens built from the same components, so a new page borrows what already exists instead of starting again.",
       tags: ["Figma", "HTML/CSS", "Firebase"],
       mark: "CORE",
       link: "https://aegis-protocol-bd795.web.app",
@@ -177,11 +174,11 @@ window.DATA = {
       external: true
     },
     {
-      kind: "Client work · 2025 to 2026",
+      kind: "Client work, 2025 to 2026",
       title: "Xenon Media",
-      subtitle: "Interfaces & content systems",
+      subtitle: "Interfaces and content",
       summary:
-        "Website and mobile layouts in Figma and Elementor, with type, spacing and component rules that kept client work consistent, plus editorial templates in Canva.",
+        "Client websites and mobile layouts in Figma and Elementor, with type, spacing and component rules that kept projects consistent, plus Canva templates for content work.",
       tags: ["Figma", "Elementor", "Canva", "Design systems"],
       mark: "XENON",
       link: "#experience",
@@ -199,38 +196,38 @@ window.DATA = {
       authors: ["Pranav Dubey", "Dhruv Rajput", "Ananya Mishra", "Azeem Ahmad", "Jyotirmaya Lodhi", "Jatin Choudhary"],
       guide: "Garima Jain",
       summary:
-        "A framework that groups compatible railway maintenance blocks so fewer track closures are needed, without breaking operating rules. It separates physical closeness from operational compatibility, uses constraint programming to build a feasible schedule, and treats machine learning estimates as inputs to the plan, not the decision maker. Tested on synthetic Indian Railways data.",
-      note: "Presented at a national conference in 2026. Accepted for publication, not yet published.",
+        "A framework that groups compatible railway maintenance blocks so fewer track closures are needed without breaking operating rules. It separates physical closeness from operational compatibility, turns the plan into a constraint problem, and treats machine learning estimates as inputs rather than decisions. Tested on synthetic Indian Railways data.",
+      note: "Accepted for publication, not yet published.",
+      image: "assets/paper-first-page.webp",
+      imageAlt: "First page of the manuscript: title, six authors and the abstract",
       cert: {
         src: "assets/conference_presentation.webp",
         alt: "Certificate of presentation for the integrated railway maintenance block bundling paper",
         label: "Presentation certificate"
-      },
-      image: "assets/paper-first-page.webp",
-      imageAlt: "First page of the manuscript: title, six authors and the abstract"
+      }
     }
   ],
 
   skills: [
     {
       category: "Languages",
-      items: ["C++", "Python", "Java", "JavaScript", "SQL"]
+      items: ["C", "C++", "Python", "Java", "JavaScript", "SQL"]
     },
     {
       category: "Frontend",
-      items: ["React.js", "Next.js", "HTML5", "CSS3", "Tailwind CSS", "Three.js", "Elementor"]
+      items: ["HTML and CSS", "React", "Next.js", "Tailwind CSS"]
     },
     {
       category: "Backend and Data",
-      items: ["FastAPI", "Node.js", "PostgreSQL", "PostGIS", "Firebase", "Pandas", "Plotly", "ReportLab", "NetworkX", "OR Tools"]
+      items: ["FastAPI", "Node.js", "Firebase", "PostgreSQL", "Pandas", "Plotly", "ReportLab", "NetworkX", "OR Tools"]
     },
     {
       category: "Core CS",
-      items: ["DSA", "OOP", "Operating Systems", "Computer Organization"]
+      items: ["DSA", "OOP"]
     },
     {
       category: "Tools and Design",
-      items: ["Figma", "Canva", "Git", "GitHub", "VS Code"]
+      items: ["Figma", "Canva", "Elementor", "Git", "GitHub", "VS Code"]
     }
   ],
 
@@ -254,107 +251,29 @@ window.DATA = {
     { name: "Design and Analysis of Algorithms", note: "NPTEL, IIT Madras · 2026", cert: "assets/nptel_daa.webp" }
   ],
 
-  /* Beyond code: the photo wall is parked for now — the markup and the
-     renderer are removed, this data and the .shot styles stay for later.
-     Three tabs of things that are not code. Every item is one
-     tile: `src`, alt text and a caption. Nothing is hidden behind a second
-     click, so every photo a tab holds is on screen at once. */
-  beyond: {
-    blurb: "Gaming, football and campus life: the parts of the week that are not code.",
-    tabs: [
-      {
-        id: "gaming",
-        label: "Gaming",
-        blurb: "Long story modes, one ranked queue, and a TV that stays on too late.",
-        items: [
-          {
-            src: "assets/gaming_header.webp",
-            alt: "Jatin wearing headphones in front of a wall of framed game posters",
-            caption: "Headphones on, posters behind, the evening gone"
-          },
-          {
-            src: "assets/rdr2.webp",
-            alt: "Red Dead Redemption 2, Arthur on horseback looking out at mountains and a green valley",
-            caption: "Red Dead Redemption 2, my all time favourite"
-          },
-          {
-            src: "assets/valorant.webp",
-            alt: "Jatin at his desk in a red lit room, playing Valorant on the monitor",
-            caption: "Valorant, one more round at the desk"
-          },
-          {
-            src: "assets/spiderman_night.webp",
-            alt: "Three friends sitting on the floor playing Spider Man on a TV with snacks spread in front",
-            caption: "Game night, Spider Man on the TV"
-          },
-          {
-            src: "assets/forza.webp",
-            alt: "Forza Horizon on a TV in a dark room, a car racing down a coastal road",
-            caption: "Forza Horizon, open road"
-          },
-          {
-            src: "assets/fifa.webp",
-            alt: "A floodlit football stadium seen from the stands",
-            caption: "FIFA, a seat in the stands until I add a screenshot"
-          }
-        ]
-      },
-      {
-        id: "sports",
-        label: "Sports",
-        blurb: "Football with the college team, and the season that came with it.",
-        items: [
-          {
-            src: "assets/football_team.webp",
-            alt: "The college football team lined up together in black and orange jerseys",
-            caption: "The team, before kick off"
-          },
-          {
-            src: "assets/football_medal.webp",
-            alt: "Samrat Utsav 2026 football certificate with a blue medal resting on it",
-            caption: "Samrat Utsav 2026, second place"
-          },
-          {
-            src: "assets/football_boots.webp",
-            alt: "White and green Adidas football boots on a table",
-            caption: "The boots that did the running"
-          }
-        ]
-      },
-      {
-        id: "campus",
-        label: "Campus life",
-        blurb: "Swag, trails, and a campus that keeps handing out stories.",
-        items: [
-          {
-            src: "assets/gdg_swag.webp",
-            alt: "GDG on Campus backpack, white t shirt and a sheet of stickers laid out on a desk",
-            caption: "GDG on Campus swag, unopened"
-          },
-          {
-            src: "assets/trail_friends.webp",
-            alt: "Six friends standing together on a forest trail",
-            caption: "A trail, six of us, no signal"
-          },
-          {
-            src: "assets/core_nexus.webp",
-            alt: "Jatin in a white CORE NEXUS t shirt standing in an open parking lot",
-            caption: "CORE NEXUS tee, the day it arrived"
-          },
-          {
-            src: "assets/diwali_gift.webp",
-            alt: "Jatin on a sofa holding an open Diwali hamper with a box of chocolates and sweets",
-            caption: "Diwali hamper, the sweets did not last"
-          },
-          {
-            src: "assets/ethnic_wear.webp",
-            alt: "Jatin in a grey bandhgala jacket inside a clothing store with wedding posters behind him",
-            caption: "Bandhgala on, wedding season ready"
-          }
-        ]
-      }
-    ]
-  },
+  /* The personal half of the page. Four short cards, no photos, nothing to click. */
+  interests: [
+    {
+      title: "Space and astrophysics",
+      note:
+        "Mostly reading: missions, orbital mechanics, and why certain stars behave the way they do."
+    },
+    {
+      title: "Ancient mythology",
+      note:
+        "Greek and Egyptian myths, especially the older versions where the gods are petty and the stories get strange."
+    },
+    {
+      title: "Video games",
+      note:
+        "Story driven single player games, with the occasional big release. I play for the plot more than the score."
+    },
+    {
+      title: "Football",
+      note:
+        "Playing, watching, and then looking up the numbers behind the match."
+    }
+  ],
 
   /* Newest first, with the conference paper first because it is featured:
      `feature: true` gives it the full width banner at the top of the grid.

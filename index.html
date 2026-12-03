@@ -55,7 +55,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
   <!-- bump ?v= on every deploy: GitHub Pages caches these for 10 minutes, and
        a stale stylesheet next to fresh markup renders the page unstyled -->
-  <link rel="stylesheet" href="styles.css?v=20261203e" />
+  <link rel="stylesheet" href="styles.css?v=20261203f" />
 
   <script type="importmap">
     {
@@ -101,6 +101,7 @@
         <a href="#experience">Experience</a>
         <a href="#design">Design</a>
         <a href="#skills">Skills</a>
+        <a href="#beyond">Beyond</a>
         <a href="#profiles">Profiles</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -117,7 +118,7 @@
             <span class="hero__word hero__last" id="hero-last">Choudhary</span>
           </h1>
           <p class="hero__tagline">
-            <span class="hero__typed" id="tagline">Software developer and UI/UX designer building scheduling tools and clean interfaces.</span><span class="caret" aria-hidden="true"></span>
+            <span class="hero__typed" id="tagline">Computer science student. I build scheduling tools and small web apps, and I'm learning backend engineering as I go.</span><span class="caret" aria-hidden="true"></span>
           </p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="#projects">View projects</a>
@@ -151,15 +152,15 @@
             <h2 class="about__title">About me</h2>
             <!-- Everything below is written out as static markup so the page reads
                  without JavaScript. app.js re-renders the same strings over it. -->
-            <p class="about__lede" id="about-copy">Computer Science undergraduate who likes problems with strict rules, like scheduling railway maintenance so two crews never need the same track. That became KrayaSetu, the biggest project so far and the basis of a research paper presented at a national conference. Other builds include CORE, a campus platform with separate dashboards for students, faculty and administrators, and CodeFluent, a tracker for the 270+ problems solved on LeetCode. Backends run on Python and C++, interfaces on React, Next.js and Tailwind, and each one starts as a Figma design. That design work began as paid projects at Xenon Media. Next goal: an internship where algorithms and clean interfaces both matter.</p>
+            <p class="about__lede" id="about-copy">I'm in my second year of a computer science degree, and most of what I know came from trying to build something and getting stuck. I like problems with hard rules: timetables, attendance, maintenance windows, the kind where a small mistake shows up straight away. KrayaSetu grew out of one of those and it is still the project I have spent the most time on. Most of my code is Python, with C++ for the parts that need it, React and Tailwind for interfaces, and Figma before any of that. Outside of that I read about space, Greek and Egyptian myth, play story heavy games and follow football. Right now I am looking for an internship where I can work on backend systems and learn from people who have been doing it longer than me.</p>
             <dl class="record" id="about-spec">
               <div class="record__row"><dt>Base</dt><span class="record__sep" aria-hidden="true">:</span><dd>Indore, India</dd></div>
-              <div class="record__row"><dt>Focus</dt><span class="record__sep" aria-hidden="true">:</span><dd>Algorithms, backend systems, UI/UX</dd></div>
-              <div class="record__row"><dt>Status</dt><span class="record__sep" aria-hidden="true">:</span><dd>Open to internships and freelance work</dd></div>
+              <div class="record__row"><dt>Focus</dt><span class="record__sep" aria-hidden="true">:</span><dd>Backend engineering, algorithms, interface design</dd></div>
+              <div class="record__row"><dt>Status</dt><span class="record__sep" aria-hidden="true">:</span><dd>Open to internships</dd></div>
             </dl>
             <ul class="telemetry mono" id="hero-telemetry">
-              <li>22.72°N 75.86°E · Indore, India</li>
-              <li>IST (UTC+5:30)</li>
+              <li>Indore, India · IST (UTC+5:30)</li>
+              <li>Currently learning Spring Boot and cloud basics</li>
             </ul>
             <div class="social-card" id="about-social" aria-label="Contact links">
               <a href="mailto:choudharyjatin.3110@gmail.com" aria-label="Email"><svg class="stroked" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></a>
@@ -183,12 +184,12 @@
             <span class="card__index mono" aria-hidden="true">01</span>
             <div class="card__world" data-world="krayasetu" aria-hidden="true"></div>
             <div class="card__top">
-              <span class="card__cat"><i class="card__dot" aria-hidden="true"></i>Optimization engine</span>
-              <span class="status-tag">Active build</span>
+              <span class="card__cat"><i class="card__dot" aria-hidden="true"></i>Railway scheduling</span>
+              <span class="status-tag">In progress</span>
             </div>
             <h3 class="card__title">KrayaSetu</h3>
-            <p class="card__desc">Plans railway maintenance so crews don’t clash. Compatible maintenance blocks are grouped into one track closure, using a conflict graph, an OR Tools solver and map data behind a FastAPI backend.</p>
-            <ul class="chips"><li class="chip">React</li><li class="chip">Next.js</li><li class="chip">FastAPI</li><li class="chip">PostgreSQL</li><li class="chip">PostGIS</li><li class="chip">OR Tools</li><li class="chip">NetworkX</li></ul>
+            <p class="card__desc">Maintenance jobs often need the same stretch of track at the same time. KrayaSetu groups compatible blocks into one closure and schedules them. The repository has a React and DHTMLX Gantt dashboard, a FastAPI backend, an OR Tools CP SAT solver with a greedy fallback, and clustering and duration models on top. It runs locally, nothing is hosted.</p>
+            <ul class="chips"><li class="chip">React</li><li class="chip">TypeScript</li><li class="chip">FastAPI</li><li class="chip">OR Tools</li><li class="chip">NetworkX</li><li class="chip">XGBoost</li></ul>
             <div class="card__links">
               <a class="link" href="krayasetu.html">Case study <span aria-hidden="true">→</span></a>
               <a class="link" href="https://github.com/JatinChoudhary-07/KrayaSetuAI" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
@@ -203,8 +204,8 @@
               <span class="status-tag">Deployed</span>
             </div>
             <h3 class="card__title">CORE</h3>
-            <p class="card__desc">A campus operations platform with separate dashboards for students, faculty, authorities and administrators, plus live complaint tracking and secure sign in.</p>
-            <ul class="chips"><li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">JavaScript</li><li class="chip">Firebase Auth</li><li class="chip">Firestore</li><li class="chip">Firebase Hosting</li></ul>
+            <p class="card__desc">A campus platform where students, faculty and administrators each get a different view of the same data. Built as a static front end on Firebase Auth and Firestore, with role based screens and grievance tracking. This is where I first had to think about who is allowed to see what.</p>
+            <ul class="chips"><li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">JavaScript</li><li class="chip">Firebase Auth</li><li class="chip">Firestore</li></ul>
             <div class="card__links">
               <a class="link" href="https://aegis-protocol-bd795.web.app" target="_blank" rel="noopener">Live app <span aria-hidden="true">↗</span></a>
               <a class="link" href="https://github.com/JatinChoudhary-07/CORE---Campus-Operations-and-Resource-Engine" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
@@ -215,12 +216,12 @@
             <span class="card__index mono" aria-hidden="true">03</span>
             <div class="card__world" data-world="codefluent" aria-hidden="true"></div>
             <div class="card__top">
-              <span class="card__cat"><i class="card__dot" aria-hidden="true"></i>DSA tracker</span>
+              <span class="card__cat"><i class="card__dot" aria-hidden="true"></i>Practice tracker</span>
               <span class="status-tag">Live</span>
             </div>
             <h3 class="card__title">CodeFluent</h3>
-            <p class="card__desc">A tracker for solved coding problems, sorted by topic so they can be revised before they’re forgotten. Runs in the browser with no framework or build step, so it loads instantly.</p>
-            <ul class="chips"><li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">JavaScript</li><li class="chip">GitHub Pages</li></ul>
+            <p class="card__desc">I kept forgetting problems I had already solved, so this keeps them sorted by topic and difficulty with a review list. Plain HTML, CSS and JavaScript, Tailwind from a CDN, no build step, and everything stays in the browser. No account, no server, no AI.</p>
+            <ul class="chips"><li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">JavaScript</li><li class="chip">Tailwind</li><li class="chip">Chart.js</li></ul>
             <div class="card__links">
               <a class="link" href="https://jatinchoudhary-07.github.io/CodeFluent" target="_blank" rel="noopener">Live app <span aria-hidden="true">↗</span></a>
               <a class="link" href="https://github.com/JatinChoudhary-07/CodeFluent" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
@@ -235,8 +236,8 @@
               <span class="status-tag">Live</span>
             </div>
             <h3 class="card__title">75Sync</h3>
-            <p class="card__desc">Attendance tracker built around a B.Tech timetable. Syncs across devices, projects your attendance percentage, and skips holidays and cancelled lectures.</p>
-            <ul class="chips"><li class="chip">JavaScript</li><li class="chip">Firebase Firestore</li><li class="chip">Firebase Hosting</li><li class="chip">GitHub Pages</li></ul>
+            <p class="card__desc">An attendance tracker built around a real B.Tech timetable. It syncs through Firestore, works out how many lectures you can still miss before 75 percent, and ignores holidays and cancelled classes. It installs like an app through a service worker.</p>
+            <ul class="chips"><li class="chip">JavaScript</li><li class="chip">Firebase Auth</li><li class="chip">Firestore</li><li class="chip">PWA</li></ul>
             <div class="card__links">
               <a class="link" href="https://jatinchoudhary-07.github.io/75Sync-Attendance-Manager-for-college-students" target="_blank" rel="noopener">Live app <span aria-hidden="true">↗</span></a>
               <a class="link" href="https://github.com/JatinChoudhary-07/75Sync-Attendance-Manager-for-college-students" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
@@ -247,11 +248,11 @@
             <span class="card__index mono" aria-hidden="true">05</span>
             <div class="card__world" data-world="galactic" aria-hidden="true"></div>
             <div class="card__top">
-              <span class="card__cat"><i class="card__dot" aria-hidden="true"></i>Data analytics</span>
+              <span class="card__cat"><i class="card__dot" aria-hidden="true"></i>Data visualisation</span>
               <span class="status-tag">Local tool</span>
             </div>
             <h3 class="card__title">Galactic Civilization Dashboard</h3>
-            <p class="card__desc">A Python dashboard that compares civilisations across several measures, with interactive Plotly charts and PDF reports generated automatically.</p>
+            <p class="card__desc">A Streamlit dashboard for invented civilisations, which started as an excuse to practise data work. Pandas holds the numbers, Plotly draws the comparisons and ReportLab writes the PDF briefing. The fun part was deciding which metrics make a civilisation worth watching.</p>
             <ul class="chips"><li class="chip">Python</li><li class="chip">Streamlit</li><li class="chip">Pandas</li><li class="chip">Plotly</li><li class="chip">ReportLab</li></ul>
             <div class="card__links">
               <a class="link" href="https://github.com/JatinChoudhary-07/galactic-civilization-dashboard" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
@@ -266,7 +267,7 @@
               <span class="status-tag">Local tool</span>
             </div>
             <h3 class="card__title">Library Management System</h3>
-            <p class="card__desc">A desktop library system in Java Swing. Handles the book catalogue, member registration, issuing and returning, overdue fines and local file storage.</p>
+            <p class="card__desc">A library desk application in Java Swing: catalogue, members, issue and return, overdue fines and local file storage. It began as a console project in first year and grew a GUI, which is where most of my OOP practice came from.</p>
             <ul class="chips"><li class="chip">Java</li><li class="chip">Java Swing</li><li class="chip">OOP</li><li class="chip">File I/O</li></ul>
             <div class="card__links">
               <a class="link" href="https://github.com/JatinChoudhary-07/Advanced_Library_Management_System_Java" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
@@ -286,10 +287,10 @@
                 <span class="paper__zoom">Open page <span aria-hidden="true">↗</span></span>
               </a>
               <div class="paper__body">
-                <p class="paper__badge"><span class="status-tag">Conference paper</span><span class="paper__note mono">Presented at a national conference in 2026. Accepted for publication, not yet published.</span></p>
+                <p class="paper__badge"><span class="status-tag">Conference paper</span><span class="paper__note mono">Accepted for publication, not yet published.</span></p>
                 <h4 class="paper__title">Integrated Railway Maintenance Block Bundling</h4>
                 <p class="paper__subtitle">A Conceptual Decision Support Framework for Coordinated Railway Maintenance Block Planning</p>
-                <p class="paper__summary">A framework that groups compatible railway maintenance blocks so fewer track closures are needed, without breaking operating rules. It separates physical closeness from operational compatibility, uses constraint programming to build a feasible schedule, and treats machine learning estimates as inputs to the plan, not the decision maker. Tested on synthetic Indian Railways data.</p>
+                <p class="paper__summary">A framework that groups compatible railway maintenance blocks so fewer track closures are needed without breaking operating rules. It separates physical closeness from operational compatibility, turns the plan into a constraint problem, and treats machine learning estimates as inputs rather than decisions. Tested on synthetic Indian Railways data.</p>
                 <p class="paper__authors"><b>Pranav Dubey</b><span class="paper__dot" aria-hidden="true">·</span><b>Dhruv Rajput</b><span class="paper__dot" aria-hidden="true">·</span><b>Ananya Mishra</b><span class="paper__dot" aria-hidden="true">·</span><b>Azeem Ahmad</b><span class="paper__dot" aria-hidden="true">·</span><b>Jyotirmaya Lodhi</b><span class="paper__dot" aria-hidden="true">·</span><b>Jatin Choudhary</b></p>
                 <p class="paper__meta mono">National Conference on Advanced Computer Science and Information Technology · with five teammates · guide Garima Jain</p>
                 <a class="paper__cert" href="assets/conference_presentation.webp" target="_blank" rel="noopener" data-cert-open="0">
@@ -320,13 +321,13 @@
               <div class="tl-head">
                 <span class="tl-logo"><img src="assets/coding_club_sati.webp" alt="College Coding Club logo" width="96" height="96" loading="lazy" decoding="async" /></span>
                 <div>
-                  <h3 class="tl-role">Member and Event Organizer</h3>
+                  <h3 class="tl-role">Team Member</h3>
                   <p class="tl-company mono">College Coding Club</p>
                 </div>
               </div>
               <ul class="bullets">
-                <li>Organizing hackathons and workshops for the college coding club, from the first planning call to the closing announcement.</li>
-                <li>Weekly online contests fill the gaps between events, and both keep planning, teamwork and problem solving sharp.</li>
+                <li>Help the core team plan hackathons and workshops, from the first planning call to the closing announcement.</li>
+                <li>Write problems for the weekly online contests, which keeps problem solving sharp between events.</li>
               </ul>
               <ul class="chips"><li class="chip">Event planning</li><li class="chip">Problem setting</li><li class="chip">C++</li><li class="chip">DSA</li></ul>
             </article>
@@ -345,8 +346,8 @@
                 </div>
               </div>
               <ul class="bullets">
-                <li>Designed website and mobile app interfaces in Figma and Elementor, with reusable layouts, type and components that stayed consistent across client projects.</li>
-                <li>Also handled content work: editorial templates in Canva, publishing schedules and performance tracking that sped up delivery.</li>
+                <li>Designed website and mobile layouts in Figma and Elementor for client projects, with reusable type, spacing and component rules so screens stayed consistent.</li>
+                <li>Handled the content side too: editorial templates in Canva, publishing schedules and performance tracking.</li>
               </ul>
               <ul class="chips"><li class="chip">Figma</li><li class="chip">Elementor</li><li class="chip">Canva</li><li class="chip">Design systems</li></ul>
             </article>
@@ -361,10 +362,10 @@
           <article class="edu__card reveal">
             <div>
               <h4 class="edu__school">SATI, Vidisha</h4>
-              <p class="edu__degree mono">B.Tech, Computer Science &amp; Engineering</p>
+              <p class="edu__degree mono">B.Tech, Computer Science and Engineering (Blockchain Technology)</p>
             </div>
             <p class="edu__when mono">2025 to 2029<span>GPA 8.00 / 10.00</span></p>
-            <p class="edu__note">Coursework in data structures, operating systems and databases, with the interfaces for KrayaSetu and CORE built alongside it.</p>
+            <p class="edu__note">Coursework in data structures, algorithms, operating systems and databases, alongside the projects on this page.</p>
             <ul class="chips"><li class="chip">Algorithms</li><li class="chip">Backend systems</li><li class="chip">UI/UX design</li></ul>
           </article>
           <article class="edu__card reveal">
@@ -482,13 +483,13 @@
         <!-- Static copy of data.design. Keep the two in step. -->
         <div class="design" id="design-grid">
           <article class="dcase reveal">
-            <div class="dcase__shot"><img src="assets/krayasetu-gantt.webp" alt="KrayaSetu dashboard showing the corridor gantt and block inspector" loading="lazy" decoding="async" /></div>
+            <div class="dcase__shot"><img src="assets/krayasetu-gantt.webp" alt="KrayaSetu dashboard showing the corridor timeline and block inspector" loading="lazy" decoding="async" /></div>
             <div class="dcase__body">
               <p class="dcase__kind mono">Product UI</p>
               <h3 class="dcase__title">KrayaSetu</h3>
-              <p class="dcase__sub">Scheduling console &amp; case study</p>
-              <p class="dcase__desc">The dashboard behind the solver, with a corridor timeline, conflict markers and a block inspector. Designed in Figma, built in Next.js and Tailwind, and written up as a case study.</p>
-              <ul class="chips"><li class="chip">Figma</li><li class="chip">Next.js</li><li class="chip">Tailwind</li><li class="chip">Case study</li></ul>
+              <p class="dcase__sub">Scheduling console</p>
+              <p class="dcase__desc">The dashboard from KrayaSetu: a corridor timeline, conflict markers and a block inspector. Layouts in Figma, built with React and DHTMLX Gantt, then written up as a case study.</p>
+              <ul class="chips"><li class="chip">Figma</li><li class="chip">React</li><li class="chip">Gantt</li><li class="chip">Case study</li></ul>
               <a class="link" href="krayasetu.html">Case study <span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -497,8 +498,8 @@
             <div class="dcase__body">
               <p class="dcase__kind mono">Product UI</p>
               <h3 class="dcase__title">CORE</h3>
-              <p class="dcase__sub">Four dashboards, one system</p>
-              <p class="dcase__desc">Screens for four kinds of users that share one set of components, so each group gets what it needs from the same system.</p>
+              <p class="dcase__sub">Three roles, one system</p>
+              <p class="dcase__desc">Students, faculty and administrators see different screens built from the same components, so a new page borrows what already exists instead of starting again.</p>
               <ul class="chips"><li class="chip">Figma</li><li class="chip">HTML/CSS</li><li class="chip">Firebase</li></ul>
               <a class="link" href="https://aegis-protocol-bd795.web.app" target="_blank" rel="noopener">Live app <span aria-hidden="true">↗</span></a>
             </div>
@@ -506,10 +507,10 @@
           <article class="dcase reveal">
             <div class="dcase__shot dcase__shot--type" aria-hidden="true"><span>XENON</span></div>
             <div class="dcase__body">
-              <p class="dcase__kind mono">Client work · 2025 to 2026</p>
+              <p class="dcase__kind mono">Client work, 2025 to 2026</p>
               <h3 class="dcase__title">Xenon Media</h3>
-              <p class="dcase__sub">Interfaces &amp; content systems</p>
-              <p class="dcase__desc">Website and mobile layouts in Figma and Elementor, with type, spacing and component rules that kept client work consistent, plus editorial templates in Canva.</p>
+              <p class="dcase__sub">Interfaces and content</p>
+              <p class="dcase__desc">Client websites and mobile layouts in Figma and Elementor, with type, spacing and component rules that kept projects consistent, plus Canva templates for content work.</p>
               <ul class="chips"><li class="chip">Figma</li><li class="chip">Elementor</li><li class="chip">Canva</li><li class="chip">Design systems</li></ul>
               <a class="link" href="#experience">Work history <span aria-hidden="true">→</span></a>
             </div>
@@ -531,7 +532,7 @@
         <header class="sec-head reveal">
           <p class="eyebrow">05 Skills</p>
           <h2>Skills</h2>
-          <p class="sec-sub">Languages, frameworks and tools used across these projects.</p>
+          <p class="sec-sub">What I have actually used in the projects above, and the tools I reach for.</p>
         </header>
         <div class="skills">
           <div class="skills__sphere reveal">
@@ -548,39 +549,67 @@
               <button class="tab" type="button" aria-pressed="false" data-category="Tools and Design"><i class="tab__dot" aria-hidden="true"></i>Tools and Design</button>
             </div>
             <ul class="skill-grid" id="skill-grid">
-              <li class="skill" style="--i:0"><span>C++</span><span class="skill__cat">Languages</span></li>
-              <li class="skill" style="--i:1"><span>Python</span><span class="skill__cat">Languages</span></li>
-              <li class="skill" style="--i:2"><span>Java</span><span class="skill__cat">Languages</span></li>
-              <li class="skill" style="--i:3"><span>JavaScript</span><span class="skill__cat">Languages</span></li>
-              <li class="skill" style="--i:4"><span>SQL</span><span class="skill__cat">Languages</span></li>
-              <li class="skill" style="--i:5"><span>React.js</span><span class="skill__cat">Frontend</span></li>
-              <li class="skill" style="--i:6"><span>Next.js</span><span class="skill__cat">Frontend</span></li>
-              <li class="skill" style="--i:7"><span>HTML5</span><span class="skill__cat">Frontend</span></li>
-              <li class="skill" style="--i:8"><span>CSS3</span><span class="skill__cat">Frontend</span></li>
+              <li class="skill" style="--i:0"><span>C</span><span class="skill__cat">Languages</span></li>
+              <li class="skill" style="--i:1"><span>C++</span><span class="skill__cat">Languages</span></li>
+              <li class="skill" style="--i:2"><span>Python</span><span class="skill__cat">Languages</span></li>
+              <li class="skill" style="--i:3"><span>Java</span><span class="skill__cat">Languages</span></li>
+              <li class="skill" style="--i:4"><span>JavaScript</span><span class="skill__cat">Languages</span></li>
+              <li class="skill" style="--i:5"><span>SQL</span><span class="skill__cat">Languages</span></li>
+              <li class="skill" style="--i:6"><span>HTML and CSS</span><span class="skill__cat">Frontend</span></li>
+              <li class="skill" style="--i:7"><span>React</span><span class="skill__cat">Frontend</span></li>
+              <li class="skill" style="--i:8"><span>Next.js</span><span class="skill__cat">Frontend</span></li>
               <li class="skill" style="--i:9"><span>Tailwind CSS</span><span class="skill__cat">Frontend</span></li>
-              <li class="skill" style="--i:10"><span>Three.js</span><span class="skill__cat">Frontend</span></li>
-              <li class="skill" style="--i:11"><span>Elementor</span><span class="skill__cat">Frontend</span></li>
-              <li class="skill" style="--i:12"><span>FastAPI</span><span class="skill__cat">Backend</span></li>
-              <li class="skill" style="--i:13"><span>Node.js</span><span class="skill__cat">Backend</span></li>
-              <li class="skill" style="--i:14"><span>PostgreSQL</span><span class="skill__cat">Backend</span></li>
-              <li class="skill" style="--i:15"><span>PostGIS</span><span class="skill__cat">Backend</span></li>
-              <li class="skill" style="--i:16"><span>Firebase</span><span class="skill__cat">Backend</span></li>
-              <li class="skill" style="--i:17"><span>Pandas</span><span class="skill__cat">Backend</span></li>
-              <li class="skill" style="--i:18"><span>Plotly</span><span class="skill__cat">Backend</span></li>
-              <li class="skill" style="--i:19"><span>ReportLab</span><span class="skill__cat">Backend</span></li>
-              <li class="skill" style="--i:20"><span>NetworkX</span><span class="skill__cat">Backend</span></li>
-              <li class="skill" style="--i:21"><span>OR Tools</span><span class="skill__cat">Backend</span></li>
-              <li class="skill" style="--i:22"><span>DSA</span><span class="skill__cat">Core</span></li>
-              <li class="skill" style="--i:23"><span>OOP</span><span class="skill__cat">Core</span></li>
-              <li class="skill" style="--i:24"><span>Operating Systems</span><span class="skill__cat">Core</span></li>
-              <li class="skill" style="--i:25"><span>Computer Organization</span><span class="skill__cat">Core</span></li>
-              <li class="skill" style="--i:26"><span>Figma</span><span class="skill__cat">Tools</span></li>
-              <li class="skill" style="--i:27"><span>Canva</span><span class="skill__cat">Tools</span></li>
-              <li class="skill" style="--i:28"><span>Git</span><span class="skill__cat">Tools</span></li>
-              <li class="skill" style="--i:29"><span>GitHub</span><span class="skill__cat">Tools</span></li>
-              <li class="skill" style="--i:30"><span>VS Code</span><span class="skill__cat">Tools</span></li>
+              <li class="skill" style="--i:10"><span>FastAPI</span><span class="skill__cat">Backend</span></li>
+              <li class="skill" style="--i:11"><span>Node.js</span><span class="skill__cat">Backend</span></li>
+              <li class="skill" style="--i:12"><span>Firebase</span><span class="skill__cat">Backend</span></li>
+              <li class="skill" style="--i:13"><span>PostgreSQL</span><span class="skill__cat">Backend</span></li>
+              <li class="skill" style="--i:14"><span>Pandas</span><span class="skill__cat">Backend</span></li>
+              <li class="skill" style="--i:15"><span>Plotly</span><span class="skill__cat">Backend</span></li>
+              <li class="skill" style="--i:16"><span>ReportLab</span><span class="skill__cat">Backend</span></li>
+              <li class="skill" style="--i:17"><span>NetworkX</span><span class="skill__cat">Backend</span></li>
+              <li class="skill" style="--i:18"><span>OR Tools</span><span class="skill__cat">Backend</span></li>
+              <li class="skill" style="--i:19"><span>DSA</span><span class="skill__cat">Core</span></li>
+              <li class="skill" style="--i:20"><span>OOP</span><span class="skill__cat">Core</span></li>
+              <li class="skill" style="--i:21"><span>Figma</span><span class="skill__cat">Tools</span></li>
+              <li class="skill" style="--i:22"><span>Canva</span><span class="skill__cat">Tools</span></li>
+              <li class="skill" style="--i:23"><span>Elementor</span><span class="skill__cat">Tools</span></li>
+              <li class="skill" style="--i:24"><span>Git</span><span class="skill__cat">Tools</span></li>
+              <li class="skill" style="--i:25"><span>GitHub</span><span class="skill__cat">Tools</span></li>
+              <li class="skill" style="--i:26"><span>VS Code</span><span class="skill__cat">Tools</span></li>
             </ul>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="beyond">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">06 Beyond the code</p>
+          <h2>Beyond the Code</h2>
+          <p class="sec-sub">What I read, play and follow when I'm not working.</p>
+        </header>
+        <div class="interests" id="interest-grid">
+          <article class="interest reveal">
+            <span class="interest__n mono" aria-hidden="true">01</span>
+            <h3 class="interest__title">Space and astrophysics</h3>
+            <p class="interest__note">Mostly reading: missions, orbital mechanics, and why certain stars behave the way they do.</p>
+          </article>
+          <article class="interest reveal">
+            <span class="interest__n mono" aria-hidden="true">02</span>
+            <h3 class="interest__title">Ancient mythology</h3>
+            <p class="interest__note">Greek and Egyptian myths, especially the older versions where the gods are petty and the stories get strange.</p>
+          </article>
+          <article class="interest reveal">
+            <span class="interest__n mono" aria-hidden="true">03</span>
+            <h3 class="interest__title">Video games</h3>
+            <p class="interest__note">Story driven single player games, with the occasional big release. I play for the plot more than the score.</p>
+          </article>
+          <article class="interest reveal">
+            <span class="interest__n mono" aria-hidden="true">04</span>
+            <h3 class="interest__title">Football</h3>
+            <p class="interest__note">Playing, watching, and then looking up the numbers behind the match.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -588,7 +617,7 @@
     <section class="section" id="profiles">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="eyebrow">06 Profiles</p>
+          <p class="eyebrow">07 Profiles</p>
           <h2>Profiles</h2>
           <p class="sec-sub">Code, work history and contest practice.</p>
         </header>
@@ -627,7 +656,7 @@
     <section class="section section--bg" id="contact">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="eyebrow">07 Contact</p>
+          <p class="eyebrow">08 Contact</p>
           <h2>Contact</h2>
           <p class="sec-sub">Open to internships and freelance interface work, and happy to talk about scheduling problems.</p>
         </header>
@@ -646,7 +675,7 @@
             </ul>
             <button class="btn btn--ghost contact__resume" type="button" data-open-resume>View résumé</button>
             <a class="btn btn--ghost contact__resume" href="resume.pdf" download>Download PDF</a>
-            <p class="contact__note">Messages go straight to my inbox and nothing is stored. Prefer email? Use the copy button above.</p>
+            <p class="contact__note">The form isn’t connected yet, so email is the surest way to reach me. Copy the address above and write from wherever you like.</p>
           </div>
 
           <form class="form reveal" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
@@ -728,9 +757,9 @@
     <p class="noscript">JavaScript is off. Everything written here is readable without it, only the 3D planet views, the skill filter and the image viewer need it.</p>
   </noscript>
 
-  <script src="data.js?v=20261203e"></script>
-  <script src="app.js?v=20261203e"></script>
-  <script src="effects.js?v=20261203e"></script>
+  <script src="data.js?v=20261203f"></script>
+  <script src="app.js?v=20261203f"></script>
+  <script src="effects.js?v=20261203f"></script>
   <!-- The 3D scene is the one heavy download here, so it is fetched after the
        content and skipped outright on the still version. -->
   <script>
@@ -742,7 +771,7 @@
       }
       var scene = document.createElement('script');
       scene.type = 'module';
-      scene.src = 'sky.js?v=20261203e';
+      scene.src = 'sky.js?v=20261203f';
       document.body.appendChild(scene);
     })();
   </script>
