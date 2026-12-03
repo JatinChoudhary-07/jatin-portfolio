@@ -16,13 +16,15 @@ A single-page, mission-control themed portfolio. Plain HTML, CSS and JavaScript;
 | `krayasetu.html` | Standalone case study for KrayaSetu — problem, constraints, architecture, screenshot, decisions |
 | `case.css` | Styles used only by the case study page |
 | `docs/` | Ready-to-publish GitHub profile README and a short post on the scheduler |
-| `assets/` | Portrait, desk, manuscript page, hero backdrop, KrayaSetu dashboard capture, seven certificate scans and the Beyond code photos |
+| `assets/` | Portrait, desk, manuscript page, hero backdrop, KrayaSetu dashboard capture, the two company logos, the favicon, seven certificate scans and the Beyond code photos |
+| `resume.pdf` | The résumé, printed from `resume.html` with the browser's PDF engine |
+| `sitemap.xml`, `robots.txt` | Crawl files for the published site |
 
 ## Nothing is rendered only by JavaScript
 
-Every section — about, experience, education, hackathons and their certificate previews, all six
-project cards with their descriptions and links, the paper, all 36 skills, profiles and contact —
-has its finished markup written into `index.html`. `app.js` re-renders the same strings over it for
+Every section, about, the six project cards with their descriptions and links, experience,
+education, the hackathon and course rows with their certificate previews, the design cases, the
+paper, all 31 skills, profiles and contact, has its finished markup written into `index.html`. `app.js` re-renders the same strings over it for
 visitors with JavaScript, and `styles.css` hides the script-only pieces (`html:not(.js)` rules) so
 the page still reads with JS off, for a crawler, or for a preview bot.
 
@@ -34,9 +36,10 @@ search engines and no-JS visitors see.
 Everything visible is in `data.js`. To add a project, append to `projects` with `category`, `status`, `title`,
 `description`, `tech[]`, `world`, `live` and `source` (leave `live` empty for repos without a deployment).
 
-**Hackathons and certificates:** one list, `hackathons`, in the order the page shows it. Each row is `name`,
-`note` (the small line on the right) and an optional `cert` — the scan, which appears as a small preview beside
-the name and opens the lightbox. `certifications` still holds the write up for each scan (`title`, `event`,
+**Hackathons and courses:** two lists, `hackathons` and `courses`, in the order the page shows
+them. Each row is `name`, `note` (the small line on the right) and an optional `cert`, the scan, which appears
+as a small preview beside the name and opens the lightbox. A row with `hidden: true` stays off the page until
+there is a line about what was built. `certifications` holds the write up for each scan (`title`, `event`,
 `issuer`, `meta`, `summary`, `note`, `image` + `imageAlt`, optional `verify: { href, label }`); the preview
 matches a row to its scan through that same file path, so the two must point at one file. Scans are 4:3 WebP,
 cropped to the paper; sideways photos are rotated upright before slicing.
