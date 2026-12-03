@@ -492,6 +492,46 @@
     });
   }
 
+  /* ---------- mobile menu ----------
+     One disclosure, no animation: the button toggles the panel, a chosen link
+     closes it, Escape closes it and puts focus back on the button. */
+  const nav = document.querySelector('.nav');
+  const navToggle = $('#nav-toggle');
+  const navLinks = $('#nav-links');
+  if (nav && navToggle && navLinks) {
+    const label = navToggle.querySelector('.nav__toggle-label');
+    const setOpen = (open) => {
+      nav.classList.toggle('is-open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      if (label) label.textContent = open ? 'Close' : 'Menu';
+    };
+
+    navToggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+
+    navLinks.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !nav.classList.contains('is-open')) return;
+      setOpen(false);
+      navToggle.focus();
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!nav.classList.contains('is-open') || nav.contains(event.target)) return;
+      setOpen(false);
+    });
+
+    const wide = window.matchMedia('(min-width: 901px)');
+    const closeOnWide = (event) => {
+      if (event.matches) setOpen(false);
+    };
+    if (wide.addEventListener) wide.addEventListener('change', closeOnWide);
+    else if (wide.addListener) wide.addListener(closeOnWide);
+  }
+
   /* ---------- resume dialog ---------- */
   const dialog = $('#resume-dialog');
   if (dialog && typeof dialog.showModal === 'function') {

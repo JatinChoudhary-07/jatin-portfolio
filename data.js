@@ -55,7 +55,7 @@ window.DATA = {
 
   education: [
     {
-      institution: "SATI, Vidisha",
+      institution: "Samrat Ashok Technological Institute, Vidisha",
       degree: "B.Tech, Computer Science and Engineering (Blockchain Technology)",
       when: "2025 to 2029",
       gpa: "GPA 8.00 / 10.00",
@@ -67,7 +67,7 @@ window.DATA = {
       institution: "Holy Family Convent School, Indore",
       degree: "Senior Secondary (Class XII) and Secondary (Class X), PCM and Computer Science",
       when: "2014 to 2025",
-      gpa: "Class XII 85% · Class X 94%",
+      gpa: "Class XII 85.4% · Class X 94.7%",
       focus: ["CBSE", "PCM", "Computer Science"],
       note: "Central Board of Secondary Education, Indore, Madhya Pradesh."
     }
@@ -147,7 +147,9 @@ window.DATA = {
   ],
 
   /* UI/UX and graphic work. Cards with an `image` show it; cards with `mark`
-     fall back to a typographic poster, so no placeholder art is needed. */
+     fall back to a typographic poster, so no placeholder art is needed.
+     The five Xenon Media pieces were team projects, and the wording here keeps
+     that clear: the contribution was interface design, not the whole product. */
   design: [
     {
       kind: "Product UI",
@@ -174,15 +176,69 @@ window.DATA = {
       external: true
     },
     {
-      kind: "Client work, 2025 to 2026",
-      title: "Xenon Media",
-      subtitle: "Interfaces and content",
+      kind: "UI design, Xenon Media",
+      title: "PRISM",
+      subtitle: "AR smart glasses concept",
       summary:
-        "Client websites and mobile layouts in Figma and Elementor, with type, spacing and component rules that kept projects consistent, plus Canva templates for content work.",
-      tags: ["Figma", "Elementor", "Canva", "Design systems"],
-      mark: "XENON",
-      link: "#experience",
-      action: "Work history"
+        "A smart glasses concept where the player, weather and time sit around the glasses instead of on a phone screen. UI design contribution at Xenon Media, with the rest of the team.",
+      tags: ["Smart glasses", "UI concept"],
+      image: "assets/design-prism.webp",
+      imageAlt: "PRISM smart glasses concept with player, weather and time widgets floating around a portrait",
+      link: "https://www.behance.net/gallery/238828303/PRISM-Minimal-AR-Smart-Glasses-UI-Concept",
+      action: "Behance",
+      external: true
+    },
+    {
+      kind: "UI design, Xenon Media",
+      title: "Temptation",
+      subtitle: "Beauty and skincare storefront",
+      summary:
+        "A beauty and skincare storefront: a hero with the products, a shop layout and a short review. UI design contribution at Xenon Media, not the whole build.",
+      tags: ["Storefront UI", "UI concept"],
+      image: "assets/design-temptation.webp",
+      imageAlt: "Temptation beauty and skincare landing page shown on a laptop",
+      link: "https://www.behance.net/gallery/240214291/Temptation",
+      action: "Behance",
+      external: true
+    },
+    {
+      kind: "UI design, Xenon Media",
+      title: "FaithWays",
+      subtitle: "Travel booking app",
+      summary:
+        "A travel app for temple town trips, from choosing a ride to comparing city packages and picking up where you left off. UI design contribution at Xenon Media.",
+      tags: ["Mobile UI", "Travel"],
+      image: "assets/design-faithways.webp",
+      imageAlt: "FaithWays travel app screens with ride options and city packages",
+      link: "https://www.linkedin.com/feed/update/urn:li:activity:7400229299980709888",
+      action: "LinkedIn",
+      external: true
+    },
+    {
+      kind: "UI design, Xenon Media",
+      title: "Bloop",
+      subtitle: "Social marketplace for furniture",
+      summary:
+        "A social marketplace for furniture, with profiles, a collection grid and a short setup flow for new sellers. UI design contribution at Xenon Media.",
+      tags: ["Mobile UI", "Marketplace"],
+      image: "assets/design-bloop.webp",
+      imageAlt: "Bloop app screens showing a profile, a collection grid and seller setup",
+      link: "https://www.behance.net/gallery/238122305/Social-E-Commerce-App-UI",
+      action: "Behance",
+      external: true
+    },
+    {
+      kind: "UI design, Xenon Media",
+      title: "Moo",
+      subtitle: "Music player app",
+      summary:
+        "A music app with a now playing screen, a library and short reels beside the player. UI design contribution at Xenon Media.",
+      tags: ["Mobile UI", "Music"],
+      image: "assets/design-moo.webp",
+      imageAlt: "Moo music app screens with a now playing view, library and reels",
+      link: "https://dribbble.com/shots/23706627-A-Music-App-UI",
+      action: "Dribbble",
+      external: true
     }
   ],
 
