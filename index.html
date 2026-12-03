@@ -91,8 +91,8 @@
       <nav class="nav__links" aria-label="Sections">
         <a href="#home">Home</a>
         <a href="#about">About</a>
-        <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
         <a href="#design">Design</a>
         <a href="#skills">Skills</a>
         <a href="#profiles">Profiles</a>
@@ -136,7 +136,7 @@
           </div>
 
           <div class="about__body reveal">
-            <p class="eyebrow">01 — About</p>
+            <p class="eyebrow">01 About</p>
             <h2 class="about__title">About me</h2>
             <!-- Everything below is written out as static markup so the page reads
                  without JavaScript. app.js re-renders the same strings over it. -->
@@ -160,189 +160,12 @@
       </div>
     </section>
 
-    <section class="section" id="experience">
-      <div class="wrap">
-        <header class="sec-head reveal">
-          <p class="eyebrow">02 — Work history</p>
-          <h2>Experience</h2>
-          <p class="sec-sub">Where the work sits today, and what it moved.</p>
-        </header>
-        <ol class="timeline" id="exp-list">
-          <li class="tl-item reveal">
-            <article class="tl-card">
-              <div class="tl-top">
-                <span class="tl-num mono">01</span>
-                <span class="tl-dates mono">Sep 2026 to present</span>
-              </div>
-              <div class="tl-head">
-                <span class="tl-logo"><img src="assets/coding_club_sati.webp" alt="College Coding Club logo" width="96" height="96" loading="lazy" decoding="async" /></span>
-                <div>
-                  <h3 class="tl-role">Member and Event Organizer</h3>
-                  <p class="tl-company mono">College Coding Club</p>
-                </div>
-              </div>
-              <ul class="bullets">
-                <li>Organizing hackathons and workshops for the college coding club, from the first planning call to the closing announcement.</li>
-                <li>Weekly online contests fill the gaps between events, and both keep planning, teamwork and problem solving sharp.</li>
-              </ul>
-              <ul class="chips"><li class="chip">Event planning</li><li class="chip">Problem setting</li><li class="chip">C++</li><li class="chip">DSA</li></ul>
-            </article>
-          </li>
-          <li class="tl-item reveal">
-            <article class="tl-card">
-              <div class="tl-top">
-                <span class="tl-num mono">02</span>
-                <span class="tl-dates mono">Oct 2025 to May 2026</span>
-              </div>
-              <div class="tl-head">
-                <span class="tl-logo"><img src="assets/xenon_media.webp" alt="Xenon Media India logo" width="96" height="96" loading="lazy" decoding="async" /></span>
-                <div>
-                  <h3 class="tl-role">Junior UI/UX Designer</h3>
-                  <p class="tl-company mono">Xenon Media India</p>
-                </div>
-              </div>
-              <ul class="bullets">
-                <li>Designed website and mobile app interfaces in Figma and Elementor, with reusable layouts, type and components that stayed consistent across client projects.</li>
-                <li>Also handled content work: editorial templates in Canva, publishing schedules and performance tracking that sped up delivery.</li>
-              </ul>
-              <ul class="chips"><li class="chip">Figma</li><li class="chip">Elementor</li><li class="chip">Canva</li><li class="chip">Design systems</li></ul>
-            </article>
-          </li>
-        </ol>
-
-        <header class="sub-head reveal">
-          <p class="eyebrow">Academics</p>
-          <h3>Education</h3>
-        </header>
-        <div class="edu" id="edu-list">
-          <article class="edu__card reveal">
-            <div>
-              <h4 class="edu__school">SATI, Vidisha</h4>
-              <p class="edu__degree mono">B.Tech, Computer Science &amp; Engineering</p>
-            </div>
-            <p class="edu__when mono">2025 to 2029<span>GPA 8.00 / 10.00</span></p>
-            <p class="edu__note">Coursework in data structures, operating systems and databases, with the interfaces for KrayaSetu and CORE built alongside it.</p>
-            <ul class="chips"><li class="chip">Algorithms</li><li class="chip">Backend systems</li><li class="chip">UI/UX design</li></ul>
-          </article>
-          <article class="edu__card reveal">
-            <div>
-              <h4 class="edu__school">Holy Family Convent School, Indore</h4>
-              <p class="edu__degree mono">Senior Secondary (Class XII) and Secondary (Class X), PCM and Computer Science</p>
-            </div>
-            <p class="edu__when mono">2014 to 2025<span>Class XII 85% · Class X 94%</span></p>
-            <p class="edu__note">Central Board of Secondary Education, Indore, Madhya Pradesh.</p>
-            <ul class="chips"><li class="chip">CBSE</li><li class="chip">PCM</li><li class="chip">Computer Science</li></ul>
-          </article>
-        </div>
-
-        <header class="sub-head reveal">
-          <p class="eyebrow">Competitions &amp; credentials</p>
-          <h3>Hackathons &amp; certificates</h3>
-        </header>
-        <ul class="hacks" id="hack-list">
-          <li class="hack reveal">
-            <span class="hack__num mono">01</span>
-            <span class="hack__head">
-              <button class="hack__thumb" type="button" data-cert-open="5" aria-label="Open the certificate: Smart India Hackathon 2026">
-                <img src="assets/sih_internal_2026.webp" alt="Certificate of participation for the internal round of Smart India Hackathon 2026" width="1200" height="900" loading="lazy" decoding="async" />
-              </button>
-              <span class="hack__name">Smart India Hackathon</span>
-            </span>
-            <span class="hack__end">
-              <span class="hack__note mono">Internal round · 2026</span>
-              <a class="hack__cert mono" href="assets/sih_internal_2026.webp" target="_blank" rel="noopener" data-cert-open="5">Certificate <span aria-hidden="true">↗</span></a>
-            </span>
-          </li>
-          <li class="hack reveal">
-            <span class="hack__num mono">02</span>
-            <span class="hack__head">
-              <button class="hack__thumb" type="button" data-cert-open="3" aria-label="Open the certificate: KrackHack">
-                <img src="assets/krackhack_iit_mandi.webp" alt="GDG on Campus IIT Mandi certificate of completion for KrackHack" width="1200" height="900" loading="lazy" decoding="async" />
-              </button>
-              <span class="hack__name">KrackHack</span>
-            </span>
-            <span class="hack__end">
-              <span class="hack__note mono">GDG IIT Mandi · 48 hours</span>
-              <a class="hack__cert mono" href="assets/krackhack_iit_mandi.webp" target="_blank" rel="noopener" data-cert-open="3">Certificate <span aria-hidden="true">↗</span></a>
-            </span>
-          </li>
-          <li class="hack reveal">
-            <span class="hack__num mono">03</span>
-            <span class="hack__head">
-              <button class="hack__thumb" type="button" data-cert-open="6" aria-label="Open the certificate: Technovision 2026 CodeCraft 2.0">
-                <img src="assets/technovision_2026.webp" alt="Technovision 2026 certificate of participation for CodeCraft 2.0" width="1200" height="900" loading="lazy" decoding="async" />
-              </button>
-              <span class="hack__name">Technovision 2026</span>
-            </span>
-            <span class="hack__end">
-              <span class="hack__note mono">CodeCraft 2.0</span>
-              <a class="hack__cert mono" href="assets/technovision_2026.webp" target="_blank" rel="noopener" data-cert-open="6">Certificate <span aria-hidden="true">↗</span></a>
-            </span>
-          </li>
-          <li class="hack reveal"><span class="hack__num mono">04</span><span class="hack__head"><span class="hack__name">DUHacks 5.0</span></span><span class="hack__end"></span></li>
-          <li class="hack reveal">
-            <span class="hack__num mono">05</span>
-            <span class="hack__head">
-              <button class="hack__thumb" type="button" data-cert-open="4" aria-label="Open the certificate: HackXios 2K25">
-                <img src="assets/hackxios_2k25.webp" alt="HackXios 2K25 certificate of participation from Axios and AWS" width="1200" height="900" loading="lazy" decoding="async" />
-              </button>
-              <span class="hack__name">Hackxios 2K25</span>
-            </span>
-            <span class="hack__end">
-              <span class="hack__note mono">29 Dec 2025 · Team Innovatex</span>
-              <a class="hack__cert mono" href="assets/hackxios_2k25.webp" target="_blank" rel="noopener" data-cert-open="4">Certificate <span aria-hidden="true">↗</span></a>
-            </span>
-          </li>
-          <li class="hack reveal"><span class="hack__num mono">06</span><span class="hack__head"><span class="hack__name">Sui Overflow 2026</span></span><span class="hack__end"><span class="hack__note mono">2026</span></span></li>
-          <li class="hack reveal">
-            <span class="hack__num mono">07</span>
-            <span class="hack__head">
-              <button class="hack__thumb" type="button" data-cert-open="0" aria-label="Open the certificate: SATH 2026 paper presentation">
-                <img src="assets/conference_presentation.webp" alt="Certificate of presentation for the integrated railway maintenance block bundling paper at SATH 2026" width="1200" height="900" loading="lazy" decoding="async" />
-              </button>
-              <span class="hack__name">SATH 2026 paper presentation</span>
-            </span>
-            <span class="hack__end">
-              <span class="hack__note mono">Conference · Sep to Oct 2026</span>
-              <a class="hack__cert mono" href="assets/conference_presentation.webp" target="_blank" rel="noopener" data-cert-open="0">Certificate <span aria-hidden="true">↗</span></a>
-            </span>
-          </li>
-          <li class="hack reveal">
-            <span class="hack__num mono">08</span>
-            <span class="hack__head">
-              <button class="hack__thumb" type="button" data-cert-open="1" aria-label="Open the certificate: Google Cloud and Generative AI Foundation">
-                <img src="assets/google_cloud_genai.webp" alt="Google Cloud and Generative AI Foundation certificate from GDG on Campus, 19 courses" width="1200" height="900" loading="lazy" decoding="async" />
-              </button>
-              <span class="hack__name">Google Cloud and Generative AI Foundation</span>
-            </span>
-            <span class="hack__end">
-              <span class="hack__note mono">GDG on Campus · Oct 2025</span>
-              <a class="hack__cert mono" href="assets/google_cloud_genai.webp" target="_blank" rel="noopener" data-cert-open="1">Certificate <span aria-hidden="true">↗</span></a>
-            </span>
-          </li>
-          <li class="hack reveal">
-            <span class="hack__num mono">09</span>
-            <span class="hack__head">
-              <button class="hack__thumb" type="button" data-cert-open="2" aria-label="Open the certificate: Design and Analysis of Algorithms">
-                <img src="assets/nptel_daa.webp" alt="NPTEL online certification for Design and Analysis of Algorithms from IIT Madras" width="1200" height="900" loading="lazy" decoding="async" />
-              </button>
-              <span class="hack__name">Design and Analysis of Algorithms</span>
-            </span>
-            <span class="hack__end">
-              <span class="hack__note mono">NPTEL, IIT Madras · 2026</span>
-              <a class="hack__cert mono" href="assets/nptel_daa.webp" target="_blank" rel="noopener" data-cert-open="2">Certificate <span aria-hidden="true">↗</span></a>
-            </span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
     <section class="section" id="projects">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="eyebrow">03 — Selected work</p>
+          <p class="eyebrow">02 Projects</p>
           <h2>Projects</h2>
-          <p class="sec-sub">Constraint solvers, campus platforms, and small tools I keep using myself.</p>
+          <p class="sec-sub">Scheduling engines, campus tools and small apps built for daily use.</p>
         </header>
         <div class="grid" id="projects-grid">
           <article class="card card--world reveal" style="--glow:#7fe6ff">
@@ -469,10 +292,179 @@
       </div>
     </section>
 
+    <section class="section" id="experience">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">03 Experience</p>
+          <h2>Experience</h2>
+          <p class="sec-sub">Work with clubs and clients, and what came out of it.</p>
+        </header>
+        <ol class="timeline" id="exp-list">
+          <li class="tl-item reveal">
+            <article class="tl-card">
+              <div class="tl-top">
+                <span class="tl-num mono">01</span>
+                <span class="tl-dates mono">Sep 2026 to present</span>
+              </div>
+              <div class="tl-head">
+                <span class="tl-logo"><img src="assets/coding_club_sati.webp" alt="College Coding Club logo" width="96" height="96" loading="lazy" decoding="async" /></span>
+                <div>
+                  <h3 class="tl-role">Member and Event Organizer</h3>
+                  <p class="tl-company mono">College Coding Club</p>
+                </div>
+              </div>
+              <ul class="bullets">
+                <li>Organizing hackathons and workshops for the college coding club, from the first planning call to the closing announcement.</li>
+                <li>Weekly online contests fill the gaps between events, and both keep planning, teamwork and problem solving sharp.</li>
+              </ul>
+              <ul class="chips"><li class="chip">Event planning</li><li class="chip">Problem setting</li><li class="chip">C++</li><li class="chip">DSA</li></ul>
+            </article>
+          </li>
+          <li class="tl-item reveal">
+            <article class="tl-card">
+              <div class="tl-top">
+                <span class="tl-num mono">02</span>
+                <span class="tl-dates mono">Oct 2025 to May 2026</span>
+              </div>
+              <div class="tl-head">
+                <span class="tl-logo"><img src="assets/xenon_media.webp" alt="Xenon Media India logo" width="96" height="96" loading="lazy" decoding="async" /></span>
+                <div>
+                  <h3 class="tl-role">Junior UI/UX Designer</h3>
+                  <p class="tl-company mono">Xenon Media India</p>
+                </div>
+              </div>
+              <ul class="bullets">
+                <li>Designed website and mobile app interfaces in Figma and Elementor, with reusable layouts, type and components that stayed consistent across client projects.</li>
+                <li>Also handled content work: editorial templates in Canva, publishing schedules and performance tracking that sped up delivery.</li>
+              </ul>
+              <ul class="chips"><li class="chip">Figma</li><li class="chip">Elementor</li><li class="chip">Canva</li><li class="chip">Design systems</li></ul>
+            </article>
+          </li>
+        </ol>
+
+        <header class="sub-head reveal">
+          <p class="eyebrow">Academics</p>
+          <h3>Education</h3>
+        </header>
+        <div class="edu" id="edu-list">
+          <article class="edu__card reveal">
+            <div>
+              <h4 class="edu__school">SATI, Vidisha</h4>
+              <p class="edu__degree mono">B.Tech, Computer Science &amp; Engineering</p>
+            </div>
+            <p class="edu__when mono">2025 to 2029<span>GPA 8.00 / 10.00</span></p>
+            <p class="edu__note">Coursework in data structures, operating systems and databases, with the interfaces for KrayaSetu and CORE built alongside it.</p>
+            <ul class="chips"><li class="chip">Algorithms</li><li class="chip">Backend systems</li><li class="chip">UI/UX design</li></ul>
+          </article>
+          <article class="edu__card reveal">
+            <div>
+              <h4 class="edu__school">Holy Family Convent School, Indore</h4>
+              <p class="edu__degree mono">Senior Secondary (Class XII) and Secondary (Class X), PCM and Computer Science</p>
+            </div>
+            <p class="edu__when mono">2014 to 2025<span>Class XII 85% · Class X 94%</span></p>
+            <p class="edu__note">Central Board of Secondary Education, Indore, Madhya Pradesh.</p>
+            <ul class="chips"><li class="chip">CBSE</li><li class="chip">PCM</li><li class="chip">Computer Science</li></ul>
+          </article>
+        </div>
+
+        <header class="sub-head reveal">
+          <p class="eyebrow">Competitions</p>
+          <h3>Hackathons</h3>
+        </header>
+        <ul class="hacks" id="hack-list">
+          <li class="hack reveal">
+            <span class="hack__num mono">01</span>
+            <span class="hack__head">
+              <button class="hack__thumb" type="button" data-cert-open="5" aria-label="Open the certificate: Smart India Hackathon">
+                <img src="assets/sih_internal_2026.webp" alt="Certificate of participation for the internal round of Smart India Hackathon 2026" width="1200" height="900" loading="lazy" decoding="async" />
+              </button>
+              <span class="hack__name">Smart India Hackathon</span>
+            </span>
+            <span class="hack__end">
+              <span class="hack__note mono">Internal round · 2026</span>
+              <a class="hack__cert mono" href="assets/sih_internal_2026.webp" target="_blank" rel="noopener" data-cert-open="5">Certificate <span aria-hidden="true">↗</span></a>
+            </span>
+          </li>
+          <li class="hack reveal">
+            <span class="hack__num mono">02</span>
+            <span class="hack__head">
+              <button class="hack__thumb" type="button" data-cert-open="3" aria-label="Open the certificate: KrackHack">
+                <img src="assets/krackhack_iit_mandi.webp" alt="GDG on Campus IIT Mandi certificate of completion for KrackHack" width="1200" height="900" loading="lazy" decoding="async" />
+              </button>
+              <span class="hack__name">KrackHack</span>
+            </span>
+            <span class="hack__end">
+              <span class="hack__note mono">GDG IIT Mandi · 48 hours</span>
+              <a class="hack__cert mono" href="assets/krackhack_iit_mandi.webp" target="_blank" rel="noopener" data-cert-open="3">Certificate <span aria-hidden="true">↗</span></a>
+            </span>
+          </li>
+          <li class="hack reveal">
+            <span class="hack__num mono">03</span>
+            <span class="hack__head">
+              <button class="hack__thumb" type="button" data-cert-open="6" aria-label="Open the certificate: Technovision 2026">
+                <img src="assets/technovision_2026.webp" alt="Technovision 2026 certificate of participation for CodeCraft 2.0" width="1200" height="900" loading="lazy" decoding="async" />
+              </button>
+              <span class="hack__name">Technovision 2026</span>
+            </span>
+            <span class="hack__end">
+              <span class="hack__note mono">CodeCraft 2.0</span>
+              <a class="hack__cert mono" href="assets/technovision_2026.webp" target="_blank" rel="noopener" data-cert-open="6">Certificate <span aria-hidden="true">↗</span></a>
+            </span>
+          </li>
+          <li class="hack reveal">
+            <span class="hack__num mono">04</span>
+            <span class="hack__head">
+              <button class="hack__thumb" type="button" data-cert-open="4" aria-label="Open the certificate: HackXios 2K25">
+                <img src="assets/hackxios_2k25.webp" alt="HackXios 2K25 certificate of participation from Axios and AWS" width="1200" height="900" loading="lazy" decoding="async" />
+              </button>
+              <span class="hack__name">HackXios 2K25</span>
+            </span>
+            <span class="hack__end">
+              <span class="hack__note mono">29 Dec 2025 · Team Innovatex</span>
+              <a class="hack__cert mono" href="assets/hackxios_2k25.webp" target="_blank" rel="noopener" data-cert-open="4">Certificate <span aria-hidden="true">↗</span></a>
+            </span>
+          </li>
+        </ul>
+
+        <header class="sub-head reveal">
+          <p class="eyebrow">Coursework</p>
+          <h3>Courses and certificates</h3>
+        </header>
+        <ul class="hacks" id="course-list">
+          <li class="hack reveal">
+            <span class="hack__num mono">01</span>
+            <span class="hack__head">
+              <button class="hack__thumb" type="button" data-cert-open="1" aria-label="Open the certificate: Google Cloud and Generative AI Foundation">
+                <img src="assets/google_cloud_genai.webp" alt="Google Cloud and Generative AI Foundation certificate from GDG on Campus, 19 courses" width="1200" height="900" loading="lazy" decoding="async" />
+              </button>
+              <span class="hack__name">Google Cloud and Generative AI Foundation</span>
+            </span>
+            <span class="hack__end">
+              <span class="hack__note mono">GDG on Campus · Oct 2025</span>
+              <a class="hack__cert mono" href="assets/google_cloud_genai.webp" target="_blank" rel="noopener" data-cert-open="1">Certificate <span aria-hidden="true">↗</span></a>
+            </span>
+          </li>
+          <li class="hack reveal">
+            <span class="hack__num mono">02</span>
+            <span class="hack__head">
+              <button class="hack__thumb" type="button" data-cert-open="2" aria-label="Open the certificate: Design and Analysis of Algorithms">
+                <img src="assets/nptel_daa.webp" alt="NPTEL online certification for Design and Analysis of Algorithms from IIT Madras" width="1200" height="900" loading="lazy" decoding="async" />
+              </button>
+              <span class="hack__name">Design and Analysis of Algorithms</span>
+            </span>
+            <span class="hack__end">
+              <span class="hack__note mono">NPTEL, IIT Madras · 2026</span>
+              <a class="hack__cert mono" href="assets/nptel_daa.webp" target="_blank" rel="noopener" data-cert-open="2">Certificate <span aria-hidden="true">↗</span></a>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <section class="section" id="design">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="eyebrow">04 — Design practice</p>
+          <p class="eyebrow">04 Design</p>
           <h2>Design</h2>
           <p class="sec-sub">Interfaces, design systems and graphics, the work that happens before the code.</p>
         </header>
@@ -526,9 +518,9 @@
     <section class="section" id="skills">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="eyebrow">05 — Toolkit</p>
+          <p class="eyebrow">05 Skills</p>
           <h2>Skills</h2>
-          <p class="sec-sub">Languages, frameworks and tools I reach for, by category.</p>
+          <p class="sec-sub">Languages, frameworks and tools used across these projects.</p>
         </header>
         <div class="skills">
           <div class="skills__sphere reveal">
@@ -590,9 +582,9 @@
     <section class="section" id="profiles">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="eyebrow">06 — Elsewhere</p>
+          <p class="eyebrow">06 Profiles</p>
           <h2>Profiles</h2>
-          <p class="sec-sub">Where the code and the receipts live.</p>
+          <p class="sec-sub">Code, work history and contest practice.</p>
         </header>
         <div class="grid" id="profiles-grid">
           <a class="card profile reveal" href="https://github.com/JatinChoudhary-07" target="_blank" rel="noopener">
@@ -629,9 +621,9 @@
     <section class="section section--bg" id="contact">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="eyebrow">07 — Get in touch</p>
+          <p class="eyebrow">07 Contact</p>
           <h2>Contact</h2>
-          <p class="sec-sub">Internships, freelance interface work, or a project that needs a scheduling engine.</p>
+          <p class="sec-sub">Open to internships and freelance interface work, and happy to talk about scheduling problems.</p>
         </header>
         <div class="contact">
           <div class="contact__intro reveal">

@@ -234,18 +234,22 @@ window.DATA = {
     }
   ],
 
-  /* The section on the page: hackathons first, then the paper, the course and
-     the cloud certificate, so every scan sits beside its own row as a small
-     preview. `cert` points at the same file as the matching entry in
-     `certifications`, which is what the preview and the lightbox read. */
+  /* Every scan sits beside its own row as a small preview. `cert` points at the
+     same file as the matching entry in `certifications`, which is what the
+     preview and the lightbox read. */
   hackathons: [
     { name: "Smart India Hackathon", note: "Internal round · 2026", cert: "assets/sih_internal_2026.webp" },
     { name: "KrackHack", note: "GDG IIT Mandi · 48 hours", cert: "assets/krackhack_iit_mandi.webp" },
     { name: "Technovision 2026", note: "CodeCraft 2.0", cert: "assets/technovision_2026.webp" },
-    { name: "DUHacks 5.0", note: "" },
-    { name: "Hackxios 2K25", note: "29 Dec 2025 · Team Innovatex", cert: "assets/hackxios_2k25.webp" },
-    { name: "Sui Overflow 2026", note: "2026" },
-    { name: "SATH 2026 paper presentation", note: "Conference · Sep to Oct 2026", cert: "assets/conference_presentation.webp" },
+    { name: "HackXios 2K25", note: "29 Dec 2025 · Team Innovatex", cert: "assets/hackxios_2k25.webp" },
+    /* No line about what was built yet, so these stay off the page. Delete the
+       flag once there is a note and a result to show. */
+    { name: "DUHacks 5.0", note: "", hidden: true },
+    { name: "Sui Overflow 2026", note: "2026", hidden: true }
+  ],
+
+  /* The courses sit in their own list under the hackathons. */
+  courses: [
     { name: "Google Cloud and Generative AI Foundation", note: "GDG on Campus · Oct 2025", cert: "assets/google_cloud_genai.webp" },
     { name: "Design and Analysis of Algorithms", note: "NPTEL, IIT Madras · 2026", cert: "assets/nptel_daa.webp" }
   ],
@@ -367,7 +371,7 @@ window.DATA = {
       note: "Paper presentation · six authors",
       feature: true,
       image: "assets/conference_presentation.webp",
-      imageAlt: "Certificate of presentation for the integrated railway maintenance block bundling paper at SATH 2026"
+      imageAlt: "Certificate of presentation for the integrated railway maintenance block bundling paper"
     },
     {
       kind: "Course",

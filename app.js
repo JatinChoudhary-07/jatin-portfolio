@@ -113,10 +113,11 @@
       .join('');
   }
 
-  /* ---------- hackathons and certificates ---------- */
-  const hacks = $('#hack-list');
-  if (hacks && Array.isArray(D.hackathons)) {
-    hacks.innerHTML = D.hackathons
+  /* ---------- hackathons and courses ---------- */
+  const renderCredentials = (listEl, rows) => {
+    if (!listEl || !Array.isArray(rows)) return;
+    listEl.innerHTML = rows
+      .filter((h) => !h.hidden)
       .map((h, i) => {
         const certIndex = h.cert ? certIndexBySrc.get(h.cert) : undefined;
         const open = Number.isInteger(certIndex) ? ` data-cert-open="${certIndex}"` : '';
@@ -144,7 +145,10 @@
         </li>`;
       })
       .join('');
-  }
+  };
+
+  renderCredentials($('#hack-list'), D.hackathons);
+  renderCredentials($('#course-list'), D.courses);
 
   /* ---------- lightbox: the certificate previews open it ---------- */
   const lightbox = $('#lightbox');
