@@ -152,30 +152,6 @@ window.DATA = {
      that clear: the contribution was interface design, not the whole product. */
   design: [
     {
-      kind: "Product UI",
-      title: "KrayaSetu",
-      subtitle: "Scheduling console",
-      summary:
-        "The dashboard from KrayaSetu: a corridor timeline, conflict markers and a block inspector. Layouts in Figma, built with React and DHTMLX Gantt, then written up as a case study.",
-      tags: ["Figma", "React", "Gantt", "Case study"],
-      image: "assets/krayasetu-gantt.webp",
-      imageAlt: "KrayaSetu dashboard showing the corridor timeline and block inspector",
-      link: "krayasetu.html",
-      action: "Case study"
-    },
-    {
-      kind: "Product UI",
-      title: "CORE",
-      subtitle: "Three roles, one system",
-      summary:
-        "Students, faculty and administrators see different screens built from the same components, so a new page borrows what already exists instead of starting again.",
-      tags: ["Figma", "HTML/CSS", "Firebase"],
-      mark: "CORE",
-      link: "https://aegis-protocol-bd795.web.app",
-      action: "Live app",
-      external: true
-    },
-    {
       kind: "UI design, Xenon Media",
       title: "PRISM",
       subtitle: "AR smart glasses concept",

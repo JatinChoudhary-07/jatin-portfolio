@@ -961,7 +961,7 @@ html.js body.is-loading { overflow: hidden; }
   padding: 22px 24px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
+  background: linear-gradient(180deg, rgba(23, 20, 50, 0.88), rgba(9, 7, 26, 0.82));
 }
 .interest__n {
   display: block;
@@ -1664,7 +1664,7 @@ html.js body.is-loading { overflow: hidden; }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  background: linear-gradient(180deg, rgba(23, 20, 50, 0.9), rgba(9, 7, 26, 0.84));
   transition: transform 0.3s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
 .dcase:hover {
@@ -2182,13 +2182,18 @@ html.js .reveal.is-in { opacity: 1; }
 /* ---------- glass ----------
    A frosted surface over the scene: the starfield still reads through it,
    but the copy sits on a panel instead of fighting the sky. */
+/* the starfield showed straight through the copy, so these panels are a
+   denser tint of the same glass: still translucent and blurred at the edge,
+   but the text sits on a surface rather than on the sky */
 .card:not(.card--world),
+.dcase,
+.interest,
 .tl-card,
 .edu__card,
 .form,
 .dlg,
 .paper__card {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025));
+  background: linear-gradient(160deg, rgba(23, 20, 50, 0.9), rgba(9, 7, 26, 0.84));
   -webkit-backdrop-filter: blur(18px) saturate(150%);
   backdrop-filter: blur(18px) saturate(150%);
   border-color: rgba(255, 255, 255, 0.14);
@@ -2209,6 +2214,8 @@ html.js .reveal.is-in { opacity: 1; }
 @media (max-width: 760px) {
   /* a blanket blur over the WebGL canvas is expensive on phone GPUs */
   .card:not(.card--world),
+  .dcase,
+  .interest,
   .tl-card,
   .edu__card,
   .form,
@@ -2219,11 +2226,13 @@ html.js .reveal.is-in { opacity: 1; }
     backdrop-filter: none;
   }
   .card:not(.card--world),
+  .dcase,
+  .interest,
   .tl-card,
   .edu__card,
   .form,
   .paper__card {
-    background: linear-gradient(160deg, rgba(16, 14, 36, 0.86), rgba(9, 8, 24, 0.72));
+    background: linear-gradient(160deg, rgba(23, 20, 50, 0.94), rgba(9, 7, 26, 0.88));
   }
   .nav { background: rgba(7, 5, 26, 0.88); }
 }

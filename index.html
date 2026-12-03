@@ -55,7 +55,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
   <!-- bump ?v= on every deploy: GitHub Pages caches these for 10 minutes, and
        a stale stylesheet next to fresh markup renders the page unstyled -->
-  <link rel="stylesheet" href="styles.css?v=20261203k" />
+  <link rel="stylesheet" href="styles.css?v=20261203l" />
 
   <script type="importmap">
     {
@@ -484,30 +484,9 @@
           <h2>Design</h2>
           <p class="sec-sub">Interfaces, design systems and graphics, the work that happens before the code.</p>
         </header>
-        <!-- Static copy of data.design. Keep the two in step. -->
+        <!-- Static copy of data.design, the five Xenon Media pieces.
+             Keep the two in step. -->
         <div class="design" id="design-grid">
-          <article class="dcase reveal">
-            <div class="dcase__shot"><img src="assets/krayasetu-gantt.webp" alt="KrayaSetu dashboard showing the corridor timeline and block inspector" loading="lazy" decoding="async" /></div>
-            <div class="dcase__body">
-              <p class="dcase__kind mono">Product UI</p>
-              <h3 class="dcase__title">KrayaSetu</h3>
-              <p class="dcase__sub">Scheduling console</p>
-              <p class="dcase__desc">The dashboard from KrayaSetu: a corridor timeline, conflict markers and a block inspector. Layouts in Figma, built with React and DHTMLX Gantt, then written up as a case study.</p>
-              <ul class="chips"><li class="chip">Figma</li><li class="chip">React</li><li class="chip">Gantt</li><li class="chip">Case study</li></ul>
-              <a class="link" href="krayasetu.html">Case study <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-          <article class="dcase reveal">
-            <div class="dcase__shot dcase__shot--type" aria-hidden="true"><span>CORE</span></div>
-            <div class="dcase__body">
-              <p class="dcase__kind mono">Product UI</p>
-              <h3 class="dcase__title">CORE</h3>
-              <p class="dcase__sub">Three roles, one system</p>
-              <p class="dcase__desc">Students, faculty and administrators see different screens built from the same components, so a new page borrows what already exists instead of starting again.</p>
-              <ul class="chips"><li class="chip">Figma</li><li class="chip">HTML/CSS</li><li class="chip">Firebase</li></ul>
-              <a class="link" href="https://aegis-protocol-bd795.web.app" target="_blank" rel="noopener">Live app <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
           <article class="dcase reveal">
             <div class="dcase__shot"><img src="assets/design-prism.webp" alt="PRISM smart glasses concept with player, weather and time widgets floating around a portrait" loading="lazy" decoding="async" /></div>
             <div class="dcase__body">
@@ -806,9 +785,9 @@
     <p class="noscript">JavaScript is off. Everything written here is readable without it, only the 3D planet views, the skill filter and the image viewer need it.</p>
   </noscript>
 
-  <script src="data.js?v=20261203k"></script>
-  <script src="app.js?v=20261203k"></script>
-  <script src="effects.js?v=20261203k"></script>
+  <script src="data.js?v=20261203l"></script>
+  <script src="app.js?v=20261203l"></script>
+  <script src="effects.js?v=20261203l"></script>
   <!-- The 3D scene is the one heavy download here, so it is fetched after the
        content and skipped outright on the still version. -->
   <script>
@@ -820,7 +799,7 @@
       }
       var scene = document.createElement('script');
       scene.type = 'module';
-      scene.src = 'sky.js?v=20261203k';
+      scene.src = 'sky.js?v=20261203l';
       document.body.appendChild(scene);
     })();
   </script>
