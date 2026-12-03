@@ -27,7 +27,7 @@
   const certShots = certsWithImage.map((c) => ({
     src: c.image,
     alt: c.imageAlt || c.title,
-    caption: `${c.title} · ${c.issuer}`
+    caption: `${c.event || c.title} · ${c.meta}`
   }));
   const certIndexBySrc = new Map(certsWithImage.map((c, i) => [c.image, i]));
 
@@ -133,7 +133,7 @@
       .join('');
   }
 
-  /* ---------- lightbox: gallery tiles and certificates share it ---------- */
+  /* ---------- lightbox: beyond code cards and certificates share it ---------- */
   const lightbox = $('#lightbox');
   const bigImg = $('#lightbox-img');
   const capEl = $('#lightbox-cap');
@@ -181,46 +181,71 @@
     });
   }
 
-  /* ---------- gallery (filterable) ---------- */
-  const galleryGrid = $('#gallery-grid');
-  const galleryCats = $('#gallery-cats');
-  const shots = Array.isArray(D.gallery) ? D.gallery : [];
+  /* ---------- beyond code (one wall of photos, the pills filter it) ---------- */
+  const beyondTabs = $('#beyond-tabs');
+  const beyondGrid = $('#beyond-grid');
+  const beyondBlurb = $('#beyond-blurb');
+  const beyondData = D.beyond && Array.isArray(D.beyond.tabs) ? D.beyond.tabs : [];
 
-  if (galleryGrid && shots.length) {
-    const paintTiles = (cat) => {
-      const list = cat && cat !== 'All' ? shots.filter((shot) => (shot.cat || 'Other') === cat) : shots;
-      galleryGrid.innerHTML = list
-        .map(
-          (shot) => `
-        <button class="tile" type="button" data-index="${shots.indexOf(shot)}">
-          <img src="${esc(shot.src)}" alt="${esc(shot.alt)}" loading="lazy" decoding="async" />
-          <span class="tile__cap">${esc(shot.caption)}</span>
-        </button>`
-        )
-        .join('');
-    };
+  const shotOf = (item) => ({
+    src: item.src,
+    alt: item.alt || item.caption || '',
+    caption: item.caption || ''
+  });
 
-    paintTiles('All');
+  /* one flat list in render order, so the lightbox arrows walk the whole wall */
+  const beyondShots = [];
+  beyondData.forEach((tab) => {
+    (tab.items || []).forEach((item) => beyondShots.push(shotOf(item)));
+  });
 
-    if (galleryCats) {
-      const cats = ['All', ...new Set(shots.map((shot) => shot.cat || 'Other'))];
-      galleryCats.innerHTML = cats
-        .map(
-          (cat, i) =>
-            `<button class="tab" type="button" aria-pressed="${i === 0}" data-cat="${esc(cat)}"><i class="tab__dot" aria-hidden="true"></i>${esc(cat)}</button>`
-        )
-        .join('');
-      galleryCats.addEventListener('click', (event) => {
-        const button = event.target.closest('.tab');
-        if (!button) return;
-        galleryCats.querySelectorAll('.tab').forEach((tab) => tab.setAttribute('aria-pressed', String(tab === button)));
-        paintTiles(button.dataset.cat);
+  if (beyondTabs && beyondGrid && beyondData.length) {
+    const pad = (n) => String(n).padStart(2, '0');
+    const groups = [{ label: 'All', count: beyondShots.length }].concat(
+      beyondData.map((tab) => ({ label: tab.label, count: (tab.items || []).length }))
+    );
+
+    beyondTabs.innerHTML = groups
+      .map(
+        (g, i) =>
+          `<button class="tab" type="button" data-photo-filter="${esc(g.label)}" aria-pressed="${i === 0}">${esc(
+            g.label
+          )} <span class="tab__n">${pad(g.count)}</span></button>`
+      )
+      .join('');
+
+    let at = 0;
+    const tiles = [];
+    beyondData.forEach((tab) => {
+      (tab.items || []).forEach((item) => {
+        const index = at++;
+        tiles.push(`<button class="shot" type="button" data-beyond="${index}" data-group="${esc(
+          tab.label
+        )}" aria-label="Open image: ${esc(item.caption || item.alt || '')}">
+            <img src="${esc(item.src)}" alt="${esc(item.alt || item.caption || '')}" width="1200" height="900" loading="lazy" decoding="async" />
+            <span class="shot__n mono" aria-hidden="true">${pad(index + 1)}</span>
+            <span class="shot__cap">${esc(item.caption || '')}</span>
+          </button>`);
       });
-    }
+    });
+    beyondGrid.innerHTML = tiles.join('');
 
-    galleryGrid.addEventListener('click', (event) => {
-      const tile = event.target.closest('.tile');
-      if (tile) openLightbox(shots, Number(tile.dataset.index));
+    beyondTabs.addEventListener('click', (event) => {
+      const button = event.target.closest('.tab');
+      if (!button) return;
+      const filter = button.dataset.photoFilter;
+      const group = beyondData.find((tab) => tab.label === filter);
+      if (beyondBlurb) beyondBlurb.textContent = group ? group.blurb : D.beyond.blurb || '';
+      beyondTabs.querySelectorAll('.tab').forEach((tab) => tab.setAttribute('aria-pressed', String(tab === button)));
+      beyondGrid.querySelectorAll('.shot').forEach((shot) => {
+        shot.hidden = filter !== 'All' && shot.dataset.group !== filter;
+      });
+    });
+
+    document.addEventListener('click', (event) => {
+      const trigger = event.target.closest('[data-beyond]');
+      if (!trigger) return;
+      openLightbox(beyondShots, Number(trigger.dataset.beyond));
     });
   }
 
@@ -322,29 +347,33 @@
   const certs = $('#certs-grid');
   if (certs) {
     certs.innerHTML = D.certifications
-      .map((c) => {
-        const shotIndex = certsWithImage.indexOf(c);
-        return `
-        <article class="card cert reveal">
-          ${
-            c.image
-              ? `<a class="cert__thumb" href="${esc(c.image)}" target="_blank" rel="noopener"${
-                  shotIndex >= 0 ? ` data-cert-open="${shotIndex}"` : ''
-                } aria-label="Open the certificate: ${esc(c.title)}">
-                  <img src="${esc(c.image)}" alt="${esc(c.imageAlt || c.title)}" loading="lazy" decoding="async" />
-                  <span class="cert__zoom">View <span aria-hidden="true">↗</span></span>
-                </a>`
-              : ''
-          }
-          <p class="cert__issuer"><span class="cert__kind mono">${esc(c.kind || 'Credential')}</span>${esc(c.issuer)}</p>
-          <h3>${esc(c.title)}</h3>
-          <p>${esc(c.summary)}</p>
-          <div class="cert__meta">
-            <span>${esc(c.meta)}</span>
-            <span>${esc(c.note || '')}</span>
+      .map(
+        (c, index) => `
+        <article class="card cert${c.feature ? ' cert--feature' : ''} reveal">
+          <button class="cert__thumb" type="button" data-cert-open="${index}" aria-label="Open the certificate: ${esc(c.title)}">
+            <img src="${esc(c.image)}" alt="${esc(c.imageAlt || c.title)}" width="1200" height="900" loading="lazy" decoding="async" />
+            <span class="cert__hint mono" aria-hidden="true">Open scan</span>
+            <span class="cert__over">
+              <span class="cert__over-name">${esc(c.event || c.title)}</span>
+              <span class="cert__over-date mono">${esc(c.meta)}</span>
+            </span>
+          </button>
+          <div class="cert__body">
+            <p class="cert__kind mono">${esc(c.kind || 'Credential')}</p>
+            <h3>${esc(c.title)}</h3>
+            <p class="cert__issuer">${esc(c.issuer)}</p>
+            <p class="cert__summary">${esc(c.summary)}</p>
+            ${
+              c.verify
+                ? `<a class="cert__verify mono" href="${esc(c.verify.href)}" target="_blank" rel="noopener">${esc(
+                    c.verify.label
+                  )} <span aria-hidden="true">↗</span></a>`
+                : ''
+            }
+            <p class="cert__meta"><span>${esc(c.meta)}</span><span>${esc(c.note || '')}</span></p>
           </div>
-        </article>`;
-      })
+        </article>`
+      )
       .join('');
   }
 

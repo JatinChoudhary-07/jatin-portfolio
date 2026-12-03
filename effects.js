@@ -8,6 +8,10 @@
   const root = document.documentElement;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  /* Set in index.html: the still version for low end devices, ?lite=1 or
+     reduced motion. Nothing below loops, downloads or follows the pointer. */
+  const lite = !!window.SITE_LITE;
+  if (lite) document.body.classList.add('no-webgl');
 
   const lerp = (a, b, t) => a + (b - a) * t;
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -26,7 +30,7 @@
      The real scroll position still moves, so sticky, anchors and the
      scrollbar keep working; the wheel just gets eased into place. */
   const smooth = {
-    enabled: finePointer && !reduceMotion,
+    enabled: finePointer && !reduceMotion && !lite,
     target: 0,
     current: 0,
     ease: 0.11,
@@ -121,7 +125,7 @@
   });
 
   /* ---------- cursor: brackets that lock onto whatever you point at ---------- */
-  if (finePointer && !reduceMotion) {
+  if (finePointer && !reduceMotion && !lite) {
     const dot = document.getElementById('cursor-dot');
     const reticle = document.getElementById('reticle');
 
@@ -206,7 +210,7 @@
     if (heroInner) heroInner.classList.add('is-lit');
   };
 
-  if (!preloader || reduceMotion) {
+  if (!preloader || reduceMotion || lite) {
     if (preloader) preloader.remove();
     finishBoot();
   } else {
@@ -319,7 +323,7 @@
   };
 
   /* ---------- card tilt + spotlight ---------- */
-  if (finePointer && !reduceMotion) {
+  if (finePointer && !reduceMotion && !lite) {
     document.querySelectorAll('.card').forEach((card) => {
       card.addEventListener(
         'pointermove',
@@ -434,7 +438,15 @@
 
     let visible = true;
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }, { rootMargin: '10% 0px' }).observe(sphere);
+      new IntersectionObserver(
+        (entries) => {
+          visible = entries[0].isIntersecting;
+          // The still version has no loop, so a sphere scrolling into view
+          // has to place its tags here or they all stack in one corner.
+          if (visible && lite) renderCloud();
+        },
+        { rootMargin: '10% 0px' }
+      ).observe(sphere);
     }
 
     renderCloud = () => {
@@ -560,7 +572,7 @@
   const tagline = document.getElementById('tagline');
   const lines = (D.identity && D.identity.taglines) || [];
   if (tagline && lines.length > 1) {
-    if (reduceMotion) {
+    if (reduceMotion || lite) {
       tagline.textContent = lines[0];
     } else {
       let lineIndex = 0;
@@ -617,5 +629,63 @@
     requestAnimationFrame(tick);
   }
 
-  requestAnimationFrame(tick);
+  if (lite) {
+    /* The still version has no loop. Reveals land through an observer, the
+       scroll read updates once per frame only while scrolling, and the sphere
+       draws when it changes instead of sixty times a second. */
+    const revealNow = (el) => el.classList.add('is-in');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            revealNow(entry.target);
+            io.unobserve(entry.target);
+          });
+        },
+        { rootMargin: '0px 0px -8% 0px' }
+      );
+      pending.forEach((el) => io.observe(el));
+      pending = [];
+    } else {
+      pending.forEach(revealNow);
+      pending = [];
+    }
+
+    /* A filter click changes the sphere's data-filter and nothing else in the
+       loop; without this the labels keep their old dimming. */
+    if ('MutationObserver' in window) {
+      new MutationObserver(() => renderCloud()).observe(sphere, {
+        attributes: true,
+        attributeFilter: ['data-filter']
+      });
+    }
+
+    let queued = 0;
+    const applyScroll = () => {
+      queued = 0;
+      state.scrollY = window.scrollY;
+      const max = maxScroll();
+      state.progress = max > 0 ? clamp01(state.scrollY / max) : 0;
+      root.style.setProperty('--p', state.progress.toFixed(4));
+
+      if (hero) {
+        const box = hero.getBoundingClientRect();
+        const out = clamp01(-box.top / Math.max(1, box.height - window.innerHeight));
+        root.style.setProperty('--hero-out', out.toFixed(4));
+      }
+
+      renderCloud();
+    };
+
+    const requestScroll = () => {
+      if (!queued) queued = requestAnimationFrame(applyScroll);
+    };
+
+    window.addEventListener('scroll', requestScroll, { passive: true });
+    window.addEventListener('resize', requestScroll, { passive: true });
+    applyScroll();
+  } else {
+    requestAnimationFrame(tick);
+  }
 })();

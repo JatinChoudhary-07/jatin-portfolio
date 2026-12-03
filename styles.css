@@ -881,52 +881,114 @@ html.js body.is-loading { overflow: hidden; }
 }
 .hack__cert:hover { border-bottom-color: var(--accent-2); }
 
-/* ---------- gallery ---------- */
+/* ---------- beyond code ---------- */
 
-.gallery__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 14px;
+/* one wall of photos: the filter only hides tiles, nothing is behind a second click */
+.tabs.beyond__tabs { justify-content: flex-start; margin: 0 0 12px; gap: 6px; }
+.beyond__tabs .tab { min-height: 34px; padding: 0.35rem 0.85rem; font-size: 0.64rem; }
+.beyond__tabs .tab__n { font-size: 0.54rem; letter-spacing: 0.1em; opacity: 0.55; }
+.beyond__tabs .tab[aria-pressed="true"] .tab__n { opacity: 0.75; }
+.beyond__blurb {
+  margin: 0 0 18px;
+  padding-bottom: 14px;
+  max-width: 62ch;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.94rem;
 }
-.gallery__cats { justify-content: flex-start; margin: 0 0 18px; }
-.tile {
+
+.beyond__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+/* an image tile: rounded, clipped, numbered, with a soft blue glow on hover */
+.shot {
   position: relative;
   display: block;
+  width: 100%;
+  margin: 0;
   padding: 0;
   aspect-ratio: 4 / 3;
   border: 1px solid var(--line);
   border-radius: 14px;
   overflow: hidden;
   background: #0b1024;
+  font: inherit;
+  color: inherit;
   cursor: zoom-in;
-  transition: transform 0.35s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
-.tile img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+.shot[hidden] { display: none; }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shot:hover,
+.shot:focus-visible {
+  border-color: rgba(63, 232, 255, 0.42);
+  box-shadow: 0 26px 56px -30px rgba(63, 232, 255, 0.6);
 }
-.tile:hover { border-color: rgba(63, 232, 255, 0.38); box-shadow: 0 24px 50px -34px rgba(63, 232, 255, 0.5); }
-.tile:hover img { transform: scale(1.06); }
-.tile__cap {
+.shot:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+
+.shot__n {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(4, 6, 20, 0.58);
+  color: #dfe9ff;
+  font-size: 0.5rem;
+  letter-spacing: 0.14em;
+}
+
+/* the caption sits over the image and fades in */
+.shot__cap {
   position: absolute;
   inset: auto 0 0;
-  padding: 26px 12px 10px;
-  text-align: left;
+  padding: 30px 12px 11px;
   font-family: var(--mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.14em;
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
   text-transform: uppercase;
+  text-align: left;
   color: #eef4ff;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
-  background: linear-gradient(
-    180deg,
-    rgba(4, 6, 20, 0) 0%,
-    rgba(4, 6, 20, 0.58) 46%,
-    rgba(4, 6, 20, 0.93) 100%
-  );
+  background: linear-gradient(180deg, rgba(4, 6, 20, 0) 0%, rgba(4, 6, 20, 0.6) 46%, rgba(4, 6, 20, 0.94) 100%);
+  opacity: 0;
+}
+.shot:hover .shot__cap,
+.shot:focus-visible .shot__cap { opacity: 1; }
+
+/* no hover to rely on, so the captions are simply visible */
+@media (hover: none) {
+  .shot__cap { opacity: 1; }
+}
+
+@media (max-width: 980px) {
+  .beyond__grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+}
+@media (max-width: 640px) {
+  .beyond__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .beyond__blurb { font-size: 0.9rem; }
+}
+
+/* every bit of motion, off for anyone who asks for less */
+@media (prefers-reduced-motion: no-preference) {
+  .shot img {
+    transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1), filter 0.5s ease;
+  }
+  .shot:hover img,
+  .shot:focus-visible img { transform: scale(1.06); filter: brightness(1.08); }
+  .shot__cap { transition: opacity 0.5s ease; }
+
+  .cert__thumb img {
+    transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1), filter 0.5s ease;
+  }
+  .cert__thumb:hover img,
+  .cert__thumb:focus-visible img { transform: scale(1.05); filter: brightness(1.08); }
+  .cert__over { transition: opacity 0.5s ease; }
 }
 
 /* the viewer */
@@ -1690,88 +1752,58 @@ html.js body.is-loading { overflow: hidden; }
 
 /* ---------- certifications ---------- */
 
-.cert {
+/* a full width banner for the conference paper, then a steady grid of scans */
+.certs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.card.cert {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 24px;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
   border-radius: var(--radius);
   border: 1px solid var(--line);
   background:
     radial-gradient(420px 160px at 100% 0%, rgba(124, 92, 255, 0.14), transparent 70%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  transition: border-color 0.4s ease;
 }
-.cert__issuer {
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--accent-2);
-  opacity: 0.85;
-}
-.cert h3 {
-  font-family: var(--display);
-  font-size: 1.3rem;
-  font-weight: 400;
-  line-height: 1.3;
-}
-.cert p { font-size: 0.94rem; color: var(--muted); }
-.cert__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  align-items: center;
-  margin-top: auto;
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--dim);
-}
+.card.cert:hover { border-color: rgba(63, 232, 255, 0.3); }
 
-/* certificate cards carry a scan above the text, bled to the card edges */
-.card.cert { overflow: hidden; }
+/* the scan: a fixed ratio, so every card in a row lines up */
 .cert__thumb {
   position: relative;
   display: block;
-  margin: -24px -24px 8px;
-  aspect-ratio: 3 / 2;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
+  border: 0;
   border-bottom: 1px solid var(--line);
   background: #0b1024;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: zoom-in;
 }
-.cert__thumb img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.cert__thumb:hover img { transform: scale(1.03); }
-.cert__zoom {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(4, 6, 20, 0.72);
-  font-family: var(--mono);
-  font-size: 0.56rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #eef4ff;
-}
-.cert__issuer {
+.cert__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cert__thumb:focus-visible { outline: 2px solid var(--accent-2); outline-offset: -3px; }
+
+.cert__body {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
+  flex: 1;
+  flex-direction: column;
   gap: 8px;
+  padding: 16px 18px 18px;
 }
 .cert__kind {
+  align-self: flex-start;
   padding: 3px 8px;
   border-radius: 999px;
   border: 1px solid rgba(63, 232, 255, 0.32);
@@ -1779,8 +1811,127 @@ html.js body.is-loading { overflow: hidden; }
   color: var(--accent-2);
   letter-spacing: 0.12em;
   font-size: 0.54rem;
+  text-transform: uppercase;
+}
+.cert__issuer {
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+}
+.cert h3 {
+  font-family: var(--display);
+  font-size: 1.08rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+.cert__summary { font-size: 0.86rem; line-height: 1.55; color: var(--muted); }
+.cert__verify {
+  align-self: flex-start;
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  border-bottom: 1px solid rgba(63, 232, 255, 0.28);
+  padding-bottom: 1px;
+}
+.cert__verify:hover { border-bottom-color: var(--accent-2); }
+.cert__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin: auto 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: var(--mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
 }
 .cert__meta span + span { color: rgba(255, 255, 255, 0.34); }
+
+/* the event name and date rise out of the scan on hover */
+.cert__over {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 16px;
+  background: linear-gradient(180deg, rgba(4, 6, 20, 0.08) 32%, rgba(4, 6, 20, 0.92) 100%);
+  opacity: 0;
+}
+.cert__over-name {
+  font-family: var(--display);
+  font-size: 0.98rem;
+  line-height: 1.25;
+  color: #f2f7ff;
+}
+.cert__over-date {
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+.cert__hint {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(4, 6, 20, 0.6);
+  color: #dbe7ff;
+  font-size: 0.5rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.cert__thumb:hover .cert__over,
+.cert__thumb:focus-visible .cert__over,
+.cert__thumb:hover .cert__hint,
+.cert__thumb:focus-visible .cert__hint { opacity: 1; }
+
+/* the featured paper: scan on the left, the write up on the right */
+.card.cert--feature {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+.cert--feature .cert__thumb {
+  aspect-ratio: auto;
+  height: 100%;
+  min-height: 300px;
+  border-bottom: 0;
+  border-right: 1px solid var(--line);
+}
+.cert--feature .cert__body { justify-content: center; gap: 10px; padding: 26px 28px; }
+.cert--feature h3 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); }
+.cert--feature .cert__summary { font-size: 0.92rem; max-width: 46ch; }
+
+@media (max-width: 1080px) {
+  .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .certs { grid-template-columns: minmax(0, 1fr); }
+  .card.cert--feature { grid-template-columns: minmax(0, 1fr); }
+  .cert--feature .cert__thumb {
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .cert--feature .cert__body { padding: 18px; }
+}
 
 /* ---------- profiles ---------- */
 
@@ -2262,4 +2413,56 @@ html:not(.js) .tabs {
 }
 
 html:not(.js) .skills__panel { display: block; }
-html:not(.js) .gallery__grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+/* ---------- the still version ----------
+   `html.is-lite` is set in index.html for devices that report four or fewer
+   cores, little memory, save-data or reduced motion, and by ?lite=1. It drops
+   the layers that cost the most and keeps every word, still readable. */
+
+html.is-lite #sky,
+html.is-lite .haze,
+html.is-lite .preloader,
+html.is-lite .cursor-dot,
+html.is-lite .reticle,
+html.is-lite .scroll-rail,
+html.is-lite .caret {
+  display: none;
+}
+
+html.is-lite body.is-loading { overflow: auto; }
+
+html.is-lite .card:not(.card--world),
+html.is-lite .tl-card,
+html.is-lite .edu__card,
+html.is-lite .form,
+html.is-lite .dlg,
+html.is-lite .paper__card,
+html.is-lite .nav {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html.is-lite .card:not(.card--world),
+html.is-lite .tl-card,
+html.is-lite .edu__card,
+html.is-lite .form,
+html.is-lite .paper__card {
+  background: linear-gradient(160deg, rgba(16, 14, 36, 0.9), rgba(9, 8, 24, 0.82));
+}
+
+html.is-lite .nav { background: rgba(7, 5, 26, 0.94); }
+
+/* a still page should not animate while you read it */
+html.is-lite *,
+html.is-lite *::before,
+html.is-lite *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+}
+
+html.is-lite .reveal { transition: none; }
+html.is-lite .reveal:not(.is-in),
+html.is-lite .split-line > span {
+  opacity: 1;
+  transform: none;
+}

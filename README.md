@@ -16,12 +16,12 @@ A single-page, mission-control themed portfolio. Plain HTML, CSS and JavaScript;
 | `krayasetu.html` | Standalone case study for KrayaSetu — problem, constraints, architecture, screenshot, decisions |
 | `case.css` | Styles used only by the case study page |
 | `docs/` | Ready-to-publish GitHub profile README and a short post on the scheduler |
-| `assets/` | Portrait, desk, manuscript page, hero backdrop, KrayaSetu dashboard capture, certificate scans (`cert-*.webp`) |
+| `assets/` | Portrait, desk, manuscript page, hero backdrop, KrayaSetu dashboard capture, seven certificate scans and the Beyond code photos |
 
 ## Nothing is rendered only by JavaScript
 
 Every section — about, experience, education, hackathons, all six project cards with their
-descriptions and links, the paper, all 36 skills, certifications, gallery, profiles and contact —
+descriptions and links, the paper, all 36 skills, certifications, beyond code, profiles and contact —
 has its finished markup written into `index.html`. `app.js` re-renders the same strings over it for
 visitors with JavaScript, and `styles.css` hides the script-only pieces (`html:not(.js)` rules) so
 the page still reads with JS off, for a crawler, or for a preview bot.
@@ -34,19 +34,22 @@ search engines and no-JS visitors see.
 Everything visible is in `data.js`. To add a project, append to `projects` with `category`, `status`, `title`,
 `description`, `tech[]`, `world`, `live` and `source` (leave `live` empty for repos without a deployment).
 
-**Certificates:** append to `certifications` with `kind` (`Course`, `Hackathon`, `Competition`, `Publication`,
-`Sport`), `title`, `issuer`, `meta`, `summary`, `note` and the scan as `image` + `imageAlt`. The cards are ordered
-as the array is, newest first, and clicking any scan opens the lightbox over all of them. A hackathon row in
-`hackathons` shows a "Certificate" link when it has a `cert` pointing at the same file.
+**Certificates:** append to `certifications` with `kind`, `title`, `event` (shown over the scan on hover), `issuer`,
+`meta` (the date), `summary`, `note`, the scan as `image` + `imageAlt`, and `feature: true` on the one card that
+should open the grid as a full width banner, with the scan on the left and the write up beside it. Add `verify: { href, label }` for a certificate with a verification page. Scans are 4:3
+WebP, cropped to the paper; sideways photos are rotated upright before slicing. A hackathon row in `hackathons`
+shows a "Certificate" link when it has a `cert` pointing at the same file.
 
 **Design:** append to `design` with `kind`, `title`, `subtitle`, `summary`, `tags[]` and either `image` or a
 `mark` (a wordmark drawn over a gradient poster, used when there is no screenshot). `link` + `action` add the
 closing link; set `external: true` for links that leave the site.
 
-**Beyond code (the gallery):** every entry needs a `cat` (`Me`, `Studio`, `Sport`, `Design`, `Campus`, `Gaming`, …).
-The filter row is built from the categories present, so adding `/assets/gaming-01.webp` with `cat: "Gaming"`
-adds a Gaming chip by itself. Certificates live in the grid above rather than in the gallery, so the two do not
-repeat each other.
+**Beyond code:** `beyond.blurb` is the line under the filter pills. `beyond.tabs` holds one entry per group, with
+`id`, `label`, `blurb` and `items`; an item is `src`, `alt` and a one line `caption`. Every photo from every group
+sits on one wall as a small 4:3 tile, five to a row and two on a phone, and the pills above only hide the tiles that
+do not match, so no photo is behind a second click. "All" is on by default and a click opens the lightbox over
+every photo in order. Every image is a 4:3 WebP under 150 KB, lazy loaded, with a caption that fades in on hover
+and stays visible on touch screens. Certificates live in the grid above, so the two never repeat.
 
 `world` picks the planet palette rendered in that card's window. The specs live in `sky.js` under `WORLDS`
 (`krayasetu`, `core`, `codefluent`, `sync75`, `galactic`, `library`). Reuse an existing key or add one.
@@ -87,3 +90,9 @@ After you have a live URL, add it back to `index.html` as `<link rel="canonical"
   but the first load needs network access for that module. If it never arrives, `effects.js` adds `no-webgl` and the
   CSS fallback art takes over.
 - Motion respects `prefers-reduced-motion`: no launch, no inertial scroll, no sphere spin, and no tilt.
+- **Low end devices get a still version.** `index.html` sets `html.is-lite` when the device reports four or
+  fewer cores, 4 GB or less memory, save-data, or prefers reduced motion; `?lite=1` and `?full=1` force either
+  version so the two can be compared side by side. In the still version `sky.js` is never downloaded, there is
+  no launch sequence, no inertial wheel, no custom cursor and no animation loop: reveals land through an
+  observer and the skill sphere redraws on scroll or filter instead of every frame. `styles.css` also drops
+  every backdrop blur and the decorative haze there.

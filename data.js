@@ -35,6 +35,18 @@ window.DATA = {
 
   experience: [
     {
+      company: "SATI Coding Club",
+      role: "Core Member",
+      start: "Aug 2025",
+      end: "Present",
+      location: "Vidisha",
+      bullets: [
+        "Run weekly problem solving sessions with the club's core team, write contest problem sets and keep the shared DSA roadmap that new members work through.",
+        "Mentor first year members through their opening 100 problems and brief the club on the format before every contest."
+      ],
+      tech: ["C++", "Python", "DSA", "Mentoring"]
+    },
+    {
       company: "Xenon Media India",
       role: "Junior UI/UX Designer",
       start: "Oct 2025",
@@ -225,144 +237,206 @@ window.DATA = {
   ],
 
   hackathons: [
-    { name: "Smart India Hackathon", note: "Internal round · 2026", cert: "assets/cert-sih.webp" },
-    { name: "KrackHack", note: "GDG IIT Mandi · 48 hours", cert: "assets/cert-krackhack.webp" },
-    { name: "Technovision 2026", note: "CodeCraft 2.0", cert: "assets/cert-technovision.webp" },
+    { name: "Smart India Hackathon", note: "Internal round · 2026", cert: "assets/sih_internal_2026.webp" },
+    { name: "KrackHack", note: "GDG IIT Mandi · 48 hours", cert: "assets/krackhack_iit_mandi.webp" },
+    { name: "Technovision 2026", note: "CodeCraft 2.0", cert: "assets/technovision_2026.webp" },
     { name: "DUHacks 5.0", note: "" },
-    { name: "Hackxios 2K25", note: "29 Dec 2025 · Team Innovatex", cert: "assets/cert-hackxios.webp" },
+    { name: "Hackxios 2K25", note: "29 Dec 2025 · Team Innovatex", cert: "assets/hackxios_2k25.webp" },
     { name: "Sui Overflow 2026", note: "2026" }
   ],
 
-  /* Each entry gets a `cat` — the gallery filter builds itself from these. */
-  gallery: [
-    {
-      src: "assets/portrait.webp",
-      alt: "Portrait of Jatin Choudhary",
-      caption: "Portrait",
-      cat: "Me"
-    },
-    {
-      src: "assets/desk.webp",
-      alt: "The desk at night: posters on the wall, laptop open, monitor glowing blue",
-      caption: "The desk, after hours",
-      cat: "Studio"
-    },
-    {
-      src: "assets/cert-football.webp",
-      alt: "Football runners-up certificate and medal from Samrat Utsav 2026",
-      caption: "Football · runners-up, Samrat Utsav 2026",
-      cat: "Sport"
-    },
-    {
-      src: "assets/krayasetu-gantt.webp",
-      alt: "KrayaSetu scheduling dashboard with the corridor gantt",
-      caption: "KrayaSetu console",
-      cat: "Design"
-    },
-    {
-      src: "assets/paper-first-page.webp",
-      alt: "First page of the railway maintenance manuscript",
-      caption: "Manuscript, first page",
-      cat: "Campus"
-    },
-    {
-      src: "assets/space-telemetry.jpg",
-      alt: "Nebula and star field used behind the hero",
-      caption: "Hero backdrop",
-      cat: "Studio"
-    }
-  ],
+  /* Beyond code: three tabs of things that are not code. Every item is one
+     tile: `src`, alt text and a caption. Nothing is hidden behind a second
+     click, so every photo a tab holds is on screen at once. */
+  beyond: {
+    blurb: "Gaming, football and campus life: the parts of the week that are not code.",
+    tabs: [
+      {
+        id: "gaming",
+        label: "Gaming",
+        blurb: "Long story modes, one ranked queue, and a TV that stays on too late.",
+        items: [
+          {
+            src: "assets/gaming_header.webp",
+            alt: "Jatin wearing headphones in front of a wall of framed game posters",
+            caption: "Headphones on, posters behind, the evening gone"
+          },
+          {
+            src: "assets/rdr2.webp",
+            alt: "Red Dead Redemption 2, Arthur on horseback looking out at mountains and a green valley",
+            caption: "Red Dead Redemption 2, my all time favourite"
+          },
+          {
+            src: "assets/valorant.webp",
+            alt: "Jatin at his desk in a red lit room, playing Valorant on the monitor",
+            caption: "Valorant, one more round at the desk"
+          },
+          {
+            src: "assets/spiderman_night.webp",
+            alt: "Three friends sitting on the floor playing Spider Man on a TV with snacks spread in front",
+            caption: "Game night, Spider Man on the TV"
+          },
+          {
+            src: "assets/forza.webp",
+            alt: "Forza Horizon on a TV in a dark room, a car racing down a coastal road",
+            caption: "Forza Horizon, open road"
+          },
+          {
+            src: "assets/fifa.webp",
+            alt: "A floodlit football stadium seen from the stands",
+            caption: "FIFA, a seat in the stands until I add a screenshot"
+          }
+        ]
+      },
+      {
+        id: "sports",
+        label: "Sports",
+        blurb: "Football with the college team, and the season that came with it.",
+        items: [
+          {
+            src: "assets/football_team.webp",
+            alt: "The college football team lined up together in black and orange jerseys",
+            caption: "The team, before kick off"
+          },
+          {
+            src: "assets/football_medal.webp",
+            alt: "Samrat Utsav 2026 football certificate with a blue medal resting on it",
+            caption: "Samrat Utsav 2026, second place"
+          },
+          {
+            src: "assets/football_boots.webp",
+            alt: "White and green Adidas football boots on a table",
+            caption: "The boots that did the running"
+          }
+        ]
+      },
+      {
+        id: "campus",
+        label: "Campus life",
+        blurb: "Swag, trails, and a campus that keeps handing out stories.",
+        items: [
+          {
+            src: "assets/gdg_swag.webp",
+            alt: "GDG on Campus backpack, white t shirt and a sheet of stickers laid out on a desk",
+            caption: "GDG on Campus swag, unopened"
+          },
+          {
+            src: "assets/trail_friends.webp",
+            alt: "Six friends standing together on a forest trail",
+            caption: "A trail, six of us, no signal"
+          },
+          {
+            src: "assets/core_nexus.webp",
+            alt: "Jatin in a white CORE NEXUS t shirt standing in an open parking lot",
+            caption: "CORE NEXUS tee, the day it arrived"
+          },
+          {
+            src: "assets/diwali_gift.webp",
+            alt: "Jatin on a sofa holding an open Diwali hamper with a box of chocolates and sweets",
+            caption: "Diwali hamper, the sweets did not last"
+          },
+          {
+            src: "assets/ethnic_wear.webp",
+            alt: "Jatin in a grey bandhgala jacket inside a clothing store with wedding posters behind him",
+            caption: "Bandhgala on, wedding season ready"
+          }
+        ]
+      }
+    ]
+  },
 
-  /* Newest first. `image` is the scan shown in the card; `kind` labels the card
-     and the lightbox caption. The order here is also the order of the cards. */
+  /* Newest first, with the conference paper first because it is featured:
+     `feature: true` gives it the full width banner at the top of the grid.
+     `image` is the scan, `event` and `meta` are what the hover overlay shows. */
   certifications: [
     {
-      kind: "Publication",
+      kind: "Conference",
       title: "Integrated Railway Maintenance Block Bundling",
-      issuer: "SATH 2026 · SATI Vidisha",
-      meta: "29 Sep – 1 Oct 2026",
+      event: "SATH 2026 paper presentation",
+      issuer: "2nd National Conference on Advanced Computer Science and Information Technology, SATI Vidisha",
+      meta: "29 September to 1 October 2026",
       summary:
-        "Presented the paper at the 2nd National Conference on Advanced Computer Science and Information Technology, held at SATI Vidisha with the Madhya Pradesh Council of Science and Technology.",
-      note: "Paper · six authors",
-      image: "assets/cert-sath.webp",
-      imageAlt: "Certificate of presentation for the railway maintenance block bundling paper, SATH 2026"
+        "Presented the paper at SATH 2026, the conference held at SATI Vidisha with the Madhya Pradesh Council of Science and Technology.",
+      note: "Paper presentation · six authors",
+      feature: true,
+      image: "assets/conference_presentation.webp",
+      imageAlt: "Certificate of presentation for the integrated railway maintenance block bundling paper at SATH 2026"
     },
     {
-      kind: "Hackathon",
-      title: "Smart India Hackathon 2026",
-      issuer: "Startup Cell · SATI Vidisha",
-      meta: "10 Sep 2026 · Internal round",
+      kind: "Course",
+      title: "Google Cloud and Generative AI Foundation",
+      event: "Google Cloud Study Jams 2025",
+      issuer: "GDG on Campus, SATI Vidisha",
+      meta: "October 2025",
       summary:
-        "Cleared the internal round of SIH 2026, run by the Institute Startup Cell and MIIC-SATI with the Department of CSE & AI.",
-      note: "Hackathon · internal round",
-      image: "assets/cert-sih.webp",
-      imageAlt: "Certificate of participation for the internal round of Smart India Hackathon 2026"
+        "Cloud Storage, Pub/Sub, API Gateway, Cloud Functions, Vertex AI prompt design and Gemini with Streamlit across 19 modules, closed out with the Arcade game.",
+      note: "19 modules plus 1 Arcade game",
+      image: "assets/google_cloud_genai.webp",
+      imageAlt: "Google Cloud and Generative AI Foundation certificate from GDG on Campus, 19 courses"
     },
     {
       kind: "Course",
       title: "Design and Analysis of Algorithms",
-      issuer: "NPTEL · IIT Madras",
-      meta: "Jul – Sep 2026 · 8 weeks",
+      event: "NPTEL, IIT Madras",
+      issuer: "NPTEL, IIT Madras, funded by the Ministry of Education",
+      meta: "July to September 2026",
       summary:
-        "Algorithm design paradigms, asymptotic analysis and correctness arguments, closed out with a proctored exam — the theory behind the solvers in KrayaSetu.",
-      note: "Score 58% · 20.43/25 assignments",
-      image: "assets/cert-nptel.webp",
-      imageAlt: "NPTEL online certification for Design and Analysis of Algorithms, IIT Madras"
-    },
-    {
-      kind: "Course",
-      title: "Google Cloud & Generative AI",
-      issuer: "GDG on Campus · SATI Vidisha",
-      meta: "Oct 2025 · 19 modules",
-      summary:
-        "Google Cloud Study Jams 2025: Cloud Storage, Pub/Sub, API Gateway, Cloud Functions, Vertex AI prompt design and Gemini with Streamlit — 19 modules plus the arcade game.",
-      note: "19 modules + 1 arcade game",
-      image: "assets/cert-gcloud.webp",
-      imageAlt: "Google Cloud Study Jams 2025 certificate for completing 19 modules"
-    },
-    {
-      kind: "Competition",
-      title: "CodeCraft 2.0",
-      issuer: "Technovision 2026 · SATI",
-      meta: "19 – 20 Feb 2026",
-      summary:
-        "Coding competition in first year, second semester — timed problem solving against the clock.",
-      note: "Competition · participation",
-      image: "assets/cert-technovision.webp",
-      imageAlt: "Technovision 2026 certificate of participation for CodeCraft 2.0"
-    },
-    {
-      kind: "Sport",
-      title: "Football · second place",
-      issuer: "Samrat Utsav 2026 · SATI",
-      meta: "Annual sports meet 2025–26",
-      summary:
-        "Runners-up with the college team at Samrat Utsav 2026, the institute's annual social gathering and sports meet.",
-      note: "Sport · team",
-      image: "assets/cert-football.webp",
-      imageAlt: "Football runners-up certificate and medal from Samrat Utsav 2026"
+        "An eight week NPTEL course on algorithm design, closed with a proctored exam and a consolidated score of 58 percent.",
+      note: "8 week course · 3 credits",
+      image: "assets/nptel_daa.webp",
+      imageAlt: "NPTEL online certification for Design and Analysis of Algorithms from IIT Madras"
     },
     {
       kind: "Hackathon",
       title: "KrackHack",
-      issuer: "GDG on Campus · IIT Mandi",
-      meta: "48-hour hackathon",
+      event: "KrackHack, GDG on Campus IIT Mandi",
+      issuer: "GDG on Campus, IIT Mandi",
+      meta: "48 hour hackathon",
       summary:
-        "Completed GDG IIT Mandi's 48-hour hackathon — problem framing, collaboration and a working prototype inside the deadline.",
+        "Completed GDG IIT Mandi's 48 hour hackathon: problem framing, collaboration and a working prototype inside the deadline.",
       note: "Hackathon · completion",
-      image: "assets/cert-krackhack.webp",
-      imageAlt: "GDG IIT Mandi certificate of completion for KrackHack"
+      image: "assets/krackhack_iit_mandi.webp",
+      imageAlt: "GDG on Campus IIT Mandi certificate of completion for KrackHack",
+      verify: {
+        href: "https://verification.givemycertificate.com/",
+        label: "Verification page"
+      }
     },
     {
       kind: "Hackathon",
-      title: "HackXios 2k25",
-      issuer: "Axios · with AWS",
-      meta: "29 Dec 2025 · Team Innovatex",
+      title: "HackXios 2K25",
+      event: "HackXios 2K25, Axios with AWS",
+      issuer: "Axios, with AWS",
+      meta: "29 December 2025",
       summary:
-        "Represented Team Innovatex at HackXios 2k25, the Axios hackathon held with AWS — problem framing, teamwork and a build inside the event window.",
-      note: "Hackathon · participation",
-      image: "assets/cert-hackxios.webp",
-      imageAlt: "HackXios 2k25 certificate of participation from Axios and AWS"
+        "Represented Team Innovatex at HackXios 2K25, the Axios hackathon held with AWS.",
+      note: "Team Innovatex",
+      image: "assets/hackxios_2k25.webp",
+      imageAlt: "HackXios 2K25 certificate of participation from Axios and AWS"
+    },
+    {
+      kind: "Hackathon",
+      title: "Smart India Hackathon 2026",
+      event: "Smart India Hackathon 2026, internal round",
+      issuer: "Startup Cell, SATI Vidisha",
+      meta: "10 September 2026",
+      summary:
+        "Cleared the internal round of SIH 2026, run by the Institute Startup Cell and MIIC SATI with the Department of CSE and AI.",
+      note: "Internal round",
+      image: "assets/sih_internal_2026.webp",
+      imageAlt: "Certificate of participation for the internal round of Smart India Hackathon 2026"
+    },
+    {
+      kind: "Competition",
+      title: "Technovision 2026 CodeCraft 2.0",
+      event: "Technovision 2026, CodeCraft 2.0",
+      issuer: "SATI Vidisha",
+      meta: "19 to 20 February 2026",
+      summary:
+        "Coding competition in first year, second semester, timed problem solving against the clock.",
+      note: "Participation",
+      image: "assets/technovision_2026.webp",
+      imageAlt: "Technovision 2026 certificate of participation for CodeCraft 2.0"
     }
   ],
 
