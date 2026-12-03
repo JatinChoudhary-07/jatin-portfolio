@@ -103,6 +103,7 @@
         <article class="edu__card reveal">
           <div>
             <h4 class="edu__school">${esc(e.institution)}</h4>
+            <p class="edu__place">${esc(e.place)}</p>
             <p class="edu__degree mono">${esc(e.degree)}</p>
           </div>
           <p class="edu__when mono">${esc(e.when)}<span>${esc(e.gpa)}</span></p>
@@ -336,9 +337,16 @@
       .map(
         (item, i) => `
         <article class="interest reveal">
-          <span class="interest__n mono" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
-          <h3 class="interest__title">${esc(item.title)}</h3>
-          <p class="interest__note">${esc(item.note)}</p>
+          ${
+            item.image
+              ? `<div class="interest__media"><img src="${esc(item.image)}" alt="${esc(item.imageAlt || item.title)}" width="1280" height="720" loading="lazy" decoding="async" /></div>`
+              : ''
+          }
+          <div class="interest__body">
+            <span class="interest__n mono" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+            <h3 class="interest__title">${esc(item.title)}</h3>
+            <p class="interest__note">${esc(item.note)}</p>
+          </div>
         </article>`
       )
       .join('');

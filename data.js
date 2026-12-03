@@ -55,7 +55,8 @@ window.DATA = {
 
   education: [
     {
-      institution: "Samrat Ashok Technological Institute, Vidisha",
+      institution: "Samrat Ashok Technological Institute",
+      place: "Vidisha, Madhya Pradesh",
       degree: "B.Tech, Computer Science and Engineering (Blockchain Technology)",
       when: "2025 to 2029",
       gpa: "GPA 8.00 / 10.00",
@@ -64,12 +65,13 @@ window.DATA = {
         "Coursework in data structures, algorithms, operating systems and databases, alongside the projects on this page."
     },
     {
-      institution: "Holy Family Convent School, Indore",
+      institution: "Holy Family Convent School",
+      place: "Indore, Madhya Pradesh",
       degree: "Senior Secondary (Class XII) and Secondary (Class X), PCM and Computer Science",
       when: "2014 to 2025",
       gpa: "Class XII 85.4% · Class X 94.7%",
       focus: ["CBSE", "PCM", "Computer Science"],
-      note: "Central Board of Secondary Education, Indore, Madhya Pradesh."
+      note: "Central Board of Secondary Education."
     }
   ],
 
@@ -287,27 +289,37 @@ window.DATA = {
     { name: "Design and Analysis of Algorithms", note: "NPTEL, IIT Madras · 2026", cert: "assets/nptel_daa.webp" }
   ],
 
-  /* The personal half of the page. Four short cards, no photos, nothing to click. */
+  /* The personal half of the page. The four images are public domain or CC0:
+     a NASA nebula, Cornelis van Haarlem's Fall of the Titans, an arcade
+     photograph and a stadium photograph. */
   interests: [
     {
       title: "Space and astrophysics",
       note:
-        "Mostly reading: missions, orbital mechanics, and why certain stars behave the way they do."
+        "Mostly reading: missions, orbital mechanics, and why certain stars behave the way they do.",
+      image: "assets/beyond-space.webp",
+      imageAlt: "Star cluster and glowing nebula clouds in deep space"
     },
     {
       title: "Ancient mythology",
       note:
-        "Greek and Egyptian myths, especially the older versions where the gods are petty and the stories get strange."
+        "Greek and Egyptian myths, especially the older versions where the gods are petty and the stories get strange.",
+      image: "assets/beyond-myth.webp",
+      imageAlt: "Painting of the Titans falling, with figures tumbling through the clouds"
     },
     {
       title: "Video games",
       note:
-        "Story driven single player games, with the occasional big release. I play for the plot more than the score."
+        "Story driven single player games, with the occasional big release. I play for the plot more than the score.",
+      image: "assets/beyond-games.webp",
+      imageAlt: "Neon arcade sign lighting up a wall at night"
     },
     {
       title: "Football",
       note:
-        "Playing, watching, and then looking up the numbers behind the match."
+        "Playing, watching, and then looking up the numbers behind the match.",
+      image: "assets/beyond-football.webp",
+      imageAlt: "Floodlit stadium at night with long light trails across the foreground"
     }
   ],
 
