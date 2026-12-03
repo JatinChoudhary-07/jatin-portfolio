@@ -219,7 +219,11 @@ window.DATA = {
     },
     {
       category: "Backend and Data",
-      items: ["FastAPI", "Node.js", "Firebase", "PostgreSQL", "Pandas", "Plotly", "ReportLab", "NetworkX", "OR Tools"]
+      items: ["FastAPI", "Firebase", "Pandas", "Plotly", "ReportLab", "NetworkX", "OR Tools"]
+    },
+    {
+      category: "Learning",
+      items: ["Node.js", "PostgreSQL"]
     },
     {
       category: "Core CS",

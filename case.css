@@ -299,7 +299,7 @@
 .status-list { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 1px; }
 .status-list li {
   display: grid;
-  grid-template-columns: 84px minmax(0, 1fr);
+  grid-template-columns: 108px minmax(0, 1fr);
   gap: 16px;
   padding: 14px 0;
   border-top: 1px solid var(--line);
@@ -315,8 +315,9 @@
   padding-top: 3px;
 }
 .status-list span { font-size: 0.92rem; line-height: 1.6; }
-.tag-ok { color: #7ef0c0; }
-.tag-next { color: #ffcf8a; }
+.status-list .tag-ok { color: #7ef0c0; }
+.status-list .tag-exp { color: #c9a7ff; }
+.status-list .tag-next { color: #ffcf8a; }
 
 /* ---------- links ---------- */
 
@@ -359,4 +360,12 @@
   .case-nav__title { display: none; }
   .status-list li { grid-template-columns: 1fr; gap: 4px; }
   .steps > li { padding-left: 40px; }
+}
+.case__section h3 {
+  margin: 28px 0 0;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8a86a8;
 }
