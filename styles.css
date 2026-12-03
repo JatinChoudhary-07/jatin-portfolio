@@ -450,17 +450,19 @@ html.js body.is-loading { overflow: hidden; }
   transform: translateY(16px);
   transition: opacity 0.95s ease, transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.hero__inner.is-lit > .hero__tag,
-.hero__inner.is-lit > .hero__lead,
-.hero__inner.is-lit > .hero__tagline,
-.hero__inner.is-lit > .hero__actions {
+/* `.js` in front of these: the pre-reveal rule above carries the same class
+   count plus `.js`, so without it the reveal never outranks it. */
+.js .hero__inner.is-lit > .hero__tag,
+.js .hero__inner.is-lit > .hero__lead,
+.js .hero__inner.is-lit > .hero__tagline,
+.js .hero__inner.is-lit > .hero__actions {
   opacity: 1;
   transform: none;
 }
-.hero__inner.is-lit > .hero__tag { transition-delay: 0.22s; }
-.hero__inner.is-lit > .hero__lead { transition-delay: 0.34s; }
-.hero__inner.is-lit > .hero__tagline { transition-delay: 0.46s; }
-.hero__inner.is-lit > .hero__actions { transition-delay: 0.56s; }
+.js .hero__inner.is-lit > .hero__tag { transition-delay: 0.22s; }
+.js .hero__inner.is-lit > .hero__lead { transition-delay: 0.34s; }
+.js .hero__inner.is-lit > .hero__tagline { transition-delay: 0.46s; }
+.js .hero__inner.is-lit > .hero__actions { transition-delay: 0.56s; }
 
 .js .scrollcue { opacity: 0; }
 .hero__inner.is-lit ~ .scrollcue { opacity: 1; }
