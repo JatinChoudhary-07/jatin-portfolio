@@ -133,10 +133,14 @@
     @page { size: A4; margin: 13mm; }
 
     @media print {
-      body { background: #fff; padding: 0; font-size: 10pt; }
+      body { background: #fff; padding: 0; font-size: 9.7pt; line-height: 1.42; }
       .sheet { box-shadow: none; border-radius: 0; max-width: none; padding: 0; }
       a { text-decoration: none; }
-      section { break-inside: avoid; }
+      section { break-inside: avoid; margin-top: 13px; }
+      h2 { margin-bottom: 6px; }
+      .entry { margin-bottom: 8px; }
+      li { margin-bottom: 2px; }
+      .footnote { margin-top: 14px; }
     }
   </style>
 </head>
@@ -277,8 +281,9 @@
       <h2>Technical Skills</h2>
       <div class="skill-line"><b>Languages</b><span>C · C++ · Python · Java · JavaScript · SQL</span></div>
       <div class="skill-line"><b>Frontend</b><span>HTML and CSS · React · Next.js · Tailwind CSS</span></div>
-      <div class="skill-line"><b>Backend and Data</b><span>FastAPI · Node.js · Firebase · PostgreSQL · Pandas · Plotly · ReportLab · NetworkX · OR Tools</span></div>
+      <div class="skill-line"><b>Backend and Data</b><span>FastAPI · Firebase · Pandas · Plotly · ReportLab · NetworkX · OR Tools</span></div>
       <div class="skill-line"><b>Core CS</b><span>DSA · OOP</span></div>
+<div class="skill-line"><b>Learning</b><span>Node.js · PostgreSQL</span></div>
       <div class="skill-line"><b>Tools and Design</b><span>Figma · Canva · Elementor · Git · GitHub · VS Code</span></div>
     </section>
 
