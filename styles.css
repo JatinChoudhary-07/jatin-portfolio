@@ -444,20 +444,23 @@ html.js body.is-loading { overflow: hidden; }
 /* Everything but the name arrives just behind it, once the rocket is up. */
 .js .hero__inner > .hero__tag,
 .js .hero__inner > .hero__lead,
-.js .hero__inner > .hero__tagline {
+.js .hero__inner > .hero__tagline,
+.js .hero__inner > .hero__actions {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 0.95s ease, transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .hero__inner.is-lit > .hero__tag,
 .hero__inner.is-lit > .hero__lead,
-.hero__inner.is-lit > .hero__tagline {
+.hero__inner.is-lit > .hero__tagline,
+.hero__inner.is-lit > .hero__actions {
   opacity: 1;
   transform: none;
 }
 .hero__inner.is-lit > .hero__tag { transition-delay: 0.22s; }
 .hero__inner.is-lit > .hero__lead { transition-delay: 0.34s; }
 .hero__inner.is-lit > .hero__tagline { transition-delay: 0.46s; }
+.hero__inner.is-lit > .hero__actions { transition-delay: 0.56s; }
 
 .js .scrollcue { opacity: 0; }
 .hero__inner.is-lit ~ .scrollcue { opacity: 1; }
@@ -494,6 +497,7 @@ html.js body.is-loading { overflow: hidden; }
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
   margin-top: 34px;
 }

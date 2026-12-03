@@ -410,7 +410,7 @@
       }
 
       copyBtn.classList.add('is-copied');
-      if (label) label.textContent = copied ? 'Copied' : 'Selected — press Ctrl/Cmd + C';
+      if (label) label.textContent = copied ? 'Copied' : 'Selected. Press Ctrl or Cmd and C';
       window.setTimeout(() => {
         copyBtn.classList.remove('is-copied');
         if (label) label.textContent = 'Copy';
@@ -442,7 +442,7 @@
 
       if (!key) {
         if (fallback) fallback.hidden = false;
-        say(`The form isn't connected yet — copy the address above and write to ${D.identity.email}.`, 'err');
+        say(`The form isn't connected yet. Copy the address above and write to ${D.identity.email}.`, 'err');
         return;
       }
 
@@ -467,7 +467,7 @@
         if (keyField) keyField.value = key;
         say('Sent. I read every message and usually reply within a day or two.', 'ok');
       } catch (err) {
-        say(`That didn't go through. Email ${D.identity.email} instead — that always arrives.`, 'err');
+        say(`That didn't go through. Email ${D.identity.email} instead, that always arrives.`, 'err');
       } finally {
         if (button) {
           button.disabled = false;
