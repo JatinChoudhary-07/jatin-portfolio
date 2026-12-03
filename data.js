@@ -214,23 +214,23 @@ window.DATA = {
   skills: [
     {
       category: "Languages",
-      items: ["C", "C++", "Python", "Java", "JavaScript", "TypeScript", "SQL"]
+      items: ["C++", "Python", "Java", "JavaScript", "SQL"]
     },
     {
       category: "Frontend",
-      items: ["React.js", "Next.js", "HTML5", "CSS3", "Tailwind CSS", "Streamlit", "Three.js", "Elementor"]
+      items: ["React.js", "Next.js", "HTML5", "CSS3", "Tailwind CSS", "Three.js", "Elementor"]
     },
     {
-      category: "Backend & Data",
-      items: ["FastAPI", "Node.js", "PostgreSQL", "PostGIS", "Firebase", "Supabase"]
+      category: "Backend and Data",
+      items: ["FastAPI", "Node.js", "PostgreSQL", "PostGIS", "Firebase", "Pandas", "Plotly", "ReportLab", "NetworkX", "OR Tools"]
     },
     {
-      category: "CS & Data",
-      items: ["DSA", "OOP", "Operating Systems", "Computer Organization", "Pandas", "Plotly", "ReportLab", "NetworkX", "OR-Tools"]
+      category: "Core CS",
+      items: ["DSA", "OOP", "Operating Systems", "Computer Organization"]
     },
     {
-      category: "Design & Tools",
-      items: ["Figma", "Canva", "Git", "GitHub", "VS Code", "Antigravity IDE"]
+      category: "Tools and Design",
+      items: ["Figma", "Canva", "Git", "GitHub", "VS Code"]
     }
   ],
 
