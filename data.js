@@ -20,7 +20,7 @@ window.DATA = {
     ],
     telemetry: [
       "Indore, India \u00b7 IST (UTC+5:30)",
-      "Currently learning Spring Boot and cloud basics"
+      "Working through Django and Flask, plus databases, operating systems and networks"
     ]
   },
 
@@ -78,13 +78,14 @@ window.DATA = {
   projects: [
     {
       category: "Railway scheduling",
-      status: "In progress",
+      status: "Live",
       title: "KrayaSetu",
       world: "krayasetu",
       glow: "#7fe6ff",
       description:
-        "Maintenance jobs often need the same stretch of track at the same time. KrayaSetu groups compatible blocks into one closure and schedules them. The repository has a React and DHTMLX Gantt dashboard, a FastAPI backend, an OR Tools CP SAT solver with a greedy fallback, and clustering and duration models on top. It runs locally, nothing is hosted.",
+        "Maintenance jobs often need the same stretch of track at the same time. KrayaSetu groups compatible blocks into one closure and schedules them. The repository has a React and DHTMLX Gantt dashboard, a FastAPI backend, an OR Tools CP SAT solver with a greedy fallback, and clustering and duration models on top. The dashboard is live on Vercel, so sign in and try it.",
       tech: ["React", "TypeScript", "FastAPI", "OR Tools", "NetworkX", "XGBoost"],
+      live: "https://kraya-setu-ai.vercel.app/login",
       case: "krayasetu.html",
       source: "https://github.com/JatinChoudhary-07/KrayaSetuAI"
     },
@@ -316,12 +317,12 @@ window.DATA = {
       items: ["FastAPI", "Firebase", "Pandas", "Plotly", "ReportLab", "NetworkX", "OR Tools"]
     },
     {
-      category: "Learning",
-      items: ["Node.js", "PostgreSQL"]
+      category: "Python backend",
+      items: ["Django", "Flask"]
     },
     {
       category: "Core CS",
-      items: ["DSA", "OOP"]
+      items: ["DSA", "OOP", "DBMS", "Operating systems", "Computer networks"]
     },
     {
       category: "Tools and Design",
@@ -350,9 +351,23 @@ window.DATA = {
   ],
 
   /* The personal half of the page. The four photographs were supplied for the
-     page: a nebula, a classical illustration, a game screenshot and a
-     floodlit pitch. */
+     page: a floodlit pitch, a game screenshot, a nebula and a classical
+     illustration. */
   interests: [
+    {
+      title: "Football",
+      note:
+        "Playing, watching, and then looking up the numbers behind the match.",
+      image: "assets/interest-football.webp",
+      imageAlt: "Floodlit five a side pitch at night with players spread across the grass"
+    },
+    {
+      title: "Video games",
+      note:
+        "Story driven single player games, with the occasional big release. I play for the plot more than the score.",
+      image: "assets/interest-games.webp",
+      imageAlt: "A rider on horseback looking out over a green valley in a video game"
+    },
     {
       title: "Space and astrophysics",
       note:
@@ -366,20 +381,6 @@ window.DATA = {
         "Greek and Egyptian myths, especially the older versions where the gods are petty and the stories get strange.",
       image: "assets/interest-myth.webp",
       imageAlt: "Classical illustration of a warrior in a plumed helmet reaching towards a goddess, beside a smoking altar"
-    },
-    {
-      title: "Video games",
-      note:
-        "Story driven single player games, with the occasional big release. I play for the plot more than the score.",
-      image: "assets/interest-games.webp",
-      imageAlt: "A rider on horseback looking out over a green valley in a video game"
-    },
-    {
-      title: "Football",
-      note:
-        "Playing, watching, and then looking up the numbers behind the match.",
-      image: "assets/interest-football.webp",
-      imageAlt: "Floodlit five a side pitch at night with players spread across the grass"
     }
   ],
 

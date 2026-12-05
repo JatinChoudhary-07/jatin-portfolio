@@ -1571,7 +1571,7 @@ html.js body.is-loading { overflow: hidden; }
 .tab[data-category="Languages"] .tab__dot { background: #7fe6ff; opacity: 1; }
 .tab[data-category="Frontend"] .tab__dot { background: #b9a9ff; opacity: 1; }
 .tab[data-category="Backend and Data"] .tab__dot { background: #7ff2d8; opacity: 1; }
-.tab[data-category="Learning"] .tab__dot { background: #9af7c8; opacity: 1; }
+.tab[data-category="Python backend"] .tab__dot { background: #9af7c8; opacity: 1; }
 .tab[data-category="Core CS"] .tab__dot { background: #ffd59e; opacity: 1; }
 .tab[data-category="Tools and Design"] .tab__dot { background: #ffb3d4; opacity: 1; }
 .tab[aria-pressed="true"] {
@@ -1680,7 +1680,7 @@ html.js body.is-loading { overflow: hidden; }
 .skill-sphere .tag[data-group="Languages"] { color: #6fe9ff; border-color: rgba(63, 232, 255, 0.45); background: rgba(63, 232, 255, 0.14); }
 .skill-sphere .tag[data-group="Frontend"] { color: #b49bff; border-color: rgba(139, 108, 255, 0.5); background: rgba(124, 92, 255, 0.22); }
 .skill-sphere .tag[data-group="Backend and Data"] { color: #63f2d4; border-color: rgba(99, 242, 212, 0.42); background: rgba(99, 242, 212, 0.14); }
-.skill-sphere .tag[data-group="Learning"] { color: #9af7c8; border-color: rgba(154, 247, 200, 0.4); background: rgba(154, 247, 200, 0.14); }
+.skill-sphere .tag[data-group="Python backend"] { color: #9af7c8; border-color: rgba(154, 247, 200, 0.4); background: rgba(154, 247, 200, 0.14); }
 .skill-sphere .tag[data-group="Core CS"] { color: #ffcc7a; border-color: rgba(255, 204, 122, 0.4); background: rgba(255, 204, 122, 0.14); }
 .skill-sphere .tag[data-group="Tools and Design"] { color: #ff9dcd; border-color: rgba(255, 157, 205, 0.4); background: rgba(255, 157, 205, 0.14); }
 .skill-sphere .tag.dim { opacity: 0.34 !important; }
