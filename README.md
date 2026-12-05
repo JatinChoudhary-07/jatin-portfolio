@@ -89,11 +89,10 @@ After you have a live URL, add it back to `index.html` as `<link rel="canonical"
 
 ## Notes
 
-- **The contact form posts to Web3Forms** (`https://api.web3forms.com/submit`), which needs no server and works on
-  GitHub Pages. Get a free access key at https://web3forms.com (it is emailed to you), then paste it into
-  `contact.formKey` in `data.js`. `app.js` fills the hidden `access_key` field and submits with `fetch`.
-  While the key is empty the form says so and points people at the copy-email button instead of failing silently.
-  The "Copy" button next to the address works regardless.
+- **The contact form needs no server.** With no key it writes the name, email, purpose and message into the
+  visitor's own mail app and opens it ready to send. Paste a free Web3Forms access key from
+  https://web3forms.com into `contact.formKey` in `data.js` and the same form posts to
+  `https://api.web3forms.com/submit` in the background instead. The copy button next to the address works either way.
 - `?v=` on the stylesheet and script URLs is a cache-buster. GitHub Pages caches CSS/JS for ten minutes, so bump
   `?v=` in `index.html` (and `krayasetu.html`) whenever you change `styles.css`, `app.js`, `data.js`, `effects.js`,
   `sky.js` or `case.css` — otherwise returning visitors get new markup against an old cached stylesheet.

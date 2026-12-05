@@ -330,60 +330,26 @@
       .join('');
   }
 
-  /* ---------- graphic design wall ---------- */
-  /* The tiles are built here, then one random tile is repainted every few
-     seconds with another poster from data.graphics. All five start on a
-     different poster, so no two tiles carry the same one. */
+  /* ---------- graphic design shelf ---------- */
+  /* Real pieces, so the wall is a gallery: each image keeps its own
+     proportions and the caption names the work and opens the full size file. */
   const wall = $('#graphic-grid');
   if (wall && Array.isArray(D.graphics) && D.graphics.length) {
-    const pool = D.graphics;
-    const tiles = [...wall.querySelectorAll('.poster')];
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let timer = 0;
-
-    const face = (p) =>
-      `<p class="poster__kicker mono">${esc(p.kicker)}</p>` +
-      `<h4 class="poster__type">${p.lines.map((line) => `<span>${esc(line)}</span>`).join('')}</h4>` +
-      `<p class="poster__meta mono">${esc(p.meta)}</p>` +
-      '<span class="poster__shape" aria-hidden="true"></span>';
-
-    const paint = (tile, index, fade) => {
-      const apply = () => {
-        tile.className = `poster poster--${pool[index].theme}`;
-        tile.dataset.poster = String(index);
-        tile.innerHTML = face(pool[index]);
-      };
-      if (fade && !reduce) {
-        tile.classList.add('is-swapping');
-        setTimeout(apply, 360);
-      } else {
-        apply();
-      }
-    };
-
-    const first = pool.map((_, i) => i);
-    for (let i = first.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [first[i], first[j]] = [first[j], first[i]];
-    }
-    tiles.forEach((tile, i) => paint(tile, first[i % pool.length], false));
-
-    const tick = () => {
-      const tile = tiles[Math.floor(Math.random() * tiles.length)];
-      const showing = Number(tile.dataset.poster);
-      /* never repeat what another tile is already showing */
-      const used = new Set(tiles.filter((t) => t !== tile).map((t) => Number(t.dataset.poster)));
-      const options = pool.map((_, i) => i).filter((i) => i !== showing && !used.has(i));
-      const next = options.length ? options[Math.floor(Math.random() * options.length)] : showing;
-      paint(tile, next, true);
-      timer = setTimeout(tick, 4200 + Math.random() * 4200);
-    };
-    timer = setTimeout(tick, 4600 + Math.random() * 2600);
-
-    document.addEventListener('visibilitychange', () => {
-      clearTimeout(timer);
-      if (!document.hidden) timer = setTimeout(tick, 1800 + Math.random() * 1800);
-    });
+    wall.innerHTML = D.graphics
+      .map(
+        (g, i) => `
+        <a class="gwork" href="${esc(g.image)}" target="_blank" rel="noopener" aria-label="Open ${esc(g.title)} at full size">
+          <img src="${esc(g.image)}" alt="${esc(g.imageAlt || g.title)}"${
+            g.width ? ` width="${g.width}" height="${g.height}"` : ''
+          } loading="lazy" decoding="async" />
+          <span class="gwork__cap">
+            <span class="gwork__n mono" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+            <span class="gwork__title">${esc(g.title)}</span>
+            <span class="gwork__kind mono">${esc(g.kind)}</span>
+          </span>
+        </a>`
+      )
+      .join('');
   }
 
   /* ---------- beyond the code ---------- */
@@ -526,7 +492,7 @@
     });
   }
 
-  /* ---------- contact form (Web3Forms — no mail client needed) ---------- */
+  /* ---------- contact form (mail app by default, Web3Forms with a key) ---------- */
   const form = $('#contact-form');
   if (form) {
     const status = $('#form-status');
@@ -535,7 +501,13 @@
     const key = (D.contact && D.contact.formKey) || '';
 
     if (keyField) keyField.value = key;
-    if (!key && fallback) fallback.hidden = false;
+    /* With a key the form posts in the background; without one it hands
+       the message to the visitor's mail app. */
+    if (key) {
+      form.action = 'https://api.web3forms.com/submit';
+      const hint = $('#form-hint');
+      if (hint) hint.hidden = true;
+    }
 
     const say = (text, kind) => {
       if (!status) return;
@@ -548,9 +520,24 @@
       event.preventDefault();
       if (!form.reportValidity()) return;
 
+      const fields = Object.fromEntries(new FormData(form).entries());
+
       if (!key) {
+        const subject = `Portfolio message from ${fields.name}`;
+        const body =
+          `Name: ${fields.name}\n` +
+          `Email: ${fields.email}\n` +
+          `Purpose: ${fields.purpose}\n\n` +
+          `${fields.message}`;
+        const link =
+          `mailto:${D.identity.email}` +
+          `?subject=${encodeURIComponent(subject)}` +
+          `&body=${encodeURIComponent(body)}`;
+        const opener = $('#form-open-mail');
+        if (opener) opener.href = link;
         if (fallback) fallback.hidden = false;
-        say(`The form isn't connected yet. Copy the address above and write to ${D.identity.email}.`, 'err');
+        window.location.href = link;
+        say('Your mail app should be opening with the message written. Send it there and it reaches me.', 'ok');
         return;
       }
 

@@ -220,17 +220,64 @@ window.DATA = {
     }
   ],
 
-  /* Posters for the page itself: a small print series where each piece takes a
-     section as its subject. The wall in app.js swaps one tile at random. */
+  /* The graphic design shelf: campaign, social and print pieces, each kept at
+     its own proportions so nothing is cropped. `kind` names the format and
+     `width`/`height` reserve the space before the file arrives. */
   graphics: [
-    { theme: "orbit", kicker: "01 / Space", lines: ["BEYOND", "THE", "CODE"], meta: "Orbit and nebula" },
-    { theme: "fall", kicker: "02 / Myth", lines: ["TITANS", "fall"], meta: "Old gods, new type" },
-    { theme: "arcade", kicker: "03 / Games", lines: ["AFTER", "DARK"], meta: "Play for the plot" },
-    { theme: "match", kicker: "04 / Football", lines: ["MATCH", "DAY"], meta: "Ninety plus four" },
-    { theme: "type", kicker: "05 / Type", lines: ["TYPE", "ON", "TYPE"], meta: "Specimen no 5" },
-    { theme: "grid", kicker: "06 / Layout", lines: ["GRID", "SYSTEM"], meta: "Spacing and rules" },
-    { theme: "signal", kicker: "07 / Print", lines: ["SIGNAL", "NOISE"], meta: "Halftone study" },
-    { theme: "sync", kicker: "08 / Attendance", lines: ["75", "SYNC"], meta: "Seventy five percent" }
+    {
+      title: "Endgame",
+      kind: "OTT app UI",
+      image: "assets/graphic-endgame.webp",
+      width: 1440,
+      height: 800,
+      imageAlt:
+        "Endgame key art inside a phone frame, with the words Hall and the cast behind"
+    },
+    {
+      title: "IONiC LEO",
+      kind: "Product ad",
+      image: "assets/graphic-ionic-leo.webp",
+      width: 864,
+      height: 1536,
+      imageAlt:
+        "IONiC LEO ad with a robot arm holding a phone, starting from 45,999 and an Amazon mark"
+    },
+    {
+      title: "Liquor Home",
+      kind: "Social post",
+      image: "assets/graphic-liquor-home.webp",
+      width: 1080,
+      height: 1080,
+      imageAlt:
+        "Liquor Home post with a blue tonic glass, ice cubes and the Lulu Mall address"
+    },
+    {
+      title: "Lucknow and Ganpati",
+      kind: "Reel cover",
+      image: "assets/graphic-ganpati.webp",
+      width: 864,
+      height: 1536,
+      imageAlt:
+        "Reel cover for a mini documentary on Lucknow and Ganpati, a Ganesha idol against warm type"
+    },
+    {
+      title: "Clean Kick Start",
+      kind: "Social post",
+      image: "assets/graphic-clean-kick.webp",
+      width: 1080,
+      height: 1080,
+      imageAlt:
+        "Sneaker care teaser with a glowing shoe, the words Coming Soon and the tag CleanKickStart"
+    },
+    {
+      title: "Valedictory Voyage",
+      kind: "Invitation",
+      image: "assets/graphic-valedictory.webp",
+      width: 990,
+      height: 1392,
+      imageAlt:
+        "Floral farewell invitation for Holy Family Convent School, February 03 2024"
+    }
   ],
 
   papers: [
