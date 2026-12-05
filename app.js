@@ -218,6 +218,7 @@
           <div class="card__links">
             ${p.case ? `<a class="link" href="${esc(p.case)}">Case study <span aria-hidden="true">→</span></a>` : ''}
             ${p.live ? `<a class="link" href="${esc(p.live)}" target="_blank" rel="noopener">Live app <span aria-hidden="true">↗</span></a>` : ''}
+            ${p.demo ? `<a class="link" href="${esc(p.demo)}" target="_blank" rel="noopener">Demo <span aria-hidden="true">↗</span></a>` : ''}
             ${p.source ? `<a class="link" href="${esc(p.source)}" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>` : ''}
           </div>
         </article>`

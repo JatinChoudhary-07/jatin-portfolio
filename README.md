@@ -13,7 +13,7 @@ A single-page, mission-control themed portfolio. Plain HTML, CSS and JavaScript;
 | `effects.js` | Launch sequence, inertial scrolling, reticle cursor, scroll reveals, card tilt, perspective skill sphere |
 | `sky.js` | The WebGL scene: shader sky, star field, procedural planet, rocket launch, one lit sphere per project card |
 | `resume.html` | Printable résumé shown in the modal (Print / PDF uses the browser's print dialog) |
-| `krayasetu.html` | Standalone case study for KrayaSetu — problem, constraints, architecture, screenshot, decisions |
+| `krayasetu.html` | Standalone case study for KrayaSetu — problem, constraints, architecture, screenshot, demo video, decisions |
 | `case.css` | Styles used only by the case study page |
 | `docs/` | Ready-to-publish GitHub profile README and a short post on the scheduler |
 | `assets/` | Portrait, desk, manuscript page, hero backdrop, KrayaSetu dashboard capture, the two company logos, the favicon and seven certificate scans |
@@ -24,7 +24,7 @@ A single-page, mission-control themed portfolio. Plain HTML, CSS and JavaScript;
 
 Every section, about, the six project cards with their descriptions and links, experience,
 education, the hackathon and course rows with their certificate previews, the design cases, the
-paper, all 27 skills, Beyond the Code, profiles and contact, has its finished markup written into `index.html`. `app.js` re-renders the same strings over it for
+paper, all 30 skills, Beyond the Code, profiles and contact, has its finished markup written into `index.html`. `app.js` re-renders the same strings over it for
 visitors with JavaScript, and `styles.css` hides the script-only pieces (`html:not(.js)` rules) so
 the page still reads with JS off, for a crawler, or for a preview bot.
 
@@ -34,7 +34,8 @@ search engines and no-JS visitors see.
 ## Edit content
 
 Everything visible is in `data.js`. To add a project, append to `projects` with `category`, `status`, `title`,
-`description`, `tech[]`, `world`, `live` and `source` (leave `live` empty for repos without a deployment).
+`description`, `tech[]`, `world`, `live`, `demo` and `source` (leave `live` or `demo` empty where there is no
+deployment or recording). `demo` is the video walkthrough link shown beside the live app.
 
 **Hackathons and courses:** two lists, `hackathons` and `courses`, in the order the page shows
 them. Each row is `name`, `note` (the small line on the right) and an optional `cert`, the scan, which appears
@@ -55,14 +56,10 @@ There are no photos and nothing to click; the cards are the whole section.
 `mark` (a wordmark drawn over a gradient poster, used when there is no screenshot). `link` + `action` add the
 closing link; set `external: true` for links that leave the site.
 
-**Beyond code (parked):** the photo wall is not on the page right now — the section, its renderer and the nav
-link were removed, while `beyond` below and the `.shot` styles stay so it can come back unchanged.
-`beyond.blurb` is the line under the filter pills. `beyond.tabs` holds one entry per group, with
-`id`, `label`, `blurb` and `items`; an item is `src`, `alt` and a one line `caption`. Every photo from every group
-sits on one wall as a small 4:3 tile, five to a row and two on a phone, and the pills above only hide the tiles that
-do not match, so no photo is behind a second click. "All" is on by default and a click opens the lightbox over
-every photo in order. Every image is a 4:3 WebP under 150 KB, lazy loaded, with a caption that fades in on hover
-and stays visible on touch screens. Certificates live in the grid above, so the two never repeat.
+**Beyond code:** `interests` holds four cards, each with a `title`, a one or two line `note` and a photo
+(`image` + `imageAlt`). **Graphic design shelf:** `graphics` holds the campaign, social and print pieces, each
+with `title`, `kind`, `image` and the `width`/`height` of the file so the space is reserved before it loads; the
+tiles open the full size image in a new tab. Certificates live in the grid below, so the two never repeat.
 
 `world` picks the planet palette rendered in that card's window. The specs live in `sky.js` under `WORLDS`
 (`krayasetu`, `core`, `codefluent`, `sync75`, `galactic`, `library`). Reuse an existing key or add one.

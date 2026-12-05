@@ -16,7 +16,7 @@ Next.js on the front, Figma before either.
   possessions, XGBoost P80 duration estimates, React + DHTMLX Gantt dashboard.
   [Case study](https://jatinchoudhary-07.github.io/jatin-portfolio/krayasetu.html)
 - **CORE** — campus operations engine with role-based dashboards, deployed on Firebase.
-- 270+ LeetCode problems, and **CodeFluent**, the tracker I built so they stay solved.
+- 275 LeetCode problems, and **CodeFluent**, the tracker I built so they stay solved.
 
 ### Selected repositories
 

@@ -86,6 +86,7 @@ window.DATA = {
         "Maintenance jobs often need the same stretch of track at the same time. KrayaSetu groups compatible blocks into one closure and schedules them. The repository has a React and DHTMLX Gantt dashboard, a FastAPI backend, an OR Tools CP SAT solver with a greedy fallback, and clustering and duration models on top. The dashboard is live on Vercel, so sign in and try it.",
       tech: ["React", "TypeScript", "FastAPI", "OR Tools", "NetworkX", "XGBoost"],
       live: "https://kraya-setu-ai.vercel.app/login",
+      demo: "https://www.youtube.com/watch?v=o1IN6zSxd50",
       case: "krayasetu.html",
       source: "https://github.com/JatinChoudhary-07/KrayaSetuAI"
     },
@@ -99,6 +100,7 @@ window.DATA = {
         "A campus platform where students, faculty and administrators each get a different view of the same data. Built as a static front end on Firebase Auth and Firestore, with role based screens and grievance tracking. This is where I first had to think about who is allowed to see what.",
       tech: ["HTML", "CSS", "JavaScript", "Firebase Auth", "Firestore"],
       live: "https://aegis-protocol-bd795.web.app",
+      demo: "https://youtu.be/t9xWkvJCmsc",
       source: "https://github.com/JatinChoudhary-07/CORE---Campus-Operations-and-Resource-Engine"
     },
     {

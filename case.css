@@ -266,6 +266,14 @@
   background: rgba(0, 0, 0, 0.35);
 }
 .shot img { display: block; width: 100%; height: auto; }
+.shot iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+  background: #000;
+}
 .shot figcaption {
   font-family: var(--mono);
   font-size: 0.66rem;

@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261205b" />
-  <link rel="stylesheet" href="case.css?v=20261205b" />
+  <link rel="stylesheet" href="styles.css?v=20261205c" />
+  <link rel="stylesheet" href="case.css?v=20261205c" />
 </head>
 <body class="case-page">
 
@@ -224,15 +224,19 @@
         </figcaption>
       </figure>
 
-      <!-- Demo video slot: record a 60 to 90 second walkthrough (load plan, banner, conflict
-           marker, override), drop it in assets/krayasetu-demo.mp4, and uncomment this.
       <figure class="shot">
-        <video controls preload="metadata" poster="assets/krayasetu-gantt.webp" width="1280" height="720">
-          <source src="assets/krayasetu-demo.mp4" type="video/mp4" />
-        </video>
-        <figcaption>Two minute walkthrough: a plan, a deliberate conflict, and an override.</figcaption>
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/o1IN6zSxd50"
+          title="KrayaSetu demo walkthrough"
+          loading="lazy"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+        <figcaption>
+          Demo walkthrough: loading a plan, reading the solver banner, and a dispatcher override.
+        </figcaption>
       </figure>
-      -->
     </section>
 
     <section class="case__section">
@@ -340,12 +344,13 @@
       <h2>What I would do differently</h2>
       <ul>
         <li><strong>Ship the contract as a generated schema.</strong> Keeping TypeScript and Pydantic in sync by hand worked, but codegen would have removed that class of bug entirely.</li>
-        <li><strong>Record a proper demo.</strong> The dashboard has been demonstrated live more often than it has been recorded, which makes it harder for someone to evaluate it without running the repo.</li>
+        <li><strong>Record the demo sooner.</strong> The walkthrough above is recent. Until it existed, the only way to judge the dashboard was to run the repo yourself.</li>
         <li><strong>Start the rules encoding earlier.</strong> The IRPWM manual work is the real depth of this problem, and it is the part I would now begin on day one instead of after the UI.</li>
       </ul>
 
       <div class="case-links">
         <a href="https://kraya-setu-ai.vercel.app/login" target="_blank" rel="noopener">Live prototype</a>
+        <a href="https://www.youtube.com/watch?v=o1IN6zSxd50" target="_blank" rel="noopener">Demo video</a>
         <a href="https://github.com/JatinChoudhary-07/KrayaSetuAI" target="_blank" rel="noopener">Repository</a>
         <a href="index.html#projects">All projects</a>
         <a href="index.html#contact">Get in touch</a>
