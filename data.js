@@ -302,37 +302,37 @@ window.DATA = {
     { name: "Design and Analysis of Algorithms", note: "NPTEL, IIT Madras · 2026", cert: "assets/nptel_daa.webp" }
   ],
 
-  /* The personal half of the page. The four images are public domain or CC0:
-     a NASA nebula, Cornelis van Haarlem's Fall of the Titans, an arcade
-     photograph and a stadium photograph. */
+  /* The personal half of the page. The four photographs were supplied for the
+     page: a nebula, a classical illustration, a game screenshot and a
+     floodlit pitch. */
   interests: [
     {
       title: "Space and astrophysics",
       note:
         "Mostly reading: missions, orbital mechanics, and why certain stars behave the way they do.",
-      image: "assets/beyond-space.webp",
-      imageAlt: "Star cluster and glowing nebula clouds in deep space"
+      image: "assets/interest-space.webp",
+      imageAlt: "Nebula clouds in deep red and blue around a bright young star"
     },
     {
       title: "Ancient mythology",
       note:
         "Greek and Egyptian myths, especially the older versions where the gods are petty and the stories get strange.",
-      image: "assets/beyond-myth.webp",
-      imageAlt: "Painting of the Titans falling, with figures tumbling through the clouds"
+      image: "assets/interest-myth.webp",
+      imageAlt: "Classical illustration of a warrior in a plumed helmet reaching towards a goddess, beside a smoking altar"
     },
     {
       title: "Video games",
       note:
         "Story driven single player games, with the occasional big release. I play for the plot more than the score.",
-      image: "assets/beyond-games.webp",
-      imageAlt: "Neon arcade sign lighting up a wall at night"
+      image: "assets/interest-games.webp",
+      imageAlt: "A rider on horseback looking out over a green valley in a video game"
     },
     {
       title: "Football",
       note:
         "Playing, watching, and then looking up the numbers behind the match.",
-      image: "assets/beyond-football.webp",
-      imageAlt: "Floodlit stadium at night with long light trails across the foreground"
+      image: "assets/interest-football.webp",
+      imageAlt: "Floodlit five a side pitch at night with players spread across the grass"
     }
   ],
 
