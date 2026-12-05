@@ -330,6 +330,62 @@
       .join('');
   }
 
+  /* ---------- graphic design wall ---------- */
+  /* The tiles are built here, then one random tile is repainted every few
+     seconds with another poster from data.graphics. All five start on a
+     different poster, so no two tiles carry the same one. */
+  const wall = $('#graphic-grid');
+  if (wall && Array.isArray(D.graphics) && D.graphics.length) {
+    const pool = D.graphics;
+    const tiles = [...wall.querySelectorAll('.poster')];
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer = 0;
+
+    const face = (p) =>
+      `<p class="poster__kicker mono">${esc(p.kicker)}</p>` +
+      `<h4 class="poster__type">${p.lines.map((line) => `<span>${esc(line)}</span>`).join('')}</h4>` +
+      `<p class="poster__meta mono">${esc(p.meta)}</p>` +
+      '<span class="poster__shape" aria-hidden="true"></span>';
+
+    const paint = (tile, index, fade) => {
+      const apply = () => {
+        tile.className = `poster poster--${pool[index].theme}`;
+        tile.dataset.poster = String(index);
+        tile.innerHTML = face(pool[index]);
+      };
+      if (fade && !reduce) {
+        tile.classList.add('is-swapping');
+        setTimeout(apply, 360);
+      } else {
+        apply();
+      }
+    };
+
+    const first = pool.map((_, i) => i);
+    for (let i = first.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [first[i], first[j]] = [first[j], first[i]];
+    }
+    tiles.forEach((tile, i) => paint(tile, first[i % pool.length], false));
+
+    const tick = () => {
+      const tile = tiles[Math.floor(Math.random() * tiles.length)];
+      const showing = Number(tile.dataset.poster);
+      /* never repeat what another tile is already showing */
+      const used = new Set(tiles.filter((t) => t !== tile).map((t) => Number(t.dataset.poster)));
+      const options = pool.map((_, i) => i).filter((i) => i !== showing && !used.has(i));
+      const next = options.length ? options[Math.floor(Math.random() * options.length)] : showing;
+      paint(tile, next, true);
+      timer = setTimeout(tick, 4200 + Math.random() * 4200);
+    };
+    timer = setTimeout(tick, 4600 + Math.random() * 2600);
+
+    document.addEventListener('visibilitychange', () => {
+      clearTimeout(timer);
+      if (!document.hidden) timer = setTimeout(tick, 1800 + Math.random() * 1800);
+    });
+  }
+
   /* ---------- beyond the code ---------- */
   const interests = $('#interest-grid');
   if (interests && Array.isArray(D.interests)) {
@@ -350,6 +406,35 @@
         </article>`
       )
       .join('');
+  }
+
+  /* ---------- leetcode ---------- */
+  const leetcode = $('#lc-card');
+  if (leetcode && D.leetcode) {
+    const n = D.leetcode;
+    leetcode.innerHTML = `
+      <div class="lc__id">
+        <p class="lc__solved">${esc(String(n.solved))}<span class="mono"> of ${esc(n.total.toLocaleString('en-IN'))}</span></p>
+        <p class="lc__label mono">Problems solved</p>
+      </div>
+      <ul class="lc__rows" aria-label="Problems by difficulty">
+        ${n.breakdown
+          .map(
+            (d) => `
+          <li class="lc__row lc__row--${esc(d.tone)}">
+            <span class="lc__name mono">${esc(d.label)}</span>
+            <b class="lc__count">${esc(String(d.solved))}</b>
+            <span class="lc__meter" aria-hidden="true"><i style="--pct:${((d.solved / d.total) * 100).toFixed(1)}%"></i></span>
+            <span class="lc__of mono">of ${esc(String(d.total))}</span>
+          </li>`
+          )
+          .join('')}
+      </ul>
+      <div class="lc__meta">
+        <p class="mono"><span>Rating</span><b>${esc(n.rating)}</b></p>
+        <p class="mono"><span>Top</span><b>${esc(n.top)}</b></p>
+        <p class="mono"><span>Streak</span><b>${esc(n.streak)}</b></p>
+      </div>`;
   }
 
   /* ---------- profiles ---------- */

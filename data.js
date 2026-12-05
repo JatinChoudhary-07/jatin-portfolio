@@ -101,18 +101,6 @@ window.DATA = {
       source: "https://github.com/JatinChoudhary-07/CORE---Campus-Operations-and-Resource-Engine"
     },
     {
-      category: "Practice tracker",
-      status: "Live",
-      title: "CodeFluent",
-      world: "codefluent",
-      glow: "#63e6ff",
-      description:
-        "I kept forgetting problems I had already solved, so this keeps them sorted by topic and difficulty with a review list. Plain HTML, CSS and JavaScript, Tailwind from a CDN, no build step, and everything stays in the browser. No account, no server, no AI.",
-      tech: ["HTML", "CSS", "JavaScript", "Tailwind", "Chart.js"],
-      live: "https://jatinchoudhary-07.github.io/CodeFluent",
-      source: "https://github.com/JatinChoudhary-07/CodeFluent"
-    },
-    {
       category: "Attendance",
       status: "Live",
       title: "75Sync",
@@ -145,6 +133,18 @@ window.DATA = {
         "A library desk application in Java Swing: catalogue, members, issue and return, overdue fines and local file storage. It began as a console project in first year and grew a GUI, which is where most of my OOP practice came from.",
       tech: ["Java", "Java Swing", "OOP", "File I/O"],
       source: "https://github.com/JatinChoudhary-07/Advanced_Library_Management_System_Java"
+    },
+    {
+      category: "Practice tracker",
+      status: "Live",
+      title: "CodeFluent",
+      world: "codefluent",
+      glow: "#63e6ff",
+      description:
+        "I kept forgetting problems I had already solved, so this keeps them sorted by topic and difficulty with a review list. Plain HTML, CSS and JavaScript, Tailwind from a CDN, no build step, and everything stays in the browser. No account, no server, no AI.",
+      tech: ["HTML", "CSS", "JavaScript", "Tailwind", "Chart.js"],
+      live: "https://jatinchoudhary-07.github.io/CodeFluent",
+      source: "https://github.com/JatinChoudhary-07/CodeFluent"
     }
   ],
 
@@ -218,6 +218,19 @@ window.DATA = {
       action: "Dribbble",
       external: true
     }
+  ],
+
+  /* Posters for the page itself: a small print series where each piece takes a
+     section as its subject. The wall in app.js swaps one tile at random. */
+  graphics: [
+    { theme: "orbit", kicker: "01 / Space", lines: ["BEYOND", "THE", "CODE"], meta: "Orbit and nebula" },
+    { theme: "fall", kicker: "02 / Myth", lines: ["TITANS", "fall"], meta: "Old gods, new type" },
+    { theme: "arcade", kicker: "03 / Games", lines: ["AFTER", "DARK"], meta: "Play for the plot" },
+    { theme: "match", kicker: "04 / Football", lines: ["MATCH", "DAY"], meta: "Ninety plus four" },
+    { theme: "type", kicker: "05 / Type", lines: ["TYPE", "ON", "TYPE"], meta: "Specimen no 5" },
+    { theme: "grid", kicker: "06 / Layout", lines: ["GRID", "SYSTEM"], meta: "Spacing and rules" },
+    { theme: "signal", kicker: "07 / Print", lines: ["SIGNAL", "NOISE"], meta: "Halftone study" },
+    { theme: "sync", kicker: "08 / Attendance", lines: ["75", "SYNC"], meta: "Seventy five percent" }
   ],
 
   papers: [
@@ -436,11 +449,27 @@ window.DATA = {
     {
       platform: "LeetCode",
       handle: "JatinChoudhary-07",
-      note: "270+ problems solved",
+      note: "275 problems solved",
       action: "View profile",
       href: "https://leetcode.com/u/JatinChoudhary-07/"
     }
   ],
+
+  /* Numbers from the profile page, kept here so the card renders from data. */
+  leetcode: {
+    handle: "JatinChoudhary-07",
+    href: "https://leetcode.com/u/JatinChoudhary-07/",
+    solved: 275,
+    total: 4133,
+    breakdown: [
+      { label: "Easy", solved: 87, total: 978, tone: "easy" },
+      { label: "Medium", solved: 154, total: 2158, tone: "medium" },
+      { label: "Hard", solved: 34, total: 997, tone: "hard" }
+    ],
+    rating: "1,645",
+    top: "19.21%",
+    streak: "97 days"
+  },
 
   contact: {
     /* Web3Forms access key — free, works on GitHub Pages, no server. Grab one at
