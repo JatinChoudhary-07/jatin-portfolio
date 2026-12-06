@@ -89,10 +89,22 @@ window.DATA = {
       limits: "Runs on synthetic corridor data, not live railway feeds.",
       shots: [
         {
-          src: "assets/krayasetu-gantt.webp",
-          alt: "KrayaSetu Gantt dashboard with corridors A, B and C and a fallback heuristic banner",
-          width: 1280,
-          height: 1000
+          src: "assets/krayasetu-gantt.webp?v=20261206a",
+          alt: "KrayaSetu Gantt dashboard showing corridors, blocks and the MP block plan",
+          width: 1400,
+          height: 874
+        },
+        {
+          src: "assets/projects/krayasetu-maintenance.webp",
+          alt: "KrayaSetu maintenance block plan with the candidate timeline and solver status",
+          width: 1400,
+          height: 874
+        },
+        {
+          src: "assets/projects/krayasetu-station.webp",
+          alt: "Itarsi Junction station layout with platforms, lines and a platform detail panel",
+          width: 1400,
+          height: 874
         }
       ],
       live: "https://kraya-setu-ai.vercel.app/login",
@@ -114,8 +126,20 @@ window.DATA = {
         {
           src: "assets/projects/core.webp",
           alt: "CORE node login with a node ID field, a security token and the robot mascot",
-          width: 1280,
-          height: 800
+          width: 1400,
+          height: 874
+        },
+        {
+          src: "assets/projects/core-action.webp",
+          alt: "CORE Action Center with scholarship and event tickets over a desk",
+          width: 1400,
+          height: 874
+        },
+        {
+          src: "assets/projects/core-profile.webp",
+          alt: "CORE student profile for Alex Johnson with the campus at night",
+          width: 1400,
+          height: 874
         }
       ],
       live: "https://aegis-protocol-bd795.web.app",
@@ -135,9 +159,15 @@ window.DATA = {
       shots: [
         {
           src: "assets/projects/sync75.webp",
-          alt: "75Sync academic standing with attended, absent and remaining counters and subject forecast cards",
-          width: 1280,
-          height: 800
+          alt: "75Sync Today view with the attendance ring, must attend count and day controls",
+          width: 1400,
+          height: 878
+        },
+        {
+          src: "assets/projects/sync75-matrix.webp",
+          alt: "75Sync subject wise attendance matrix with a forecast for each subject",
+          width: 1400,
+          height: 874
         }
       ],
       live: "https://jatinchoudhary-07.github.io/75Sync-Attendance-Manager-for-college-students",
@@ -145,7 +175,7 @@ window.DATA = {
     },
     {
       category: "Data visualisation",
-      status: "Local tool",
+      status: "Live",
       title: "Galactic Civilization Dashboard",
       world: "galactic",
       glow: "#8b78ff",
@@ -156,23 +186,24 @@ window.DATA = {
       shots: [
         {
           src: "assets/projects/galactic-overview.webp",
-          alt: "Galactic Civilization Dashboard overview with five metrics and a population trend chart",
-          width: 1280,
-          height: 612
+          alt: "Galactic Civilization Dashboard viewing Aether with population, economy and a population trend chart",
+          width: 1400,
+          height: 874
         },
         {
-          src: "assets/projects/galactic-compare.webp",
-          alt: "Planet comparison with economy, technology and happiness bars and a radar chart",
-          width: 1280,
-          height: 612
+          src: "assets/projects/galactic-rankings.webp",
+          alt: "Galactic rankings for economy, technology and happiness beside the planet comparison table",
+          width: 1400,
+          height: 874
         },
         {
-          src: "assets/projects/galactic-light.webp",
-          alt: "The same Galactic dashboard in light mode",
-          width: 1280,
-          height: 610
+          src: "assets/projects/galactic-earth-prime.webp",
+          alt: "Galactic Civilization Dashboard viewing Earth Prime with technology and happiness in the sidebar",
+          width: 1400,
+          height: 874
         }
       ],
+      live: "https://galactic-civilization-dashboard-bw3w5rjzfhanw896jfmvwm.streamlit.app/",
       source: "https://github.com/JatinChoudhary-07/galactic-civilization-dashboard"
     },
     {
@@ -220,9 +251,21 @@ window.DATA = {
       shots: [
         {
           src: "assets/projects/codefluent.webp",
-          alt: "CodeFluent landing screen with the wordmark and the initialise system button",
-          width: 1280,
-          height: 720
+          alt: "CodeFluent landing screen with the wordmark over a dotted grid and the initialise system button",
+          width: 1400,
+          height: 878
+        },
+        {
+          src: "assets/projects/codefluent-command.webp",
+          alt: "CodeFluent Command Center with the streak, daily hour count and current objective",
+          width: 1400,
+          height: 874
+        },
+        {
+          src: "assets/projects/codefluent-repository.webp",
+          alt: "CodeFluent repository with the activity graph, completed patterns and recent problems",
+          width: 1400,
+          height: 874
         }
       ],
       live: "https://jatinchoudhary-07.github.io/CodeFluent",

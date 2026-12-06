@@ -16,7 +16,7 @@ A single-page, mission-control themed portfolio. Plain HTML, CSS and JavaScript;
 | `krayasetu.html` | Standalone case study for KrayaSetu — problem, constraints, architecture, screenshot, demo video, decisions |
 | `case.css` | Styles used only by the case study page |
 | `docs/` | Ready-to-publish GitHub profile README and a short post on the scheduler |
-| `assets/` | Portrait, desk, manuscript page, hero backdrop, KrayaSetu dashboard capture, the two company logos, the favicon and seven certificate scans |
+| `assets/` | Portrait, desk, manuscript page, hero backdrop, the KrayaSetu dashboard captures, the six product UI pieces, the graphic design wall, one screenshot set per project, the two company logos, the favicon and seven certificate scans |
 | `resume.pdf` | The résumé, printed from `resume.html` with the browser's PDF engine |
 | `sitemap.xml`, `robots.txt` | Crawl files for the published site |
 
