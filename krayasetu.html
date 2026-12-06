@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261205c" />
-  <link rel="stylesheet" href="case.css?v=20261205c" />
+  <link rel="stylesheet" href="styles.css?v=20261205d" />
+  <link rel="stylesheet" href="case.css?v=20261205d" />
 </head>
 <body class="case-page">
 
@@ -246,6 +246,10 @@
         I would rather be exact here than sound finished. The repository is a research-grade
         prototype for a hackathon problem statement, not a system running against a real railway.
       </p>
+      <p>
+        There are no benchmark numbers on this page. The eight second cap, the worker count and seed 42
+        are settings, not measurements, and a timing on one laptop would say very little about another.
+      </p>
 
       <h3>Implemented</h3>
       <ul class="status-list">
@@ -274,12 +278,58 @@
 
       <p class="case__note">
         The accompanying manuscript, "Integrated Railway Maintenance Block Bundling", formalises the
-        compatibility model behind the bundling step and is accepted for publication.
+        compatibility model behind the bundling step, is accepted for publication, and is listed under
+        Research on the <a href="index.html#projects">portfolio</a>.
       </p>
     </section>
 
     <section class="case__section">
-      <span class="case__num">07 · Decisions</span>
+      <span class="case__num">07 · My part</span>
+      <h2>Six authors, and the three pieces I owned</h2>
+      <p>
+        The manuscript has six authors, so it is worth being precise about what I did. I owned the
+        scheduling core: the five minute slot model, the resource, precedence, headway and travel
+        constraints, the two pass objective, and the greedy fallback. I built the estimate side too:
+        the XGBoost duration and escalation models, their SHAP explanations and the confidence flags.
+        I built the dashboard: the corridor tree, the hourly timeline, the conflict markers and the
+        override payloads.
+      </p>
+      <p>
+        The corridor topology, the clustering experiments and the manuscript itself were shared work
+        with the other five authors, and Garima Jain guided the paper. Nothing here is a solo build.
+      </p>
+    </section>
+
+    <section class="case__section">
+      <span class="case__num">08 · Data and limits</span>
+      <h2>Synthetic corridors, and what that does to the numbers</h2>
+      <p>
+        Every plan on this page comes from generated data, not from a railway's own records. I
+        generated block sections, request volumes, durations and train movements so the solver could be
+        exercised at realistic size: several corridors, hundreds of requests, five minute resolution.
+      </p>
+      <p>
+        That is enough to show three things. The constraints can be satisfied at that size. The same
+        input with seed 42 returns the same schedule. And when CP SAT hits its limit, the fallback
+        returns a plan instead of hanging. It is not evidence about a real corridor. The request mix,
+        the durations and the disruption pattern are all mine, so a claim like "this saves a
+        percentage of closures" would be a claim about my generator, not about Indian Railways.
+      </p>
+    </section>
+
+    <section class="case__section">
+      <span class="case__num">09 · Challenges</span>
+      <h2>Where it got hard</h2>
+      <ul>
+        <li><strong>Deciding what a bundle is.</strong> Physical closeness is easy to compute. Operational compatibility is not: two repairs a short distance apart can be incompatible because of a crossing, a yard or a power block, and the corridor graph had to carry that rather than distance alone.</li>
+        <li><strong>Making the objective reviewable.</strong> My first weighted sum let a cheap weight trade away a safety critical repair. Two passes fixed it, at the cost of some total efficiency, and that trade is the part I would defend in review.</li>
+        <li><strong>Keeping two languages in step.</strong> The TypeScript contract and the Pydantic models were maintained by hand. Every new field was a chance for the two to drift, and codegen is the fix I did not get to.</li>
+        <li><strong>Reading the rulebook.</strong> The IRPWM coverage is partial. The manuals are in the repository, but the real depth of this problem is in that encoding, not in the solver.</li>
+      </ul>
+    </section>
+
+    <section class="case__section">
+      <span class="case__num">10 · Decisions</span>
       <h2>The choices I would defend in review</h2>
 
       <dl class="qa">
@@ -340,8 +390,8 @@
     </section>
 
     <section class="case__section">
-      <span class="case__num">08 · If I built it again</span>
-      <h2>What I would do differently</h2>
+      <span class="case__num">11 · Future improvements</span>
+      <h2>What I would add next</h2>
       <ul>
         <li><strong>Ship the contract as a generated schema.</strong> Keeping TypeScript and Pydantic in sync by hand worked, but codegen would have removed that class of bug entirely.</li>
         <li><strong>Record the demo sooner.</strong> The walkthrough above is recent. Until it existed, the only way to judge the dashboard was to run the repo yourself.</li>

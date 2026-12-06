@@ -1571,7 +1571,7 @@ html.js body.is-loading { overflow: hidden; }
 .tab[data-category="Languages"] .tab__dot { background: #7fe6ff; opacity: 1; }
 .tab[data-category="Frontend"] .tab__dot { background: #b9a9ff; opacity: 1; }
 .tab[data-category="Backend and Data"] .tab__dot { background: #7ff2d8; opacity: 1; }
-.tab[data-category="Python backend"] .tab__dot { background: #9af7c8; opacity: 1; }
+.tab[data-category="Learning"] .tab__dot { background: #9af7c8; opacity: 1; }
 .tab[data-category="Core CS"] .tab__dot { background: #ffd59e; opacity: 1; }
 .tab[data-category="Tools and Design"] .tab__dot { background: #ffb3d4; opacity: 1; }
 .tab[aria-pressed="true"] {
@@ -2753,4 +2753,53 @@ html.is-lite .reveal:not(.is-in),
 html.is-lite .split-line > span {
   opacity: 1;
   transform: none;
+}
+
+/* ---------- project card notes ----------
+   The role line says who did what, and the limit line says what the project
+   does not do, so no card reads as more finished than it is. */
+
+.card__role,
+.card__limit {
+  margin: 0;
+  font-size: 0.63rem;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: var(--dim);
+}
+
+.card__limit { color: rgba(255, 255, 255, 0.35); }
+
+/* The paper card links to the case study that explains the work. */
+.paper__case {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  border-bottom: 1px solid rgba(63, 232, 255, 0.35);
+}
+.paper__case:hover { border-bottom-color: var(--accent-2); }
+
+/* ---------- phones: nothing pushes past the screen ----------
+   The intro and the button row are centred, so cap them at the column they
+   sit in rather than letting a long line or five buttons set the width. */
+
+.hero__tagline { max-width: min(44ch, 100%); }
+.hero__actions { max-width: 100%; }
+
+/* Touch targets: the small text links in cards and rows get a taller box, so a
+   thumb can hit them without landing on the neighbour. */
+@media (max-width: 640px) {
+  .card__links .link,
+  .dcase__body .link,
+  .paper__case,
+  .hack__cert,
+  .footer__top {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 7px 0;
+  }
 }

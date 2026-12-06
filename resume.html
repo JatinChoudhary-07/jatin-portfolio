@@ -98,6 +98,15 @@
 
     .stack { font-family: var(--mono); font-size: 8.2pt; color: var(--faint); }
 
+    .entry__links { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 2px; }
+    .entry__links a {
+      font-family: var(--mono);
+      font-size: 7.8pt;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--rule);
+    }
+
     .skill-line { display: flex; gap: 10px; margin-bottom: 4px; font-size: 9.6pt; }
     .skill-line b {
       flex: none;
@@ -130,18 +139,24 @@
       .skill-line b { width: auto; }
     }
 
-    @page { size: A4; margin: 13mm; }
+    @page { size: A4; margin: 11mm; }
 
     @media print {
-      body { background: #fff; padding: 0; font-size: 9.7pt; line-height: 1.42; }
+      body { background: #fff; padding: 0; font-size: 9.3pt; line-height: 1.36; }
       .sheet { box-shadow: none; border-radius: 0; max-width: none; padding: 0; }
       a { text-decoration: none; }
-      section { break-inside: auto; margin-top: 13px; }
-      h2 { break-after: avoid; margin-bottom: 6px; }
-      .entry { break-inside: avoid; margin-bottom: 8px; }
+      section { break-inside: auto; margin-top: 11px; }
+      h2 { break-after: avoid; margin-bottom: 5px; padding-bottom: 3px; }
+      .head { padding-bottom: 10px; margin-bottom: 13px; }
+      h1 { font-size: 22pt; }
+      .entry { break-inside: avoid; margin-bottom: 6px; }
       .skill-line { break-inside: avoid; }
       li { margin-bottom: 2px; }
-      .footnote { margin-top: 14px; }
+      .footnote { margin-top: 12px; padding-top: 7px; }
+      .entry__links a { font-size: 7.8pt; }
+      /* Projects and the paper open the second page, so neither page ends up
+         with a lone entry stranded at the bottom. */
+      .print-break { break-before: page; margin-top: 0; }
     }
   </style>
 </head>
@@ -161,10 +176,11 @@
     <section>
       <h2>Profile</h2>
       <p>
-        Second year computer science student, learning by building. Most of my work is Python and C++ on the
-        backend, React and Tailwind in the browser, and Figma before that. KrayaSetu, a railway block bundling
-        scheduler, is the project I have spent the most time on and the basis of a conference paper. I am working
-        towards backend engineering, with Django, Flask and the core CS subjects behind them next on the list.
+        Second year computer science student, learning by building. Most of my work is Python, with C++ for
+        the parts that need it, React and Tailwind in the browser, and Figma before that. KrayaSetu, a railway
+        block bundling scheduler, is the project I have spent the most time on and the basis of a conference
+        paper. I am working towards backend engineering, with Django, Flask and the core CS subjects next on
+        the list.
       </p>
     </section>
 
@@ -214,14 +230,30 @@
     </section>
 
     <section>
+      <h2>Technical Skills</h2>
+      <div class="skill-line"><b>Languages</b><span>C · C++ · Python · Java · JavaScript · SQL</span></div>
+      <div class="skill-line"><b>Frontend</b><span>HTML and CSS · React · Tailwind CSS</span></div>
+      <div class="skill-line"><b>Backend and Data</b><span>FastAPI · Firebase · Pandas · Plotly · ReportLab · NetworkX · OR Tools</span></div>
+      <div class="skill-line"><b>Learning</b><span>Django · Flask · Node.js · PostgreSQL</span></div>
+      <div class="skill-line"><b>Core CS</b><span>DSA · OOP · DBMS · Operating systems · Computer networks</span></div>
+      <div class="skill-line"><b>Tools and Design</b><span>Figma · Canva · Elementor · Git · GitHub · VS Code</span></div>
+    </section>
+
+    <section class="print-break">
       <h2>Selected Projects</h2>
       <div class="entry">
         <div class="entry__top">
           <span class="entry__title">KrayaSetu, Railway Block Bundling</span>
           <span class="entry__date">Live</span>
         </div>
-        <p class="entry__sub">Groups compatible maintenance blocks into one track closure and schedules them. React and DHTMLX Gantt dashboard, FastAPI backend, OR Tools CP SAT solver with a greedy fallback, clustering and duration models.</p>
+        <p class="entry__sub">Groups compatible maintenance blocks into one track closure and schedules them. React and DHTMLX Gantt dashboard, FastAPI backend, OR Tools CP SAT solver with a greedy fallback, clustering and duration models. Runs on synthetic corridor data, not live railway feeds.</p>
         <p class="stack">React · TypeScript · FastAPI · OR Tools · NetworkX · XGBoost</p>
+        <p class="entry__links">
+          <a href="https://github.com/JatinChoudhary-07/KrayaSetuAI">Repository</a>
+          <a href="https://kraya-setu-ai.vercel.app/login">Live app</a>
+          <a href="https://www.youtube.com/watch?v=o1IN6zSxd50">Demo</a>
+          <a href="https://jatinchoudhary-07.github.io/jatin-portfolio/krayasetu.html">Case study</a>
+        </p>
       </div>
       <div class="entry">
         <div class="entry__top">
@@ -230,6 +262,11 @@
         </div>
         <p class="entry__sub">Students, faculty and administrators see different screens built on the same Firebase Auth and Firestore data, with role based access and grievance tracking.</p>
         <p class="stack">HTML · CSS · JavaScript · Firebase Auth · Firestore</p>
+        <p class="entry__links">
+          <a href="https://github.com/JatinChoudhary-07/CORE---Campus-Operations-and-Resource-Engine">Repository</a>
+          <a href="https://aegis-protocol-bd795.web.app">Live app</a>
+          <a href="https://youtu.be/t9xWkvJCmsc">Demo</a>
+        </p>
       </div>
       <div class="entry">
         <div class="entry__top">
@@ -238,6 +275,10 @@
         </div>
         <p class="entry__sub">Solved problems sorted by topic and difficulty, with a review list. Browser only, no build step, no account and no server.</p>
         <p class="stack">HTML · CSS · JavaScript · Tailwind</p>
+        <p class="entry__links">
+          <a href="https://github.com/JatinChoudhary-07/CodeFluent">Repository</a>
+          <a href="https://jatinchoudhary-07.github.io/CodeFluent">Live app</a>
+        </p>
       </div>
       <div class="entry">
         <div class="entry__top">
@@ -246,6 +287,10 @@
         </div>
         <p class="entry__sub">Attendance built around a real B.Tech timetable: Firestore sync, projections for how many lectures can be missed, holidays and cancelled classes skipped. Installs as an app.</p>
         <p class="stack">JavaScript · Firebase Auth · Firestore · PWA</p>
+        <p class="entry__links">
+          <a href="https://github.com/JatinChoudhary-07/75Sync-Attendance-Manager-for-college-students">Repository</a>
+          <a href="https://jatinchoudhary-07.github.io/75Sync-Attendance-Manager-for-college-students">Live app</a>
+        </p>
       </div>
       <div class="entry">
         <div class="entry__top">
@@ -254,6 +299,9 @@
         </div>
         <p class="entry__sub">A Streamlit dashboard for invented civilisations: Pandas for the numbers, Plotly for the comparisons and ReportLab for the PDF briefing.</p>
         <p class="stack">Python · Streamlit · Pandas · Plotly · ReportLab</p>
+        <p class="entry__links">
+          <a href="https://github.com/JatinChoudhary-07/galactic-civilization-dashboard">Repository</a>
+        </p>
       </div>
       <div class="entry">
         <div class="entry__top">
@@ -262,6 +310,9 @@
         </div>
         <p class="entry__sub">Java Swing library desk: catalogue, members, issue and return, overdue fines and local file storage. It began as a console project and grew a GUI.</p>
         <p class="stack">Java · Java Swing · OOP · File I/O</p>
+        <p class="entry__links">
+          <a href="https://github.com/JatinChoudhary-07/Advanced_Library_Management_System_Java">Repository</a>
+        </p>
       </div>
     </section>
 
@@ -276,16 +327,6 @@
         <p class="stack">Constraint programming · OR Tools · six authors · guide Garima Jain</p>
         <p class="stack">Accepted for publication, not yet published. Presented at the National Conference on Advanced Computer Science and Information Technology.</p>
       </div>
-    </section>
-
-    <section>
-      <h2>Technical Skills</h2>
-      <div class="skill-line"><b>Languages</b><span>C · C++ · Python · Java · JavaScript · SQL</span></div>
-      <div class="skill-line"><b>Frontend</b><span>HTML and CSS · React · Next.js · Tailwind CSS</span></div>
-      <div class="skill-line"><b>Backend and Data</b><span>FastAPI · Firebase · Pandas · Plotly · ReportLab · NetworkX · OR Tools</span></div>
-      <div class="skill-line"><b>Python backend</b><span>Django · Flask</span></div>
-      <div class="skill-line"><b>Core CS</b><span>DSA · OOP · DBMS · Operating systems · Computer networks</span></div>
-      <div class="skill-line"><b>Tools and Design</b><span>Figma · Canva · Elementor · Git · GitHub · VS Code</span></div>
     </section>
 
     <section>

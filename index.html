@@ -55,7 +55,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
   <!-- bump ?v= on every deploy: GitHub Pages caches these for 10 minutes, and
        a stale stylesheet next to fresh markup renders the page unstyled -->
-  <link rel="stylesheet" href="styles.css?v=20261205c" />
+  <link rel="stylesheet" href="styles.css?v=20261205d" />
 
   <script type="importmap">
     {
@@ -122,12 +122,14 @@
             <span class="hero__word hero__last" id="hero-last">Choudhary</span>
           </h1>
           <p class="hero__tagline">
-            <span class="hero__typed" id="tagline">Computer science student. I build scheduling tools and small web apps, and I'm learning backend engineering as I go.</span><span class="caret" aria-hidden="true"></span>
+            <span class="hero__typed" id="tagline">Second year computer science student. I build constraint solvers for railway maintenance and the interfaces around them, and I am working towards backend engineering.</span><span class="caret" aria-hidden="true"></span>
           </p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="#projects">View projects</a>
             <button class="btn btn--ghost" type="button" data-open-resume>Résumé</button>
             <a class="btn btn--ghost" href="https://github.com/JatinChoudhary-07" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--ghost" href="https://www.linkedin.com/in/jatin-choudhary-390336378" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--ghost" href="#contact">Contact</a>
           </div>
         </div>
         <a class="scrollcue mono" href="#about"><span>Scroll</span><i aria-hidden="true"></i></a>
@@ -194,6 +196,8 @@
             <h3 class="card__title">KrayaSetu</h3>
             <p class="card__desc">Maintenance jobs often need the same stretch of track at the same time. KrayaSetu groups compatible blocks into one closure and schedules them. The repository has a React and DHTMLX Gantt dashboard, a FastAPI backend, an OR Tools CP SAT solver with a greedy fallback, and clustering and duration models on top. The dashboard is live on Vercel, so sign in and try it.</p>
             <ul class="chips"><li class="chip">React</li><li class="chip">TypeScript</li><li class="chip">FastAPI</li><li class="chip">OR Tools</li><li class="chip">NetworkX</li><li class="chip">XGBoost</li></ul>
+            <p class="card__role mono">Team of six: solver, ML modules and dashboard</p>
+            <p class="card__limit mono">Limit: runs on synthetic corridor data, not live railway feeds.</p>
             <div class="card__links">
               <a class="link" href="krayasetu.html">Case study <span aria-hidden="true">→</span></a>
               <a class="link" href="https://kraya-setu-ai.vercel.app/login" target="_blank" rel="noopener">Live app <span aria-hidden="true">↗</span></a>
@@ -212,6 +216,7 @@
             <h3 class="card__title">CORE</h3>
             <p class="card__desc">A campus platform where students, faculty and administrators each get a different view of the same data. Built as a static front end on Firebase Auth and Firestore, with role based screens and grievance tracking. This is where I first had to think about who is allowed to see what.</p>
             <ul class="chips"><li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">JavaScript</li><li class="chip">Firebase Auth</li><li class="chip">Firestore</li></ul>
+            <p class="card__limit mono">Limit: a static front end, so the access rules live in Firestore rules, not in a server.</p>
             <div class="card__links">
               <a class="link" href="https://aegis-protocol-bd795.web.app" target="_blank" rel="noopener">Live app <span aria-hidden="true">↗</span></a>
               <a class="link" href="https://youtu.be/t9xWkvJCmsc" target="_blank" rel="noopener">Demo <span aria-hidden="true">↗</span></a>
@@ -229,6 +234,7 @@
             <h3 class="card__title">75Sync</h3>
             <p class="card__desc">An attendance tracker built around a real B.Tech timetable. It syncs through Firestore, works out how many lectures you can still miss before 75 percent, and ignores holidays and cancelled classes. It installs like an app through a service worker.</p>
             <ul class="chips"><li class="chip">JavaScript</li><li class="chip">Firebase Auth</li><li class="chip">Firestore</li><li class="chip">PWA</li></ul>
+            <p class="card__limit mono">Limit: built around one B.Tech timetable, so you enter your own subjects and holidays.</p>
             <div class="card__links">
               <a class="link" href="https://jatinchoudhary-07.github.io/75Sync-Attendance-Manager-for-college-students" target="_blank" rel="noopener">Live app <span aria-hidden="true">↗</span></a>
               <a class="link" href="https://github.com/JatinChoudhary-07/75Sync-Attendance-Manager-for-college-students" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
@@ -245,6 +251,7 @@
             <h3 class="card__title">Galactic Civilization Dashboard</h3>
             <p class="card__desc">A Streamlit dashboard for invented civilisations, which started as an excuse to practise data work. Pandas holds the numbers, Plotly draws the comparisons and ReportLab writes the PDF briefing. The fun part was deciding which metrics make a civilisation worth watching.</p>
             <ul class="chips"><li class="chip">Python</li><li class="chip">Streamlit</li><li class="chip">Pandas</li><li class="chip">Plotly</li><li class="chip">ReportLab</li></ul>
+            <p class="card__limit mono">Limit: the civilisations are invented, so every number is illustrative.</p>
             <div class="card__links">
               <a class="link" href="https://github.com/JatinChoudhary-07/galactic-civilization-dashboard" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
             </div>
@@ -260,6 +267,7 @@
             <h3 class="card__title">Library Management System</h3>
             <p class="card__desc">A library desk application in Java Swing: catalogue, members, issue and return, overdue fines and local file storage. It began as a console project in first year and grew a GUI, which is where most of my OOP practice came from.</p>
             <ul class="chips"><li class="chip">Java</li><li class="chip">Java Swing</li><li class="chip">OOP</li><li class="chip">File I/O</li></ul>
+            <p class="card__limit mono">Limit: one desktop at a time, and the records are local files.</p>
             <div class="card__links">
               <a class="link" href="https://github.com/JatinChoudhary-07/Advanced_Library_Management_System_Java" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
             </div>
@@ -275,6 +283,7 @@
             <h3 class="card__title">CodeFluent</h3>
             <p class="card__desc">I kept forgetting problems I had already solved, so this keeps them sorted by topic and difficulty with a review list. Plain HTML, CSS and JavaScript, Tailwind from a CDN, no build step, and everything stays in the browser. No account, no server, no AI.</p>
             <ul class="chips"><li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">JavaScript</li><li class="chip">Tailwind</li><li class="chip">Chart.js</li></ul>
+            <p class="card__limit mono">Limit: everything stays in this browser, so clearing site data clears the list.</p>
             <div class="card__links">
               <a class="link" href="https://jatinchoudhary-07.github.io/CodeFluent" target="_blank" rel="noopener">Live app <span aria-hidden="true">↗</span></a>
               <a class="link" href="https://github.com/JatinChoudhary-07/CodeFluent" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
@@ -300,6 +309,7 @@
                 <p class="paper__summary">A framework that groups compatible railway maintenance blocks so fewer track closures are needed without breaking operating rules. It separates physical closeness from operational compatibility, turns the plan into a constraint problem, and treats machine learning estimates as inputs rather than decisions. Tested on synthetic Indian Railways data.</p>
                 <p class="paper__authors"><b>Pranav Dubey</b><span class="paper__dot" aria-hidden="true">·</span><b>Dhruv Rajput</b><span class="paper__dot" aria-hidden="true">·</span><b>Ananya Mishra</b><span class="paper__dot" aria-hidden="true">·</span><b>Azeem Ahmad</b><span class="paper__dot" aria-hidden="true">·</span><b>Jyotirmaya Lodhi</b><span class="paper__dot" aria-hidden="true">·</span><b>Jatin Choudhary</b></p>
                 <p class="paper__meta mono">National Conference on Advanced Computer Science and Information Technology · with five teammates · guide Garima Jain</p>
+                <a class="paper__case mono" href="krayasetu.html">Read the case study <span aria-hidden="true">→</span></a>
                 <a class="paper__cert" href="assets/conference_presentation.webp" target="_blank" rel="noopener" data-cert-open="0">
                   <img src="assets/conference_presentation.webp" alt="Certificate of presentation for the integrated railway maintenance block bundling paper" width="1200" height="900" loading="lazy" decoding="async" />
                   <span class="paper__certlabel mono">Presentation certificate <span aria-hidden="true">↗</span></span>
@@ -493,7 +503,7 @@
              Keep the two in step. -->
         <div class="design" id="design-grid">
           <article class="dcase reveal">
-            <div class="dcase__shot"><img src="assets/design-prism.webp" alt="PRISM smart glasses concept with player, weather and time widgets floating around a portrait" loading="lazy" decoding="async" /></div>
+            <div class="dcase__shot"><img src="assets/design-prism.webp" alt="PRISM smart glasses concept with player, weather and time widgets floating around a portrait" width="1400" height="939" loading="lazy" decoding="async" /></div>
             <div class="dcase__body">
               <p class="dcase__kind mono">UI design, Xenon Media</p>
               <h3 class="dcase__title">PRISM</h3>
@@ -504,7 +514,7 @@
             </div>
           </article>
           <article class="dcase reveal">
-            <div class="dcase__shot"><img src="assets/design-temptation.webp" alt="Temptation beauty and skincare landing page shown on a laptop" loading="lazy" decoding="async" /></div>
+            <div class="dcase__shot"><img src="assets/design-temptation.webp" alt="Temptation beauty and skincare landing page shown on a laptop" width="1400" height="948" loading="lazy" decoding="async" /></div>
             <div class="dcase__body">
               <p class="dcase__kind mono">UI design, Xenon Media</p>
               <h3 class="dcase__title">Temptation</h3>
@@ -515,7 +525,7 @@
             </div>
           </article>
           <article class="dcase reveal">
-            <div class="dcase__shot"><img src="assets/design-faithways.webp" alt="FaithWays travel app screens with ride options and city packages" loading="lazy" decoding="async" /></div>
+            <div class="dcase__shot"><img src="assets/design-faithways.webp" alt="FaithWays travel app screens with ride options and city packages" width="1400" height="936" loading="lazy" decoding="async" /></div>
             <div class="dcase__body">
               <p class="dcase__kind mono">UI design, Xenon Media</p>
               <h3 class="dcase__title">FaithWays</h3>
@@ -526,7 +536,7 @@
             </div>
           </article>
           <article class="dcase reveal">
-            <div class="dcase__shot"><img src="assets/design-bloop.webp" alt="Bloop app screens showing a profile, a collection grid and seller setup" loading="lazy" decoding="async" /></div>
+            <div class="dcase__shot"><img src="assets/design-bloop.webp" alt="Bloop app screens showing a profile, a collection grid and seller setup" width="1400" height="938" loading="lazy" decoding="async" /></div>
             <div class="dcase__body">
               <p class="dcase__kind mono">UI design, Xenon Media</p>
               <h3 class="dcase__title">Bloop</h3>
@@ -537,7 +547,7 @@
             </div>
           </article>
           <article class="dcase reveal">
-            <div class="dcase__shot"><img src="assets/design-moo.webp" alt="Moo music app screens with a now playing view, library and reels" loading="lazy" decoding="async" /></div>
+            <div class="dcase__shot"><img src="assets/design-moo.webp" alt="Moo music app screens with a now playing view, library and reels" width="1400" height="935" loading="lazy" decoding="async" /></div>
             <div class="dcase__body">
               <p class="dcase__kind mono">UI design, Xenon Media</p>
               <h3 class="dcase__title">Moo</h3>
@@ -632,7 +642,7 @@
               <button class="tab" type="button" aria-pressed="false" data-category="Languages"><i class="tab__dot" aria-hidden="true"></i>Languages</button>
               <button class="tab" type="button" aria-pressed="false" data-category="Frontend"><i class="tab__dot" aria-hidden="true"></i>Frontend</button>
               <button class="tab" type="button" aria-pressed="false" data-category="Backend and Data"><i class="tab__dot" aria-hidden="true"></i>Backend and Data</button>
-              <button class="tab" type="button" aria-pressed="false" data-category="Python backend"><i class="tab__dot" aria-hidden="true"></i>Python backend</button>
+              <button class="tab" type="button" aria-pressed="false" data-category="Learning"><i class="tab__dot" aria-hidden="true"></i>Learning</button>
               <button class="tab" type="button" aria-pressed="false" data-category="Core CS"><i class="tab__dot" aria-hidden="true"></i>Core CS</button>
               <button class="tab" type="button" aria-pressed="false" data-category="Tools and Design"><i class="tab__dot" aria-hidden="true"></i>Tools and Design</button>
             </div>
@@ -645,28 +655,29 @@
               <li class="skill" style="--i:5"><span>SQL</span><span class="skill__cat">Languages</span></li>
               <li class="skill" style="--i:6"><span>HTML and CSS</span><span class="skill__cat">Frontend</span></li>
               <li class="skill" style="--i:7"><span>React</span><span class="skill__cat">Frontend</span></li>
-              <li class="skill" style="--i:8"><span>Next.js</span><span class="skill__cat">Frontend</span></li>
-              <li class="skill" style="--i:9"><span>Tailwind CSS</span><span class="skill__cat">Frontend</span></li>
-              <li class="skill" style="--i:10"><span>FastAPI</span><span class="skill__cat">Backend</span></li>
-              <li class="skill" style="--i:11"><span>Firebase</span><span class="skill__cat">Backend</span></li>
-              <li class="skill" style="--i:12"><span>Pandas</span><span class="skill__cat">Backend</span></li>
-              <li class="skill" style="--i:13"><span>Plotly</span><span class="skill__cat">Backend</span></li>
-              <li class="skill" style="--i:14"><span>ReportLab</span><span class="skill__cat">Backend</span></li>
-              <li class="skill" style="--i:15"><span>NetworkX</span><span class="skill__cat">Backend</span></li>
-              <li class="skill" style="--i:16"><span>OR Tools</span><span class="skill__cat">Backend</span></li>
-              <li class="skill" style="--i:17"><span>Django</span><span class="skill__cat">Python</span></li>
-              <li class="skill" style="--i:18"><span>Flask</span><span class="skill__cat">Python</span></li>
-              <li class="skill" style="--i:19"><span>DSA</span><span class="skill__cat">Core</span></li>
-              <li class="skill" style="--i:20"><span>OOP</span><span class="skill__cat">Core</span></li>
-              <li class="skill" style="--i:21"><span>DBMS</span><span class="skill__cat">Core</span></li>
-              <li class="skill" style="--i:22"><span>Operating systems</span><span class="skill__cat">Core</span></li>
-              <li class="skill" style="--i:23"><span>Computer networks</span><span class="skill__cat">Core</span></li>
-              <li class="skill" style="--i:24"><span>Figma</span><span class="skill__cat">Tools</span></li>
-              <li class="skill" style="--i:25"><span>Canva</span><span class="skill__cat">Tools</span></li>
-              <li class="skill" style="--i:26"><span>Elementor</span><span class="skill__cat">Tools</span></li>
-              <li class="skill" style="--i:27"><span>Git</span><span class="skill__cat">Tools</span></li>
-              <li class="skill" style="--i:28"><span>GitHub</span><span class="skill__cat">Tools</span></li>
-              <li class="skill" style="--i:29"><span>VS Code</span><span class="skill__cat">Tools</span></li>
+              <li class="skill" style="--i:8"><span>Tailwind CSS</span><span class="skill__cat">Frontend</span></li>
+              <li class="skill" style="--i:9"><span>FastAPI</span><span class="skill__cat">Backend</span></li>
+              <li class="skill" style="--i:10"><span>Firebase</span><span class="skill__cat">Backend</span></li>
+              <li class="skill" style="--i:11"><span>Pandas</span><span class="skill__cat">Backend</span></li>
+              <li class="skill" style="--i:12"><span>Plotly</span><span class="skill__cat">Backend</span></li>
+              <li class="skill" style="--i:13"><span>ReportLab</span><span class="skill__cat">Backend</span></li>
+              <li class="skill" style="--i:14"><span>NetworkX</span><span class="skill__cat">Backend</span></li>
+              <li class="skill" style="--i:15"><span>OR Tools</span><span class="skill__cat">Backend</span></li>
+              <li class="skill" style="--i:16"><span>Django</span><span class="skill__cat">Learning</span></li>
+              <li class="skill" style="--i:17"><span>Flask</span><span class="skill__cat">Learning</span></li>
+              <li class="skill" style="--i:18"><span>Node.js</span><span class="skill__cat">Learning</span></li>
+              <li class="skill" style="--i:19"><span>PostgreSQL</span><span class="skill__cat">Learning</span></li>
+              <li class="skill" style="--i:20"><span>DSA</span><span class="skill__cat">Core</span></li>
+              <li class="skill" style="--i:21"><span>OOP</span><span class="skill__cat">Core</span></li>
+              <li class="skill" style="--i:22"><span>DBMS</span><span class="skill__cat">Core</span></li>
+              <li class="skill" style="--i:23"><span>Operating systems</span><span class="skill__cat">Core</span></li>
+              <li class="skill" style="--i:24"><span>Computer networks</span><span class="skill__cat">Core</span></li>
+              <li class="skill" style="--i:25"><span>Figma</span><span class="skill__cat">Tools</span></li>
+              <li class="skill" style="--i:26"><span>Canva</span><span class="skill__cat">Tools</span></li>
+              <li class="skill" style="--i:27"><span>Elementor</span><span class="skill__cat">Tools</span></li>
+              <li class="skill" style="--i:28"><span>Git</span><span class="skill__cat">Tools</span></li>
+              <li class="skill" style="--i:29"><span>GitHub</span><span class="skill__cat">Tools</span></li>
+              <li class="skill" style="--i:30"><span>VS Code</span><span class="skill__cat">Tools</span></li>
             </ul>
           </div>
         </div>
@@ -893,9 +904,9 @@
     <p class="noscript">JavaScript is off. Everything written here is readable without it, only the 3D planet views, the skill filter and the image viewer need it.</p>
   </noscript>
 
-  <script src="data.js?v=20261205c"></script>
-  <script src="app.js?v=20261205c"></script>
-  <script src="effects.js?v=20261205c"></script>
+  <script src="data.js?v=20261205d"></script>
+  <script src="app.js?v=20261205d"></script>
+  <script src="effects.js?v=20261205d"></script>
   <!-- The 3D scene is the one heavy download here, so it is fetched after the
        content and skipped outright on the still version. -->
   <script>
@@ -907,7 +918,7 @@
       }
       var scene = document.createElement('script');
       scene.type = 'module';
-      scene.src = 'sky.js?v=20261205c';
+      scene.src = 'sky.js?v=20261205d';
       document.body.appendChild(scene);
     })();
   </script>

@@ -5,11 +5,11 @@ window.DATA = {
     name: "Jatin Choudhary",
     first: "Jatin",
     last: "Choudhary",
-    role: "Computer science student",
+    role: "Computer science student, backend engineering",
     location: "Indore, India",
     email: "choudharyjatin.3110@gmail.com",
     taglines: [
-      "Computer science student. I build scheduling tools and small web apps, and I'm learning backend engineering as I go."
+      "Second year computer science student. I build constraint solvers for railway maintenance and the interfaces around them, and I am working towards backend engineering."
     ],
     about:
       "I'm in my second year of a computer science degree, and most of what I know came from trying to build something and getting stuck. I like problems with hard rules: timetables, attendance, maintenance windows, the kind where a small mistake shows up straight away. KrayaSetu grew out of one of those and it is still the project I have spent the most time on. Most of my code is Python, with C++ for the parts that need it, React and Tailwind for interfaces, and Figma before any of that. Outside of that I read about space, Greek and Egyptian myth, play story heavy games and follow football. Right now I am looking for an internship where I can work on backend systems and learn from people who have been doing it longer than me.",
@@ -85,6 +85,8 @@ window.DATA = {
       description:
         "Maintenance jobs often need the same stretch of track at the same time. KrayaSetu groups compatible blocks into one closure and schedules them. The repository has a React and DHTMLX Gantt dashboard, a FastAPI backend, an OR Tools CP SAT solver with a greedy fallback, and clustering and duration models on top. The dashboard is live on Vercel, so sign in and try it.",
       tech: ["React", "TypeScript", "FastAPI", "OR Tools", "NetworkX", "XGBoost"],
+      role: "Team of six: solver, ML modules and dashboard",
+      limits: "Runs on synthetic corridor data, not live railway feeds.",
       live: "https://kraya-setu-ai.vercel.app/login",
       demo: "https://www.youtube.com/watch?v=o1IN6zSxd50",
       case: "krayasetu.html",
@@ -99,6 +101,7 @@ window.DATA = {
       description:
         "A campus platform where students, faculty and administrators each get a different view of the same data. Built as a static front end on Firebase Auth and Firestore, with role based screens and grievance tracking. This is where I first had to think about who is allowed to see what.",
       tech: ["HTML", "CSS", "JavaScript", "Firebase Auth", "Firestore"],
+      limits: "A static front end, so the access rules live in Firestore rules, not in a server.",
       live: "https://aegis-protocol-bd795.web.app",
       demo: "https://youtu.be/t9xWkvJCmsc",
       source: "https://github.com/JatinChoudhary-07/CORE---Campus-Operations-and-Resource-Engine"
@@ -112,6 +115,7 @@ window.DATA = {
       description:
         "An attendance tracker built around a real B.Tech timetable. It syncs through Firestore, works out how many lectures you can still miss before 75 percent, and ignores holidays and cancelled classes. It installs like an app through a service worker.",
       tech: ["JavaScript", "Firebase Auth", "Firestore", "PWA"],
+      limits: "Built around one B.Tech timetable, so you enter your own subjects and holidays.",
       live: "https://jatinchoudhary-07.github.io/75Sync-Attendance-Manager-for-college-students",
       source: "https://github.com/JatinChoudhary-07/75Sync-Attendance-Manager-for-college-students"
     },
@@ -124,6 +128,7 @@ window.DATA = {
       description:
         "A Streamlit dashboard for invented civilisations, which started as an excuse to practise data work. Pandas holds the numbers, Plotly draws the comparisons and ReportLab writes the PDF briefing. The fun part was deciding which metrics make a civilisation worth watching.",
       tech: ["Python", "Streamlit", "Pandas", "Plotly", "ReportLab"],
+      limits: "The civilisations are invented, so every number is illustrative.",
       source: "https://github.com/JatinChoudhary-07/galactic-civilization-dashboard"
     },
     {
@@ -135,6 +140,7 @@ window.DATA = {
       description:
         "A library desk application in Java Swing: catalogue, members, issue and return, overdue fines and local file storage. It began as a console project in first year and grew a GUI, which is where most of my OOP practice came from.",
       tech: ["Java", "Java Swing", "OOP", "File I/O"],
+      limits: "One desktop at a time, and the records are local files.",
       source: "https://github.com/JatinChoudhary-07/Advanced_Library_Management_System_Java"
     },
     {
@@ -146,6 +152,7 @@ window.DATA = {
       description:
         "I kept forgetting problems I had already solved, so this keeps them sorted by topic and difficulty with a review list. Plain HTML, CSS and JavaScript, Tailwind from a CDN, no build step, and everything stays in the browser. No account, no server, no AI.",
       tech: ["HTML", "CSS", "JavaScript", "Tailwind", "Chart.js"],
+      limits: "Everything stays in this browser, so clearing site data clears the list.",
       live: "https://jatinchoudhary-07.github.io/CodeFluent",
       source: "https://github.com/JatinChoudhary-07/CodeFluent"
     }
@@ -165,6 +172,8 @@ window.DATA = {
       tags: ["Smart glasses", "UI concept"],
       image: "assets/design-prism.webp",
       imageAlt: "PRISM smart glasses concept with player, weather and time widgets floating around a portrait",
+      width: 1400,
+      height: 939,
       link: "https://www.behance.net/gallery/238828303/PRISM-Minimal-AR-Smart-Glasses-UI-Concept",
       action: "Behance",
       external: true
@@ -178,6 +187,8 @@ window.DATA = {
       tags: ["Storefront UI", "UI concept"],
       image: "assets/design-temptation.webp",
       imageAlt: "Temptation beauty and skincare landing page shown on a laptop",
+      width: 1400,
+      height: 948,
       link: "https://www.behance.net/gallery/240214291/Temptation",
       action: "Behance",
       external: true
@@ -191,6 +202,8 @@ window.DATA = {
       tags: ["Mobile UI", "Travel"],
       image: "assets/design-faithways.webp",
       imageAlt: "FaithWays travel app screens with ride options and city packages",
+      width: 1400,
+      height: 936,
       link: "https://www.linkedin.com/feed/update/urn:li:activity:7400229299980709888",
       action: "LinkedIn",
       external: true
@@ -204,6 +217,8 @@ window.DATA = {
       tags: ["Mobile UI", "Marketplace"],
       image: "assets/design-bloop.webp",
       imageAlt: "Bloop app screens showing a profile, a collection grid and seller setup",
+      width: 1400,
+      height: 938,
       link: "https://www.behance.net/gallery/238122305/Social-E-Commerce-App-UI",
       action: "Behance",
       external: true
@@ -217,6 +232,8 @@ window.DATA = {
       tags: ["Mobile UI", "Music"],
       image: "assets/design-moo.webp",
       imageAlt: "Moo music app screens with a now playing view, library and reels",
+      width: 1400,
+      height: 935,
       link: "https://dribbble.com/shots/23706627-A-Music-App-UI",
       action: "Dribbble",
       external: true
@@ -289,6 +306,7 @@ window.DATA = {
       subtitle:
         "A Conceptual Decision Support Framework for Coordinated Railway Maintenance Block Planning",
       status: "Conference paper",
+      case: "krayasetu.html",
       meta: "National Conference on Advanced Computer Science and Information Technology · with five teammates",
       authors: ["Pranav Dubey", "Dhruv Rajput", "Ananya Mishra", "Azeem Ahmad", "Jyotirmaya Lodhi", "Jatin Choudhary"],
       guide: "Garima Jain",
@@ -312,15 +330,15 @@ window.DATA = {
     },
     {
       category: "Frontend",
-      items: ["HTML and CSS", "React", "Next.js", "Tailwind CSS"]
+      items: ["HTML and CSS", "React", "Tailwind CSS"]
     },
     {
       category: "Backend and Data",
       items: ["FastAPI", "Firebase", "Pandas", "Plotly", "ReportLab", "NetworkX", "OR Tools"]
     },
     {
-      category: "Python backend",
-      items: ["Django", "Flask"]
+      category: "Learning",
+      items: ["Django", "Flask", "Node.js", "PostgreSQL"]
     },
     {
       category: "Core CS",

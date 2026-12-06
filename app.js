@@ -215,6 +215,8 @@
           <h3 class="card__title">${esc(p.title)}</h3>
           <p class="card__desc">${esc(p.description)}</p>
           <ul class="chips">${p.tech.map((t) => `<li class="chip">${esc(t)}</li>`).join('')}</ul>
+          ${p.role ? `<p class="card__role mono">${esc(p.role)}</p>` : ''}
+          ${p.limits ? `<p class="card__limit mono">Limit: ${esc(p.limits)}</p>` : ''}
           <div class="card__links">
             ${p.case ? `<a class="link" href="${esc(p.case)}">Case study <span aria-hidden="true">→</span></a>` : ''}
             ${p.live ? `<a class="link" href="${esc(p.live)}" target="_blank" rel="noopener">Live app <span aria-hidden="true">↗</span></a>` : ''}
@@ -244,6 +246,7 @@
             <p class="paper__summary">${esc(p.summary)}</p>
             <p class="paper__authors">${p.authors.map((a) => `<b>${esc(a)}</b>`).join('<span class="paper__dot" aria-hidden="true">·</span>')}</p>
             <p class="paper__meta mono">${esc(p.meta)}${p.guide ? ` · guide ${esc(p.guide)}` : ''}</p>
+            ${p.case ? `<a class="paper__case mono" href="${esc(p.case)}">Read the case study <span aria-hidden="true">→</span></a>` : ''}
             ${
               p.cert
                 ? `<a class="paper__cert" href="${esc(p.cert.src)}" target="_blank" rel="noopener" data-cert-open="${certIndexBySrc.get(p.cert.src) ?? ''}">
@@ -311,7 +314,9 @@
         <article class="dcase reveal">
           ${
             d.image
-              ? `<div class="dcase__shot"><img src="${esc(d.image)}" alt="${esc(d.imageAlt || d.title)}" loading="lazy" decoding="async" /></div>`
+              ? `<div class="dcase__shot"><img src="${esc(d.image)}" alt="${esc(d.imageAlt || d.title)}"${
+                  d.width ? ` width="${d.width}" height="${d.height}"` : ''
+                } loading="lazy" decoding="async" /></div>`
               : `<div class="dcase__shot dcase__shot--type" aria-hidden="true"><span>${esc(d.mark || d.title)}</span></div>`
           }
           <div class="dcase__body">

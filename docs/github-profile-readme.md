@@ -1,8 +1,8 @@
 # Jatin Choudhary
 
 B.Tech Computer Science (2025–2029) at SATI, Vidisha. I build constraint solvers, campus
-platforms and the interfaces around them — Python and C++ on the backend, React and
-Next.js on the front, Figma before either.
+platforms and the interfaces around them. Python and C++ on the backend, React on the
+front, Figma before either.
 
 **Portfolio:** [jatinchoudhary-07.github.io/jatin-portfolio](https://jatinchoudhary-07.github.io/jatin-portfolio/) ·
 **Résumé:** [resume](https://jatinchoudhary-07.github.io/jatin-portfolio/resume.html) ·
@@ -14,8 +14,10 @@ Next.js on the front, Figma before either.
 
 - **KrayaSetu** — railway maintenance block bundling. OR-Tools CP-SAT over 5-minute
   possessions, XGBoost P80 duration estimates, React + DHTMLX Gantt dashboard.
-  [Case study](https://jatinchoudhary-07.github.io/jatin-portfolio/krayasetu.html)
+  [Case study](https://jatinchoudhary-07.github.io/jatin-portfolio/krayasetu.html) ·
+  [Demo](https://www.youtube.com/watch?v=o1IN6zSxd50)
 - **CORE** — campus operations engine with role-based dashboards, deployed on Firebase.
+  [Demo](https://youtu.be/t9xWkvJCmsc)
 - 275 LeetCode problems, and **CodeFluent**, the tracker I built so they stay solved.
 
 ### Selected repositories
@@ -32,8 +34,10 @@ Next.js on the front, Figma before either.
 ### Toolbox
 
 `Python` `C++` `C` `Java` `JavaScript` `TypeScript` `SQL`
-`React` `Next.js` `Tailwind` `Three.js` `FastAPI` `Node.js`
-`PostgreSQL` `PostGIS` `Firebase` `Supabase` `OR-Tools` `NetworkX` `Pandas` `Figma`
+`React` `Tailwind` `FastAPI` `Firebase` `OR-Tools` `NetworkX` `Pandas` `Plotly` `Streamlit`
+`Three.js` `Figma` `Git` `Linux basics`
+
+Learning next: `Django` `Flask` `Node.js` `PostgreSQL`
 
 ---
 
