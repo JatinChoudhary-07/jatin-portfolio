@@ -352,21 +352,6 @@ window.DATA = {
       link: "https://dribbble.com/shots/23706627-A-Music-App-UI",
       action: "Dribbble",
       external: true
-    },
-    {
-      kind: "UI design",
-      title: "Wheel Vault",
-      subtitle: "Car collection app",
-      summary:
-        "A car collection app built around collect cars, make friends and flex: a shelf of cars, collector profiles and a garage to show off. Personal UI design project, with a dark high contrast cover and a phone mockup.",
-      tags: ["Mobile UI", "Automotive"],
-      image: "assets/design-car-collectors.webp",
-      imageAlt: "Wheel Vault car collection app cover with a car on a track, the title and a phone mockup",
-      width: 1400,
-      height: 938,
-      link: "https://www.behance.net/gallery/225231749/Car-Collectors-App-Design",
-      action: "Behance",
-      external: true
     }
   ],
 
