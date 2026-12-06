@@ -656,6 +656,13 @@ window.DATA = {
       note: "275 problems solved",
       action: "View profile",
       href: "https://leetcode.com/u/JatinChoudhary-07/"
+    },
+    {
+      platform: "Instagram",
+      handle: "@thedarknight3110",
+      note: "Personal, private account",
+      action: "View profile",
+      href: "https://www.instagram.com/thedarknight3110/"
     }
   ],
 
