@@ -87,6 +87,14 @@ window.DATA = {
       tech: ["React", "TypeScript", "FastAPI", "OR Tools", "NetworkX", "XGBoost"],
       role: "Team of six: solver, ML modules and dashboard",
       limits: "Runs on synthetic corridor data, not live railway feeds.",
+      shots: [
+        {
+          src: "assets/krayasetu-gantt.webp",
+          alt: "KrayaSetu Gantt dashboard with corridors A, B and C and a fallback heuristic banner",
+          width: 1280,
+          height: 1000
+        }
+      ],
       live: "https://kraya-setu-ai.vercel.app/login",
       demo: "https://www.youtube.com/watch?v=o1IN6zSxd50",
       case: "krayasetu.html",
@@ -102,6 +110,14 @@ window.DATA = {
         "A campus platform where students, faculty and administrators each get a different view of the same data. Built as a static front end on Firebase Auth and Firestore, with role based screens and grievance tracking. This is where I first had to think about who is allowed to see what.",
       tech: ["HTML", "CSS", "JavaScript", "Firebase Auth", "Firestore"],
       limits: "A static front end, so the access rules live in Firestore rules, not in a server.",
+      shots: [
+        {
+          src: "assets/projects/core.webp",
+          alt: "CORE node login with a node ID field, a security token and the robot mascot",
+          width: 1280,
+          height: 800
+        }
+      ],
       live: "https://aegis-protocol-bd795.web.app",
       demo: "https://youtu.be/t9xWkvJCmsc",
       source: "https://github.com/JatinChoudhary-07/CORE---Campus-Operations-and-Resource-Engine"
@@ -116,6 +132,14 @@ window.DATA = {
         "An attendance tracker built around a real B.Tech timetable. It syncs through Firestore, works out how many lectures you can still miss before 75 percent, and ignores holidays and cancelled classes. It installs like an app through a service worker.",
       tech: ["JavaScript", "Firebase Auth", "Firestore", "PWA"],
       limits: "Built around one B.Tech timetable, so you enter your own subjects and holidays.",
+      shots: [
+        {
+          src: "assets/projects/sync75.webp",
+          alt: "75Sync academic standing with attended, absent and remaining counters and subject forecast cards",
+          width: 1280,
+          height: 800
+        }
+      ],
       live: "https://jatinchoudhary-07.github.io/75Sync-Attendance-Manager-for-college-students",
       source: "https://github.com/JatinChoudhary-07/75Sync-Attendance-Manager-for-college-students"
     },
@@ -129,6 +153,26 @@ window.DATA = {
         "A Streamlit dashboard for invented civilisations, which started as an excuse to practise data work. Pandas holds the numbers, Plotly draws the comparisons and ReportLab writes the PDF briefing. The fun part was deciding which metrics make a civilisation worth watching.",
       tech: ["Python", "Streamlit", "Pandas", "Plotly", "ReportLab"],
       limits: "The civilisations are invented, so every number is illustrative.",
+      shots: [
+        {
+          src: "assets/projects/galactic-overview.webp",
+          alt: "Galactic Civilization Dashboard overview with five metrics and a population trend chart",
+          width: 1280,
+          height: 612
+        },
+        {
+          src: "assets/projects/galactic-compare.webp",
+          alt: "Planet comparison with economy, technology and happiness bars and a radar chart",
+          width: 1280,
+          height: 612
+        },
+        {
+          src: "assets/projects/galactic-light.webp",
+          alt: "The same Galactic dashboard in light mode",
+          width: 1280,
+          height: 610
+        }
+      ],
       source: "https://github.com/JatinChoudhary-07/galactic-civilization-dashboard"
     },
     {
@@ -141,6 +185,26 @@ window.DATA = {
         "A library desk application in Java Swing: catalogue, members, issue and return, overdue fines and local file storage. It began as a console project in first year and grew a GUI, which is where most of my OOP practice came from.",
       tech: ["Java", "Java Swing", "OOP", "File I/O"],
       limits: "One desktop at a time, and the records are local files.",
+      shots: [
+        {
+          src: "assets/projects/library-main_gui.webp",
+          alt: "Library desk window with book and member management and transaction buttons",
+          width: 1185,
+          height: 739
+        },
+        {
+          src: "assets/projects/library-book_management.webp",
+          alt: "Book management screen listing a record and the issue status",
+          width: 1185,
+          height: 739
+        },
+        {
+          src: "assets/projects/library-transactions.webp",
+          alt: "Issue book dialog asking for a book ID over the transactions tab",
+          width: 1185,
+          height: 737
+        }
+      ],
       source: "https://github.com/JatinChoudhary-07/Advanced_Library_Management_System_Java"
     },
     {
@@ -153,6 +217,14 @@ window.DATA = {
         "I kept forgetting problems I had already solved, so this keeps them sorted by topic and difficulty with a review list. Plain HTML, CSS and JavaScript, Tailwind from a CDN, no build step, and everything stays in the browser. No account, no server, no AI.",
       tech: ["HTML", "CSS", "JavaScript", "Tailwind", "Chart.js"],
       limits: "Everything stays in this browser, so clearing site data clears the list.",
+      shots: [
+        {
+          src: "assets/projects/codefluent.webp",
+          alt: "CodeFluent landing screen with the wordmark and the initialise system button",
+          width: 1280,
+          height: 720
+        }
+      ],
       live: "https://jatinchoudhary-07.github.io/CodeFluent",
       source: "https://github.com/JatinChoudhary-07/CodeFluent"
     }
@@ -237,6 +309,21 @@ window.DATA = {
       link: "https://dribbble.com/shots/23706627-A-Music-App-UI",
       action: "Dribbble",
       external: true
+    },
+    {
+      kind: "UI design",
+      title: "Wheel Vault",
+      subtitle: "Car collection app",
+      summary:
+        "A car collection app built around collect cars, make friends and flex: a shelf of cars, collector profiles and a garage to show off. Personal UI design project, with a dark high contrast cover and a phone mockup.",
+      tags: ["Mobile UI", "Automotive"],
+      image: "assets/design-car-collectors.webp",
+      imageAlt: "Wheel Vault car collection app cover with a car on a track, the title and a phone mockup",
+      width: 1400,
+      height: 938,
+      link: "https://www.behance.net/gallery/225231749/Car-Collectors-App-Design",
+      action: "Behance",
+      external: true
     }
   ],
 
@@ -247,6 +334,7 @@ window.DATA = {
     {
       title: "Endgame",
       kind: "OTT app UI",
+      group: "App UI",
       image: "assets/graphic-endgame.webp",
       width: 1440,
       height: 800,
@@ -256,6 +344,7 @@ window.DATA = {
     {
       title: "IONiC LEO",
       kind: "Product ad",
+      group: "Print",
       image: "assets/graphic-ionic-leo.webp",
       width: 864,
       height: 1536,
@@ -265,6 +354,7 @@ window.DATA = {
     {
       title: "Liquor Home",
       kind: "Social post",
+      group: "Social",
       image: "assets/graphic-liquor-home.webp",
       width: 1080,
       height: 1080,
@@ -274,6 +364,7 @@ window.DATA = {
     {
       title: "Lucknow and Ganpati",
       kind: "Reel cover",
+      group: "Reels",
       image: "assets/graphic-ganpati.webp",
       width: 864,
       height: 1536,
@@ -283,6 +374,7 @@ window.DATA = {
     {
       title: "Clean Kick Start",
       kind: "Social post",
+      group: "Social",
       image: "assets/graphic-clean-kick.webp",
       width: 1080,
       height: 1080,
@@ -292,6 +384,7 @@ window.DATA = {
     {
       title: "Valedictory Voyage",
       kind: "Invitation",
+      group: "Print",
       image: "assets/graphic-valedictory.webp",
       width: 990,
       height: 1392,

@@ -217,6 +217,15 @@
           <ul class="chips">${p.tech.map((t) => `<li class="chip">${esc(t)}</li>`).join('')}</ul>
           ${p.role ? `<p class="card__role mono">${esc(p.role)}</p>` : ''}
           ${p.limits ? `<p class="card__limit mono">Limit: ${esc(p.limits)}</p>` : ''}
+          ${(p.shots || []).length
+            ? `<div class="card__shots">${p.shots
+                .map(
+                  (s) => `<a href="${esc(s.src)}" target="_blank" rel="noopener" aria-label="Open the screenshot: ${esc(s.alt)}"><img src="${esc(s.src)}" alt="${esc(s.alt)}"${
+                    s.width ? ` width="${s.width}" height="${s.height}"` : ''
+                  } loading="lazy" decoding="async" /></a>`
+                )
+                .join('')}</div>`
+            : ''}
           <div class="card__links">
             ${p.case ? `<a class="link" href="${esc(p.case)}">Case study <span aria-hidden="true">→</span></a>` : ''}
             ${p.live ? `<a class="link" href="${esc(p.live)}" target="_blank" rel="noopener">Live app <span aria-hidden="true">↗</span></a>` : ''}
@@ -356,6 +365,42 @@
         </a>`
       )
       .join('');
+  }
+
+  /* ---------- graphic design wall ----------
+     The pieces are grouped by kind, and the pills above the wall show one group
+     at a time. Without scripting every piece is simply on the wall, in order. */
+  const shelf = $('#gwall-inner');
+  if (shelf && wall && Array.isArray(D.graphics) && D.graphics.length) {
+    const pieces = D.graphics;
+    const kinds = ['All', ...Array.from(new Set(pieces.map((p) => p.group).filter(Boolean)))];
+    const filters = document.createElement('div');
+    filters.className = 'gwall__filters';
+    filters.id = 'gwall-filters';
+    filters.setAttribute('role', 'group');
+    filters.setAttribute('aria-label', 'Filter the graphic design pieces by kind');
+    filters.innerHTML = kinds
+      .map(
+        (kind, i) =>
+          `<button class="gtag${i === 0 ? ' is-on' : ''}" type="button" aria-pressed="${i === 0}" data-kind="${esc(kind)}">${esc(kind)}</button>`
+      )
+      .join('');
+    shelf.insertBefore(filters, wall);
+
+    const tiles = Array.from(wall.querySelectorAll('.gwork'));
+    filters.addEventListener('click', (event) => {
+      const button = event.target.closest('.gtag');
+      if (!button) return;
+      const kind = button.dataset.kind;
+      filters.querySelectorAll('.gtag').forEach((tag) => {
+        const on = tag === button;
+        tag.classList.toggle('is-on', on);
+        tag.setAttribute('aria-pressed', String(on));
+      });
+      tiles.forEach((tile, i) => {
+        tile.hidden = !(kind === 'All' || pieces[i].group === kind);
+      });
+    });
   }
 
   /* ---------- beyond the code ---------- */

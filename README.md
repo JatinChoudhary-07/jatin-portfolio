@@ -63,9 +63,13 @@ closing link; set `external: true` for links that leave the site. Image entries 
 taken from the file, so the browser reserves the space before the picture arrives.
 
 **Beyond code:** `interests` holds four cards, each with a `title`, a one or two line `note` and a photo
-(`image` + `imageAlt`). **Graphic design shelf:** `graphics` holds the campaign, social and print pieces, each
+(`image` + `imageAlt`). **Design subsections:** Design is split into *Product UI Design* (`design`, the six product pieces) and
+*Graphic Designs* (`graphics`, the campaign, social and print pieces), each with a horizontal heading and a
+short description on its right. **Graphic design wall:** `graphics` holds the campaign, social and print pieces, each
 with `title`, `kind`, `image` and the `width`/`height` of the file so the space is reserved before it loads; the
-tiles open the full size image in a new tab. Certificates live in the grid below, so the two never repeat.
+tiles open the full size image in a new tab. `group` is the pill that organises a piece (`App UI`, `Print`,
+`Social`, `Reels`), and the pills above the wall show one group at a time. Without scripting every piece is
+simply on the wall. Certificates live in the grid below, so the two never repeat.
 
 `world` picks the planet palette rendered in that card's window. The specs live in `sky.js` under `WORLDS`
 (`krayasetu`, `core`, `codefluent`, `sync75`, `galactic`, `library`). Reuse an existing key or add one.
@@ -99,9 +103,10 @@ After you have a live URL, add it back to `index.html` as `<link rel="canonical"
 - `?v=` on the stylesheet and script URLs is a cache-buster. GitHub Pages caches CSS/JS for ten minutes, so bump
   `?v=` in `index.html` (and `krayasetu.html`) whenever you change `styles.css`, `app.js`, `data.js`, `effects.js`,
   `sky.js` or `case.css` — otherwise returning visitors get new markup against an old cached stylesheet.
-- The résumé in the modal is `resume.html`, and `resume.pdf` is that page printed from the browser. The print
-  layout is deliberately two sheets: profile, education, experience and skills on the first, projects, research and
-  activities on the second, with a page break before the projects. Regenerate the PDF after any résumé edit.
+- The résumé in the modal is `resume.html`, and `resume.pdf` is that page printed from the browser. The page
+  follows the one page layout of Jake's Résumé (a centered header, ruled uppercase section headings and entries
+  with the dates on the right), with education, experience, projects, research, skills and certifications all on a
+  single A4 sheet. Regenerate the PDF after any résumé edit.
 - The 3D layer is Three.js loaded through the import map in `index.html` (jsDelivr). There is still no build step,
   but the first load needs network access for that module. If it never arrives, `effects.js` adds `no-webgl` and the
   CSS fallback art takes over.

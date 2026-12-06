@@ -1769,40 +1769,51 @@ html.js body.is-loading { overflow: hidden; }
 }
 .dcase__desc { font-size: 0.92rem; color: var(--muted); }
 .dcase__body .link { margin-top: auto; padding-top: 6px; }
-.design__kit { margin-top: 18px; }
 
-/* ---------- graphic design shelf ---------- */
+/* ---------- design subsections ---------- */
+
+/* Two groups under Design: product interfaces, then graphic work. The heading
+   stays horizontal, with the description on its right and a hairline beneath. */
+.dgroup { margin-top: 26px; }
+.gwall { margin-top: 34px; }
+.dgroup__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 20px;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.dgroup__title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 2.1vw, 1.75rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+.dgroup__sub {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* ---------- graphic design wall ---------- */
 
 /* Real pieces on a gallery wall. Each image keeps its own proportions, so the
    three columns balance themselves and nothing is cropped. The caption sits
    over the foot of the image: on hover, on keyboard focus, and always on a
    touch screen where hover does not exist. */
-.gwall {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 28px;
-  align-items: start;
-  margin-top: 26px;
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
-}
-.gwall__rail {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  font-family: var(--display);
-  font-size: clamp(2rem, 3.8vw, 3.2rem);
-  line-height: 1;
-  letter-spacing: 0.02em;
-  color: rgba(238, 241, 246, 0.24);
-  white-space: nowrap;
-  user-select: none;
-}
 .gwall__grid {
   columns: 3;
   column-gap: 14px;
 }
 .gwall__note {
-  grid-column: 2;
   margin-top: 16px;
   font-size: 0.56rem;
   letter-spacing: 0.16em;
@@ -1870,16 +1881,8 @@ html.js body.is-loading { overflow: hidden; }
   .gwork__cap { opacity: 1; }
 }
 
-@media (max-width: 1100px) {
-  .gwall { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .gwall__rail {
-    writing-mode: horizontal-tb;
-    transform: none;
-    margin-bottom: 16px;
-    font-size: clamp(1.6rem, 6vw, 2.2rem);
-    white-space: normal;
-  }
-  .gwall__note { grid-column: 1; }
+@media (max-width: 720px) {
+  .dgroup__head { align-items: flex-start; flex-direction: column; gap: 4px; }
 }
 @media (max-width: 900px) {
   .gwall__grid { columns: 2; }
@@ -2803,3 +2806,64 @@ html.is-lite .split-line > span {
     padding: 7px 0;
   }
 }
+
+/* ---------- project screenshots ----------
+   Small captures under each card, taken from the running app or the project's own
+   repository. Each one opens at full size in a new tab. */
+
+.card__shots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.card__shots a {
+  flex: none;
+  display: block;
+  width: 78px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #0a0f24;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.card__shots a:hover,
+.card__shots a:focus-visible {
+  border-color: var(--line-2);
+  transform: translateY(-1px);
+}
+.card__shots img {
+  display: block;
+  width: 100%;
+  height: 50px;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* ---------- graphic design wall ----------
+   The pills organise the pieces by kind, and the wall keeps every image at its
+   own proportions, so nothing is cropped. */
+
+.gwall__inner { min-width: 0; }
+
+.gwall__filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.gtag {
+  min-height: 34px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.gtag:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.18); }
+.gtag.is-on { color: #06121a; background: var(--accent-2); border-color: var(--accent-2); }
+
+.gwork[hidden] { display: none; }
+
